@@ -32,9 +32,11 @@ python scripts/projects.py check         # манифест + актуально
 
 ## Как работать
 
-Для работы **над проектом** открой DSH в `projects/<slug>/`: там свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/` (после `openspec init --tools dsh --scope project`).
+**Управление — из корня хаба.** `/openspec` — OpenSpec хаба; `/new-pet-project <slug> <full-repo-url> [описание]` — добавить проект в манифест, склонировать и подготовить его OpenSpec.
 
-Для управления хабом (реестр, шаблоны, правила) — DSH в корне: `/openspec` — роутер по OpenSpec хаба; `/new-pet-project <slug> <full-repo-url> [описание]` — добавить проект в манифест, склонировать и подготовить его OpenSpec.
+Работа над проектом `<slug>` тоже идёт из корня: попроси агента «в проекте `<slug>` ...». Он прочитает `projects/<slug>/AGENTS.md` и README, а команды OpenSpec и git выполнит с рабочей директорией `projects/<slug>/` (workdir shell-инструмента). Перед записью агент проверяет, что `openspec list --json` оттуда показывает `root.path` проекта, а не корневой `openspec/`.
+
+Можно открыть DSH и в `projects/<slug>/` — тогда его `AGENTS.md`, `.agents/skills/` и `openspec/` подхватятся автоматически; это необязательно.
 
 Полный OpenSpec-цикл (explore → propose → review → apply → verify → archive) — в [docs/WORKFLOW.md](docs/WORKFLOW.md).
 

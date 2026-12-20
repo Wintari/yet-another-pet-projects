@@ -18,8 +18,9 @@
 
 ## Два контекста DSH
 
-- **DSH открыт в корне хаба.** `projectRoot` = корень хаба: загружаются корневые `AGENTS.md` и `.agents/skills` (OpenSpec хаба + `new-pet-project`), а `/openspec-*` работают с корневым `openspec/`. Это режим управления хабом.
-- **DSH открыт в `projects/<slug>/`.** Ближайший `.git` — репозиторий проекта, поэтому загружаются его `AGENTS.md`, его `.agents/skills` и его `openspec/`. Правила и спеки хаба в этот контекст не попадают — это самостоятельный проект.
+**Основной режим — DSH открыт в корне хаба.** `projectRoot` = корень хаба: загружаются корневые `AGENTS.md` и `.agents/skills` (OpenSpec хаба + `new-pet-project`), а `/openspec-*` работают с корневым `openspec/`. Отсюда ведётся управление реестром, `sync` и новыми проектами, а также работа над проектом `<slug>`: прочитай `projects/<slug>/AGENTS.md`, а команды OpenSpec/git запускай с cwd `projects/<slug>/` (workdir shell-инструмента). Проверка перед записью: `openspec list --json` из этой директории должен вернуть `root.path` = `.../projects/<slug>`, а не корневой `openspec/`.
+
+**Альтернатива — DSH открыт в `projects/<slug>/`.** Ближайший `.git` — репозиторий проекта, поэтому загружаются его `AGENTS.md`, его `.agents/skills` и его `openspec/`. Правила и спеки хаба в этот контекст не попадают — это самостоятельный проект.
 - DSH читает `AGENTS.md` от корня Git до текущего каталога; `AGENTS.local.md` и `CLAUDE.local.md` — личные оверлеи, они в `.gitignore`.
 - Скиллы DSH читает из `<projectRoot>/.agents/skills`; `.dsh/skills` (если появится) приоритетнее и может перекрыть одноимённый скилл. Здесь `.dsh/skills` не используется.
 - CLI должен быть в PATH: OpenSpec-скиллы вызывают команду `openspec`.
@@ -36,7 +37,7 @@ python scripts/projects.py check
 python scripts/projects.py list
 ```
 
-В пет-проекте (после открытия DSH там):
+Для пет-проекта (cwd = `projects/<slug>/`; открывать DSH там необязательно):
 
 ```powershell
 openspec validate --all

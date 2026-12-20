@@ -4,7 +4,7 @@
 
 ## Агент делает сам
 
-- читает `AGENTS.md`, README, релевантные спеки и активные changes, смотрит `openspec list` и `openspec status`;
+- работает из корня хаба: для команд проекта `<slug>` использует cwd `projects/<slug>/` и проверяет `openspec list --json` → `root.path` проекта; читает `AGENTS.md` (хаба или проекта), README, релевантные спеки и активные changes, смотрит `openspec list` и `openspec status`;
 - решает, нужен ли change (мелкие правки — напрямую), и сам проходит `/openspec-explore` → `/openspec-propose` → `/openspec-update-change` (если план меняется) → `/openspec-apply-change` → `/openspec-verify-change` → `/openspec-archive-change`;
 - пишет и правит артефакты change в согласованном scope, отмечает чекбоксы в `tasks.md`, запускает проверки из `## Checks` и `openspec validate --all`;
 - после архивации обновляет документацию, если она затронута;

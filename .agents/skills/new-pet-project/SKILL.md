@@ -27,7 +27,7 @@ description: Register a new pet project that lives in its own git repository —
    - `AGENTS.md` отсутствует → создай по `docs/templates/project-AGENTS.md`, замени `<НАЗВАНИЕ>`.
    - `openspec/config.yaml` только что сгенерирован → приведи к `docs/templates/project-openspec-config.yaml`, заменив `<НАЗВАНИЕ>` и `<одна строка о проекте.>` на описание проекта.
 5. Покажи `git -C projects/<slug> status --short`. Не делай commit/push в проект без явной просьбы пользователя.
-6. Следующий шаг: открыть DSH в `projects/<slug>/` и запустить `/openspec-propose <change-id>` (например, `bootstrap`).
+6. Следующий шаг — работа из корня: попроси агента вести проект `<slug>` (он прочитает `projects/<slug>/AGENTS.md` и выполнит команды с cwd `projects/<slug>/`), затем `/openspec-propose <change-id>` (например, `bootstrap`). Открывать DSH в проекте не обязательно.
 
 ## Границы
 
