@@ -7,7 +7,7 @@
 - **Стандарт:** C++20 (зафиксировано в `.clang-format`: `Standard: c++20`). Менять — только осознанным решением и фиксировать здесь.
 - **Форматирование:** [`.clang-format`](.clang-format) — копия дефолта из [cpp-project-dev-stack-preview](https://github.com/Wintari/cpp-project-dev-stack-preview/blob/main/.clang-format) (commit `4124fa2`): 4 пробела, Allman, 120 колонок, указатель влево, C++20.
   - Запуск: `clang-format --style=file -i <files>`; в CI — `clang-format --style=file --dry-run -Werror <files>`.
-  - Нужен LLVM/clang-format **22.1.8** (LLVM 16 не извлекает часть ключей).
+  - Нужен clang-format ≥22; проверено на 23.1.8 из MSYS2 clang64 (LLVM 16 не извлекает часть ключей).
 - **clang-tidy:** [`.clang-tidy`](.clang-tidy) — clang-analyzer-*, bugprone-*, cert-*, cppcoreguidelines-*, modernize-*, performance-*, portability-*, readability-* с исключениями шумных проверок.
   - `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` → `clang-tidy -p build <file.cpp>`.
   - В CI добавляй `--warnings-as-errors='*'`; в локальном профиле `WarningsAsErrors` пуст.

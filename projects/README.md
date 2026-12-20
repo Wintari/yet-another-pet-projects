@@ -5,7 +5,7 @@
 <!-- BEGIN PROJECTS -->
 | Slug | Репозиторий | Статус | Описание |
 |---|---|---|---|
-| — | Пока нет проектов | — | — |
+| `yet-another-cpp-utils` | `git@github.com:Wintari/yet-another-cpp-utils.git` | `active` | C++20 utility libraries and a reusable CMake module |
 <!-- END PROJECTS -->
 
 Статусы: `idea` → `design` → `prototype` → `active` → `paused` → `archived`.

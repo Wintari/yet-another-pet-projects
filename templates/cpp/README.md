@@ -23,11 +23,11 @@ python run_cppcheck.py --build-dir build
 
 ## Проверено на
 
-- clang-format / clang-tidy 22.1.8;
+- clang-format / clang-tidy / clangd 23.1.8 из MSYS2 clang64 (`D:\msys64\clang64\bin`);
 - cppcheck 2.23.0 (winget: `Cppcheck.Cppcheck`);
-- CMake 3.26, Python 3.11.
+- CMake 4.5.2 и Ninja 1.13.2 (clang64), Python 3.11.
 
-Внимание: LLVM 16 не читает часть ключей `.clang-format` (`AfterPlacementOperator` и др.) — нужен свежий LLVM (проверено на 22.1.8). В этой установке LLVM 22.1.8 лежит в `C:\Program Files\LLVM\bin`; папка добавлена в user PATH (новые процессы увидят её после перезапуска DSH).
+Внимание: LLVM 16 не читает часть ключей `.clang-format` (`AfterPlacementOperator` и др.) — нужен clang-format ≥22; проверено на 23.1.8. Сборка идёт из окружения MSYS2 clang64 (`D:\msys64\clang64.exe`): там в PATH clang++, clangd, clang-format, clang-tidy, CMake и Ninja. DSH LSP использует `D:\msys64\clang64\bin\clangd.exe` — тот же тулчейн.
 
 Для CI: `clang-format --style=file --dry-run -Werror ...`, `clang-tidy` можно запускать с `--warnings-as-errors='*'`, а `run_cppcheck.py` уже возвращает ненулевой код при находках (`--error-exitcode=1`).
 
