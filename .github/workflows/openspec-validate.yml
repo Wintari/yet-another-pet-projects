@@ -1,0 +1,31 @@
+name: OpenSpec validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      OPENSPEC_TELEMETRY: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+
+      - name: Install OpenSpec CLI
+        run: npm install -g @fission-ai/openspec@2.4.1
+
+      - name: Show OpenSpec version
+        run: openspec --version
+
+      - name: Validate specs and changes
+        run: openspec validate --all
