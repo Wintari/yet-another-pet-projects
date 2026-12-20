@@ -24,6 +24,14 @@
 - Не добавляй зависимости без необходимости; если добавил — объясни, зачем.
 - Прямые указания пользователя важнее этого файла; более близкий `AGENTS.md` проекта важнее корневых правил.
 
+## Рутина и решения
+
+- Работай в режиме «агент ведёт рутину — пользователь принимает решения»: [docs/AGENT-ROUTINE.md](docs/AGENT-ROUTINE.md).
+- Сам веди OpenSpec-цикл: смотри состояние, готовь и правь change-артефакты, отмечай tasks, запускай проверки, verify и archive — без просьбы пользователя вводить команды. Пользователь нужен для решений: цель, scope и acceptance criteria, архитектурные trade-off, новые зависимости, breaking changes, доступы, принятие плана до apply, финальная приёмка.
+- Вопрос выноси как короткий decision brief: вопрос, варианты, рекомендация, последствия. Не переспрашивай о том, что уже решено или что написано в документах.
+- После согласования change доводи его до архива сам, если не всплыло новое решение; не расширяй scope молча.
+- `git commit` / `git push` — по-прежнему только по явной просьбе.
+
 ## OpenSpec: когда и как (изменения хаба)
 
 - Мелкая правка без изменения поведения — напрямую, change не заводи.
@@ -40,8 +48,8 @@
 
 - Работа над кодом пет-проекта ведётся в его репозитории (`projects/<slug>/`), где свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/`. Для такой работы открывай DSH в каталоге проекта, а не в корне.
 - В хабе не запускай `/openspec-*` для изменений пет-проекта: они относятся к `openspec/` хаба.
-- Новый проект: `/new-pet-project <slug> <full-repo-url> [описание]`. Реестр — `projects.json` + `projects/README.md`; после ручной правки `projects.json` — `node scripts/projects.mjs render`.
-- Синхронизация клонов: `node scripts/projects.mjs sync [slug]`; статус — `node scripts/projects.mjs status [slug]`. `sync` не трогает грязные клоны и делает только `--ff-only`.
+- Новый проект: `/new-pet-project <slug> <full-repo-url> [описание]`. Реестр — `projects.json` + `projects/README.md`; после ручной правки `projects.json` — `python scripts/projects.py render`.
+- Синхронизация клонов: `python scripts/projects.py sync [slug]`; статус — `python scripts/projects.py status [slug]`. `sync` не трогает грязные клоны и делает только `--ff-only`.
 - Реестр и скрипты — часть хаба: изменения в них идут через OpenSpec хаба.
 
 ## Перед ответом «готово»
@@ -68,7 +76,7 @@
 | `projects.json` | манифест проектов: slug, полный repo URL, статус, описание |
 | `projects/README.md` | сгенерированный реестр |
 | `projects/<slug>/` | локальный клон отдельного репозитория (игнорируется гитом) |
-| `scripts/projects.mjs` | add / list / render / check / sync / status |
+| `scripts/projects.py` | add / list / render / check / sync / status |
 | `openspec/` | OpenSpec самого хаба |
 | `docs/WORKFLOW.md` | подробный процесс |
 | `docs/ENVIRONMENT.md` | окружение, установка и обновление |

@@ -31,4 +31,4 @@ jobs:
         run: openspec validate --all
 
       - name: Validate projects registry
-        run: node scripts/projects.mjs check
+        run: python3 scripts/projects.py check

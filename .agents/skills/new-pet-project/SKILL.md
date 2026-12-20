@@ -19,8 +19,8 @@ description: Register a new pet project that lives in its own git repository —
 
 1. Проверь входные данные и прочитай `projects.json`.
 2. Добавь запись и перегенерируй реестр:
-   `node scripts/projects.mjs add <slug> <repo-url> --description "<описание>" --status idea`
-3. Склонируй: `node scripts/projects.mjs sync <slug>`. Если clone не удался — остановись и покажи ошибку.
+   `python scripts/projects.py add <slug> <repo-url> --description "<описание>" --status idea`
+3. Склонируй: `python scripts/projects.py sync <slug>`. Если clone не удался — остановись и покажи ошибку.
 4. В `projects/<slug>/` (только если файла ещё нет — существующее не затирай):
    - `openspec/` отсутствует → выполни `openspec init --tools dsh --scope project --language ru --no-animation` (с `CI=1`).
    - `README.md` отсутствует → создай по `docs/templates/project-README.md`, замени `<НАЗВАНИЕ>`, `<slug>` и остальные плейсхолдеры.

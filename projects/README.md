@@ -13,12 +13,12 @@
 Команды из корня:
 
 ```powershell
-node scripts/projects.mjs list
-node scripts/projects.mjs sync       # клонировать отсутствующие и fast-forward существующие
-node scripts/projects.mjs status     # ветка и изменения по клонам
-node scripts/projects.mjs add <slug> <full-repo-url> --description "..." --status idea
-node scripts/projects.mjs render     # перегенерировать таблицу выше
-node scripts/projects.mjs check      # проверить манифест и таблицу (CI)
+python scripts/projects.py list
+python scripts/projects.py sync       # клонировать отсутствующие и fast-forward существующие
+python scripts/projects.py status     # ветка и изменения по клонам
+python scripts/projects.py add <slug> <full-repo-url> --description "..." --status idea
+python scripts/projects.py render     # перегенерировать таблицу выше
+python scripts/projects.py check      # проверить манифест и таблицу (CI)
 ```
 
 `repo` — полный clone URL, который понимает `git clone`: HTTPS, SSH, self-hosted GitLab, `file://` и т. п. Скрипт не разбирает хост и не достраивает URL. Для HTTPS-ссылок таблица делает кликабельную ссылку, SSH-строки показываются кодом.

@@ -11,6 +11,10 @@
 
 При открытии DSH внутри пет-проекта его корнем становится `.git` проекта: подхватываются `AGENTS.md` и `.agents/skills` проекта, а `openspec`-скиллы относятся к `openspec/` проекта. Правила хаба при этом не подмешиваются.
 
+## Рутина и решения
+
+По умолчанию агент сам ведёт OpenSpec-рутину (артефакты, tasks, проверки, verify, archive), а пользователь принимает только решения — цель и границы, архитектурные trade-off, зависимости, принятие плана, финальную приёмку. Формат вопросов и границы автономности — в [AGENT-ROUTINE.md](AGENT-ROUTINE.md).
+
 ## Что где лежит
 
 Пути ниже — относительно того репозитория, в котором открыт DSH:
@@ -87,13 +91,13 @@ openspec status --change <change-id>
 Единственный машинный список — `projects.json` в корне хаба. У записи: `slug`, `repo` (полный clone URL), `description`, `status`. `repo` — полная ссылка, которую принимает `git clone`: `https://...`, `ssh://...`, `git@host:path`, `file://...`; скрипт не разбирает хост и не достраивает URL.
 
 ```powershell
-node scripts/projects.mjs add <slug> <full-repo-url> --description "..." --status idea
-node scripts/projects.mjs render      # обновить таблицу в projects/README.md
-node scripts/projects.mjs check       # манифест + актуальность таблицы
-node scripts/projects.mjs sync        # клонировать отсутствующие; существующие — pull --ff-only
-node scripts/projects.mjs sync <slug> # только один проект
-node scripts/projects.mjs status      # ветка и изменения по клонам
-node scripts/projects.mjs list
+python scripts/projects.py add <slug> <full-repo-url> --description "..." --status idea
+python scripts/projects.py render      # обновить таблицу в projects/README.md
+python scripts/projects.py check       # манифест + актуальность таблицы
+python scripts/projects.py sync        # клонировать отсутствующие; существующие — pull --ff-only
+python scripts/projects.py sync <slug> # только один проект
+python scripts/projects.py status      # ветка и изменения по клонам
+python scripts/projects.py list
 ```
 
 `projects/README.md` — генерируемая витрина (таблица между маркерами). Не правь её вручную: правь манифест и запускай `render`. Клоны лежат в `projects/<slug>/`, они в `.gitignore` (в отличие от `projects.json` и `projects/README.md`).
@@ -115,8 +119,8 @@ node scripts/projects.mjs list
 Вручную:
 
 ```powershell
-node scripts/projects.mjs add <slug> <full-repo-url> --description "..." --status idea
-node scripts/projects.mjs sync <slug>
+python scripts/projects.py add <slug> <full-repo-url> --description "..." --status idea
+python scripts/projects.py sync <slug>
 cd projects/<slug>
 openspec init --tools dsh --scope project --language ru
 # затем README.md и AGENTS.md из docs/templates/project-*.md и конфиг из project-openspec-config.yaml

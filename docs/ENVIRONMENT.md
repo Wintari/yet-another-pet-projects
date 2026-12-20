@@ -3,17 +3,18 @@
 Проверено 2026-12-20 на этой машине:
 
 - DeepSeek Harness 0.3.0-rc.4 (desktop);
-- Node.js 22.20.0;
+- Node.js 22.20.0 — для OpenSpec CLI;
+- Python 3.11.4 — для scripts/projects.py (только stdlib; в Linux/CI — python3);
 - OpenSpec CLI 2.4.1, установлен глобально через npm;
 - профиль OpenSpec: `custom` (core-набор + `verify`).
 
 ## Что настроено
 
 - **Хаб**: OpenSpec-корень в корне (`openspec/`), `AGENTS.md`, скиллы в `.agents/skills/` (8 OpenSpec-скиллов + локальный `new-pet-project`).
-- **Реестр проектов**: `projects.json` (slug, полный repo URL, статус, описание) + генерируемый `projects/README.md`; `scripts/projects.mjs` — add/list/render/check/sync/status.
+- **Реестр проектов**: `projects.json` (slug, полный repo URL, статус, описание) + генерируемый `projects/README.md`; `scripts/projects.py` — add/list/render/check/sync/status.
 - **Пет-проекты — отдельные репозитории.** Их клоны лежат в `projects/<slug>/` и игнорируются гитом (`/projects/*`, но не `projects/README.md`; `projects.json` — в корне и отслеживается).
 - **У каждого пет-проекта — свой OpenSpec-корень**: `projects/<slug>/openspec/`, свой `AGENTS.md`, свои `.agents/skills/` (их создаёт `openspec init --tools dsh --scope project --language ru`). Шаблоны — `docs/templates/project-*.md` и `project-openspec-config.yaml`.
-- CI: `.github/workflows/openspec-validate.yml` запускает `openspec validate --all` и `node scripts/projects.mjs check` на push и pull request.
+- CI: `.github/workflows/openspec-validate.yml` запускает `openspec validate --all` и `python3 scripts/projects.py check` на push и pull request.
 
 ## Два контекста DSH
 
@@ -31,8 +32,8 @@
 openspec --version
 openspec config list
 openspec validate --all
-node scripts/projects.mjs check
-node scripts/projects.mjs list
+python scripts/projects.py check
+python scripts/projects.py list
 ```
 
 В пет-проекте (после открытия DSH там):

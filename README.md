@@ -11,7 +11,7 @@
 | [`projects.json`](projects.json) | Манифест: slug, полный repo URL, статус и описание каждого проекта. |
 | [`projects/README.md`](projects/README.md) | Генерируемый реестр проектов. |
 | `projects/<slug>/` | Локальный клон отдельного репозитория (в git не попадает). |
-| [`scripts/projects.mjs`](scripts/projects.mjs) | add / list / render / check / sync / status для проектов. |
+| [`scripts/projects.py`](scripts/projects.py) | add / list / render / check / sync / status для проектов. |
 | [`openspec/`](openspec/) | OpenSpec самого хаба. У каждого пет-проекта — свой `openspec/` в его репозитории. |
 | [`docs/`](docs/) | Общие соглашения, шаблоны и заметки об окружении. |
 | [`.agents/skills/`](.agents/skills/) | Скиллы DeepSeek Harness для хаба. |
@@ -22,13 +22,13 @@
 Пет-проекты — отдельные репозитории (GitHub, GitLab, self-hosted — любой хостинг). Их полные clone URL лежат в `projects.json`; локальные клоны — в `projects/<slug>/` — игнорируются гитом.
 
 ```powershell
-node scripts/projects.mjs add my-lib https://github.com/Wintari/my-lib.git --description "..." --status idea
-node scripts/projects.mjs sync          # клонировать отсутствующие / fast-forward существующие
-node scripts/projects.mjs status
-node scripts/projects.mjs check         # манифест + актуальность реестра
+python scripts/projects.py add my-lib https://github.com/Wintari/my-lib.git --description "..." --status idea
+python scripts/projects.py sync          # клонировать отсутствующие / fast-forward существующие
+python scripts/projects.py status
+python scripts/projects.py check         # манифест + актуальность реестра
 ```
 
-После правки `projects.json`: `node scripts/projects.mjs render` — таблица в `projects/README.md` генерируется автоматически. Подробнее — [docs/WORKFLOW.md](docs/WORKFLOW.md).
+После правки `projects.json`: `python scripts/projects.py render` — таблица в `projects/README.md` генерируется автоматически. Подробнее — [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Как работать
 
@@ -42,7 +42,7 @@ node scripts/projects.mjs check         # манифест + актуально�
 
 ```powershell
 openspec validate --all
-node scripts/projects.mjs check
+python scripts/projects.py check
 ```
 
 Эти проверки запускаются в GitHub Actions на каждый push и pull request (`.github/workflows/openspec-validate.yml`).
