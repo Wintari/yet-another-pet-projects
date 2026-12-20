@@ -1,56 +1,63 @@
 # AGENTS.md
 
-Это корневой контракт для агентов. DSH загружает его автоматически; `AGENTS.md` внутри проекта уточняет его.
+Это корневой контракт для агентов хаба. Он действует, когда DSH открыт в корне репозитория. В каждом пет-проекте — свой `AGENTS.md`.
 
 ## Контекст
 
-`yet-another-pet-projects` — корневой репозиторий для нескольких независимых пет-проектов и библиотек, а не одно приложение. Код проекта живёт в `projects/<slug>/`. В корне лежат общие правила, OpenSpec-контур, скиллы и инфраструктура.
+`yet-another-pet-projects` — хаб для многих независимых пет-проектов. Сами проекты — отдельные Git-репозитории; их полные clone URL перечислены в `projects.json`, локальные клоны — в `projects/<slug>/` и в хаб не коммитятся.
 
 Перед работой прочитай:
 
 1. этот файл;
-2. `projects/<slug>/README.md` и `projects/<slug>/AGENTS.md`, если они есть;
-3. релевантные спеки в `openspec/specs/` и активный change в `openspec/changes/`.
+2. `projects.json` и `projects/README.md`, если задача про реестр;
+3. для изменений хаба — релевантные спеки в `openspec/specs/` и активные change в `openspec/changes/`.
+
+В корне `openspec/` — только OpenSpec самого хаба (реестр, скрипты, шаблоны, документация). У каждого пет-проекта свой `openspec/` внутри его репозитория.
 
 ## Базовые правила
 
 - Отвечай пользователю на языке его сообщения (обычно по-русски).
-- Тексты и артефакты OpenSpec — на русском (`openspec/config.yaml`); код, идентификаторы и сообщения коммитов — на английском.
-- Имена slug, change-id и capability — kebab-case. Change-id начинается со slug проекта: `<slug>-<verb>-<object>`.
-- Один проект — одна папка `projects/<slug>/`; не создавай файлы проекта в корне.
-- Держи изменение в границах одного проекта. Если нужно затронуть корень или другой проект — сначала объясни зачем и получи согласие.
-- Не трогай секреты (`.env*`, ключи, credentials) и чужие проекты. Не делай `git commit` и `git push` без явной просьбы пользователя.
+- Тексты и артефакты OpenSpec — на русском; код, идентификаторы и сообщения коммитов — на английском.
+- Имена — kebab-case. В хабе change-id начинается с `hub-`: `hub-<verb>-<object>`; capability — `hub-<capability>`. В пет-проекте change-id — `<verb>-<object>`, capability — локальное имя.
+- Не пиши код пет-проекта в корне хаба. Код проекта — только в его репозитории (`projects/<slug>/` — локальный клон, не коммитится).
+- Не трогай секреты (`.env*`, ключи, credentials). Не делай `git commit` и `git push` без явной просьбы пользователя.
 - Не добавляй зависимости без необходимости; если добавил — объясни, зачем.
 - Прямые указания пользователя важнее этого файла; более близкий `AGENTS.md` проекта важнее корневых правил.
 
-## OpenSpec: когда и как
+## OpenSpec: когда и как (изменения хаба)
 
-- Мелкая правка без изменения поведения (опечатка, форматирование, локальный однострочный фикс) — делай напрямую, change не заводи.
-- Нетривиальное изменение поведения — только через OpenSpec:
-  1. `/openspec-explore` — если идея или требования ещё неясны.
-  2. `/openspec-propose <change-id>` — создаёт change в `openspec/changes/<change-id>/`: `proposal.md`, delta-спеки, `design.md` (если нужен) и `tasks.md`. Код на этом шаге не меняется.
-  3. Покажи пользователю план и дождись согласия. Правки плана — `/openspec-update-change <change-id>`.
-  4. `/openspec-apply-change <change-id>` — выполняй `tasks.md` по порядку и отмечай чекбоксы. Не отклоняйся от спеки: если план оказался неверным, обнови change и согласуй его.
-  5. Проверь результат (см. ниже) → `/openspec-verify-change <change-id>` → `/openspec-archive-change <change-id>`.
-- Постоянная спека — `openspec/specs/<capability>/spec.md`. Capability проекта: `<slug>` или `<slug>-<capability>`.
-- Не переноси implementation detail в постоянную спеку — для этого есть `design.md` внутри change.
-- `openspec/changes/archive/` — история, а не источник истины. Источник истины — `openspec/specs/`.
-- Если менялся change или спеки — до ответа пользователю выполни `openspec validate --all`.
+- Мелкая правка без изменения поведения — напрямую, change не заводи.
+- Нетривиальное изменение поведения — через OpenSpec хаба:
+  1. `/openspec-explore` — если идея или требования неясны.
+  2. `/openspec-propose <change-id>` — change в `openspec/changes/<change-id>/`: proposal, delta-спеки, design, tasks. Код не меняется.
+  3. Покажи план и дождись согласия; правки — `/openspec-update-change <change-id>`.
+  4. `/openspec-apply-change <change-id>` — по `tasks.md`, отмечая чекбоксы.
+  5. Проверки → `/openspec-verify-change <change-id>` → `/openspec-archive-change <change-id>`.
+- После изменения change или спеков — `openspec validate --all`.
+- `design.md` живёт в change; в постоянную спеку — только поведение.
+
+## Пет-проекты
+
+- Работа над кодом пет-проекта ведётся в его репозитории (`projects/<slug>/`), где свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/`. Для такой работы открывай DSH в каталоге проекта, а не в корне.
+- В хабе не запускай `/openspec-*` для изменений пет-проекта: они относятся к `openspec/` хаба.
+- Новый проект: `/new-pet-project <slug> <full-repo-url> [описание]`. Реестр — `projects.json` + `projects/README.md`; после ручной правки `projects.json` — `node scripts/projects.mjs render`.
+- Синхронизация клонов: `node scripts/projects.mjs sync [slug]`; статус — `node scripts/projects.mjs status [slug]`. `sync` не трогает грязные клоны и делает только `--ff-only`.
+- Реестр и скрипты — часть хаба: изменения в них идут через OpenSpec хаба.
 
 ## Перед ответом «готово»
 
-1. Выполнены проверки из раздела `## Checks` в README проекта (либо явно сказано, что их нет).
-2. `openspec validate --all` проходит, если менялись спеки или change.
+1. Для кода проекта — выполнены проверки из `## Checks` его README.
+2. `openspec validate --all` проходит в том OpenSpec-корне, который менялся (хаб или проект).
 3. Изменения не выходят за рамки задачи; `git diff` просмотрен.
-4. Спеки и документация отражают новое поведение; выполненные tasks отмечены.
+4. Документация и спеки отражают новое поведение; выполненные tasks отмечены.
 5. В ответе: что изменено, чем проверено, что осталось открытым.
 
 ## DSH
 
-- Скиллы лежат в `.agents/skills/`. OpenSpec-скиллы сгенерированы: не редактируй `openspec-*` вручную, обновляй через `openspec update`.
-- Роутер — `/openspec`; отдельные скиллы — `/openspec-propose`, `/openspec-apply-change`, `/openspec-verify-change`, `/openspec-archive-change` и т. д.
-- Полезные команды: `openspec list`, `openspec list --specs`, `openspec status --change <id>`, `openspec validate --all`.
-- Для независимого исследования или ревью можно использовать субагентов; итоговые правки и проверка остаются на основном агенте.
+- В хабе: `AGENTS.md` + `.agents/skills/` (OpenSpec хаба + локальный `new-pet-project`).
+- В проекте: его собственные `AGENTS.md`, `openspec/` и `.agents/skills/`, созданные `openspec init --tools dsh --scope project`.
+- DSH читает инструкции от корня Git до текущего каталога; при открытии внутри проекта корнем становится `.git` проекта, поэтому правила хаба не подмешиваются.
+- OpenSpec-скиллы сгенерированы: не редактируй `openspec-*` вручную — обновляй через `openspec update` в соответствующем репозитории.
 - Многошаговую работу веди через timeline-инструменты DSH, если они доступны.
 - `AGENTS.local.md` — личные переопределения, он в `.gitignore`; не коммить его.
 
@@ -58,15 +65,13 @@
 
 | Путь | Назначение |
 |---|---|
-| `projects/<slug>/` | код, тесты и README проекта |
-| `projects/README.md` | реестр проектов |
-| `openspec/specs/` | постоянные capability-спеки |
-| `openspec/changes/` | активные change-планы |
-| `openspec/changes/archive/` | архив завершённых change |
+| `projects.json` | манифест проектов: slug, полный repo URL, статус, описание |
+| `projects/README.md` | сгенерированный реестр |
+| `projects/<slug>/` | локальный клон отдельного репозитория (игнорируется гитом) |
+| `scripts/projects.mjs` | add / list / render / check / sync / status |
+| `openspec/` | OpenSpec самого хаба |
 | `docs/WORKFLOW.md` | подробный процесс |
 | `docs/ENVIRONMENT.md` | окружение, установка и обновление |
-| `docs/adr/` | принятые решения об окружении и общих правилах |
-| `docs/templates/` | шаблоны README проекта и decision-заметки |
-| `.agents/skills/` | DSH-скиллы (OpenSpec и локальные) |
-
-Новый проект: `/new-pet-project <slug> <идея>` (или вручную по [docs/WORKFLOW.md](docs/WORKFLOW.md)).
+| `docs/adr/` | принятые решения |
+| `docs/templates/` | шаблоны README, AGENTS.md и OpenSpec-конфига проекта |
+| `.agents/skills/` | DSH-скиллы хаба |

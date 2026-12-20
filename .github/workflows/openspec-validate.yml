@@ -29,3 +29,6 @@ jobs:
 
       - name: Validate specs and changes
         run: openspec validate --all
+
+      - name: Validate projects registry
+        run: node scripts/projects.mjs check

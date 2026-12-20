@@ -23,5 +23,4 @@
 
 ## Ссылки
 
-- OpenSpec capability: `openspec/specs/<slug>/` (появится после первого change)
-- Реестр проектов: `projects/README.md`
+- OpenSpec: `openspec/specs/` (capability-спеки этого репозитория)

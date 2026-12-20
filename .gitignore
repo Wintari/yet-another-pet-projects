@@ -13,6 +13,10 @@ Thumbs.db
 .idea/
 .vs/
 
+# Separate project repositories: clones are local, the manifest and this index are tracked
+/projects/*
+!/projects/README.md
+
 # Common build output and caches (projects may add their own .gitignore)
 node_modules/
 dist/

@@ -5,18 +5,17 @@ context: |
   All artifacts must be written in ru.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-  Repo: yet-another-pet-projects — a root repo for many independent pet projects.
-  Code for each project lives in projects/<slug>/; that project's README is its entry point.
-  OpenSpec capability names are prefixed with the project slug: <slug> or <slug>-<capability>.
-  Change ids start with the project slug: <slug>-<verb>-<object>.
-  Before editing, read AGENTS.md and the target project's README.
-  Keep changes inside one project unless the change is explicitly cross-project.
+  Repo: yet-another-pet-projects — the hub repository for many independent pet projects.
+  This OpenSpec root covers the hub itself: registry, scripts, docs, templates and the shared agent workflow.
+  Pet projects live in their own git repositories; each has its own openspec/ root and .agents/skills.
+  Hub change ids use the hub- prefix: hub-<verb>-<object>; hub capabilities use hub-<capability>.
+  Before editing, read AGENTS.md; keep changes scoped to the hub.
 skillsScope: project
 
 rules:
   proposal:
-    - State the project slug/path and the goal in the first paragraph.
-    - Keep it short and say explicitly what is out of scope.
+    - State the hub goal and what is out of scope in the first paragraph.
+    - Keep it short.
   specs:
     - Use requirements with SHALL/MUST and at least one concrete WHEN/THEN scenario per requirement.
     - Leave implementation details to design.md.
@@ -29,8 +28,7 @@ rules:
 operations:
   apply:
     guidance:
-      - Before marking a task done, run the checks declared in the project's README.
-      - Do not edit unrelated projects; report any necessary cross-project change first.
+      - Before marking a task done, run the checks declared in the repo's docs or README.
   archive:
     guidance:
       - Run `openspec validate --all` and report the result before archiving.

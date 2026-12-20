@@ -1,6 +1,6 @@
 # yet-another-pet-projects
 
-Корневой репозиторий для пет-проектов и небольших библиотек. Единого приложения здесь нет: у каждого проекта своя папка, а общие правила, спецификации и агентные скиллы живут в корне.
+Корневой хаб для пет-проектов и небольших библиотек. Сами проекты — отдельные Git-репозитории; здесь живут реестр, общие правила и агентное окружение.
 
 Сейчас это стартовый каркас: проектов ещё нет.
 
@@ -8,39 +8,48 @@
 
 | Путь | Назначение |
 |---|---|
-| `projects/<slug>/` | Один пет-проект: код, тесты и собственный README. |
-| [`projects/README.md`](projects/README.md) | Реестр проектов. |
-| [`openspec/`](openspec/) | OpenSpec: постоянные спеки и активные change-планы. |
+| [`projects.json`](projects.json) | Манифест: slug, полный repo URL, статус и описание каждого проекта. |
+| [`projects/README.md`](projects/README.md) | Генерируемый реестр проектов. |
+| `projects/<slug>/` | Локальный клон отдельного репозитория (в git не попадает). |
+| [`scripts/projects.mjs`](scripts/projects.mjs) | add / list / render / check / sync / status для проектов. |
+| [`openspec/`](openspec/) | OpenSpec самого хаба. У каждого пет-проекта — свой `openspec/` в его репозитории. |
 | [`docs/`](docs/) | Общие соглашения, шаблоны и заметки об окружении. |
-| [`.agents/skills/`](.agents/skills/) | Скиллы DeepSeek Harness: OpenSpec и локальные. |
+| [`.agents/skills/`](.agents/skills/) | Скиллы DeepSeek Harness для хаба. |
 | [`AGENTS.md`](AGENTS.md) | Контракт для агентов; DSH загружает его автоматически. |
+
+## Проекты
+
+Пет-проекты — отдельные репозитории (GitHub, GitLab, self-hosted — любой хостинг). Их полные clone URL лежат в `projects.json`; локальные клоны — в `projects/<slug>/` — игнорируются гитом.
+
+```powershell
+node scripts/projects.mjs add my-lib https://github.com/Wintari/my-lib.git --description "..." --status idea
+node scripts/projects.mjs sync          # клонировать отсутствующие / fast-forward существующие
+node scripts/projects.mjs status
+node scripts/projects.mjs check         # манифест + актуальность реестра
+```
+
+После правки `projects.json`: `node scripts/projects.mjs render` — таблица в `projects/README.md` генерируется автоматически. Подробнее — [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Как работать
 
-Открой корень репозитория в DeepSeek Harness (DSH) и используй скиллы:
+Для работы **над проектом** открой DSH в `projects/<slug>/`: там свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/` (после `openspec init --tools dsh --scope project`).
 
-- `/openspec` — роутер: спроси, что делать дальше, или опиши задачу словами;
-- `/openspec-explore` — обсудить идею до плана;
-- `/openspec-propose <change-id>` — создать change-план (proposal, delta-спеки, design, tasks);
-- `/openspec-apply-change <change-id>` — реализовать задачи;
-- `/openspec-verify-change <change-id>` — проверить реализацию против плана;
-- `/openspec-archive-change <change-id>` — влить дельты в постоянные спеки и отправить change в архив;
-- `/new-pet-project <slug> <идея>` — завести новый пет-проект по шаблону.
+Для управления хабом (реестр, шаблоны, правила) — DSH в корне: `/openspec` — роутер по OpenSpec хаба; `/new-pet-project <slug> <full-repo-url> [описание]` — добавить проект в манифест, склонировать и подготовить его OpenSpec.
 
-Нетривиальное изменение поведения идёт через OpenSpec. Мелкие правки (опечатка, форматирование) можно делать напрямую. Полный процесс — [docs/WORKFLOW.md](docs/WORKFLOW.md).
+Полный OpenSpec-цикл (explore → propose → review → apply → verify → archive) — в [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
 ## Проверка
 
 ```powershell
 openspec validate --all
-openspec list --specs
+node scripts/projects.mjs check
 ```
 
-Эти же проверки OpenSpec запускаются в GitHub Actions на каждый push и pull request (`.github/workflows/openspec-validate.yml`).
+Эти проверки запускаются в GitHub Actions на каждый push и pull request (`.github/workflows/openspec-validate.yml`).
 
 ## Окружение
 
 - DSH читает [AGENTS.md](AGENTS.md) и скиллы из `.agents/skills/`.
-- OpenSpec CLI 2.4.1 установлен глобально; скиллы подключены в project scope (`skillsScope: project`).
+- OpenSpec CLI 2.4.1 установлен глобально; скиллы хаба подключены в project scope (`skillsScope: project`).
 - В машинный профиль OpenSpec добавлен workflow `verify`; остальные опциональные workflow выключены.
 - Установка, обновление и детали — [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
