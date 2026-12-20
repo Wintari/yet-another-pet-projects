@@ -13,7 +13,8 @@
 | `projects/<slug>/` | Локальный клон отдельного репозитория (в git не попадает). |
 | [`scripts/projects.py`](scripts/projects.py) | add / list / render / check / sync / status для проектов. |
 | [`openspec/`](openspec/) | OpenSpec самого хаба. У каждого пет-проекта — свой `openspec/` в его репозитории. |
-| [`docs/`](docs/) | Общие соглашения, шаблоны и заметки об окружении. |
+| [`docs/`](docs/) | Общие соглашения, ADR, заметки об окружении. |
+| [`templates/`](templates/README.md) | Шаблоны и практики по стекам (`templates/<stack>/`), общие — `templates/base/`. |
 | [`.agents/skills/`](.agents/skills/) | Скиллы DeepSeek Harness для хаба. |
 | [`AGENTS.md`](AGENTS.md) | Контракт для агентов; DSH загружает его автоматически. |
 
@@ -30,9 +31,11 @@ python scripts/projects.py check         # манифест + актуально
 
 После правки `projects.json`: `python scripts/projects.py render` — таблица в `projects/README.md` генерируется автоматически. Подробнее — [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
-## C++ проекты
+## Шаблоны стеков
 
-Стартовый набор C++ лежит в [docs/templates/cpp/README.md](docs/templates/cpp/README.md): `.clang-format` (дефолт из preview-репозитория), `.clang-tidy`, профиль `cppcheck` с Python-раннером. Скопируй файлы в корень нового C++ проекта. Общие практики и договорённости — [docs/CPP_PRACTICES.md](docs/CPP_PRACTICES.md).
+Шаблоны и живые практики для конкретных языков/стеков — [templates/README.md](templates/README.md). Общие, не зависящие от стека шаблоны проекта — [templates/base/](templates/base/README.md).
+
+Стековые детали намеренно не попадают в корневые документы: новый стек = папка `templates/<stack>/` и строка в индексе.
 
 ## Как работать
 

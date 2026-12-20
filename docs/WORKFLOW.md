@@ -125,23 +125,14 @@ python scripts/projects.py add <slug> <full-repo-url> --description "..." --stat
 python scripts/projects.py sync <slug>
 cd projects/<slug>
 openspec init --tools dsh --scope project --language ru
-# затем README.md и AGENTS.md из docs/templates/project-*.md и конфиг из project-openspec-config.yaml
+# затем README.md и AGENTS.md из templates/base/project-*.md и конфиг из project-openspec-config.yaml
 ```
 
-Шаблоны: `docs/templates/project-README.md`, `docs/templates/project-AGENTS.md`, `docs/templates/project-openspec-config.yaml`.
+Шаблоны: `templates/base/project-README.md`, `templates/base/project-AGENTS.md`, `templates/base/project-openspec-config.yaml`.
 
-## C++ проект
+## Шаблоны стеков
 
-Скопируй в корень проекта файлы из [docs/templates/cpp/](templates/cpp/README.md): `.clang-format`, `.clang-tidy`, `cppcheck-profile.json`, `cppcheck-suppressions.txt`, `run_cppcheck.py` (шаблонный README не копируй — у проекта свой).
-
-```powershell
-cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-clang-format --style=file -i path/to/file.cpp
-clang-tidy -p build path/to/file.cpp
-python run_cppcheck.py --build-dir build
-```
-
-Добавь эти команды в `## Checks` проекта. `clang-format`/`clang-tidy` нужны версии 22.1.8+ (LLVM 16 не читает часть ключей `.clang-format`), `cppcheck` — 2.23+. Новые общие договорённости C++ записывай в `docs/CPP_PRACTICES.md`.
+Шаблоны и живые практики для конкретных языков/стеков — [templates/README.md](../templates/README.md). Для проекта нужного стека следуй `templates/<stack>/README.md` (что копировать и какие проверки добавить в `## Checks`); практики — `templates/<stack>/PRACTICES.md`. Корневые документы стековых деталей не содержат.
 
 ## Полезно знать
 

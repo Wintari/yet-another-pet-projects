@@ -10,7 +10,7 @@
 
 1. этот файл;
 2. `projects.json` и `projects/README.md`, если задача про реестр;
-3. `projects/<slug>/AGENTS.md` и его README, если задача про проект; для C++ — ещё `docs/CPP_PRACTICES.md`;
+3. `projects/<slug>/AGENTS.md` и его README, если задача про проект; стек-специфичные правила — в `templates/<stack>/` (индекс: `templates/README.md`);
 4. для изменений хаба — релевантные спеки в `openspec/specs/` и активные change в `openspec/changes/`.
 
 В корне `openspec/` — только OpenSpec самого хаба (реестр, скрипты, шаблоны, документация). У каждого пет-проекта свой `openspec/` внутри его репозитория.
@@ -24,6 +24,7 @@
 - Не трогай секреты (`.env*`, ключи, credentials). Не делай `git commit` и `git push` без явной просьбы пользователя.
 - Не добавляй зависимости без необходимости; если добавил — объясни, зачем.
 - Прямые указания пользователя важнее этого файла; более близкий `AGENTS.md` проекта важнее корневых правил.
+- Стеко-специфичные детали (шаблоны, конфиги, практики) — только в `templates/<stack>/`, не в корневых документах.
 
 ## Рутина и решения
 
@@ -52,7 +53,7 @@
 - Корневые `/openspec-*` относятся к `openspec/` хаба. Для проекта выполняй те же OpenSpec-шаги, но с cwd проекта. Открыть DSH в `projects/<slug>/` можно как альтернативу — тогда его контекст загрузится сам, но это необязательно.
 - Новый проект: `/new-pet-project <slug> <full-repo-url> [описание]`. Реестр — `projects.json` + `projects/README.md`; после ручной правки `projects.json` — `python scripts/projects.py render`.
 - Синхронизация клонов: `python scripts/projects.py sync [slug]`; статус — `python scripts/projects.py status [slug]`. `sync` не трогает грязные клоны и делает только `--ff-only`.
-- C++ проект: скопируй шаблон из `docs/templates/cpp/` (`.clang-format`, `.clang-tidy`, `cppcheck-profile.json`, `cppcheck-suppressions.txt`, `run_cppcheck.py`). Общие практики — `docs/CPP_PRACTICES.md`; добавляй новые договорённости туда.
+- Стек проекта: открой `templates/README.md`, затем `templates/<stack>/README.md` и `PRACTICES.md`. Скопируй файлы шаблона по его README; общие шаблоны проекта — `templates/base/`.
 - Реестр и скрипты — часть хаба: изменения в них идут через OpenSpec хаба.
 
 ## Перед ответом «готово»
@@ -84,7 +85,7 @@
 | `docs/WORKFLOW.md` | подробный процесс |
 | `docs/ENVIRONMENT.md` | окружение, установка и обновление |
 | `docs/adr/` | принятые решения |
-| `docs/templates/` | шаблоны README, AGENTS.md и OpenSpec-конфига проекта |
-| `docs/templates/cpp/` | C++ шаблон: clang-format, clang-tidy, cppcheck-профиль, раннер |
-| `docs/CPP_PRACTICES.md` | общие практики C++ (живой документ) |
+| `templates/README.md` | индекс шаблонов стеков |
+| `templates/base/` | общие шаблоны проекта: README, AGENTS.md, OpenSpec-конфиг, ADR |
+| `templates/<stack>/` | шаблон, README и PRACTICES.md конкретного стека |
 | `.agents/skills/` | DSH-скиллы хаба |

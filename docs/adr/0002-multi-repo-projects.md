@@ -14,7 +14,7 @@
 1. `projects.json` в корне хаба — единственный машинный список. Поле `repo` — полный clone URL, который понимает `git clone` (`https://...`, `ssh://...`, `git@host:path`, `file://...`); скрипт не разбирает хост и не достраивает URL.
 2. `scripts/projects.py` — Python 3.11+, только стандартная библиотека (владелец предпочитает Python для скриптинга); команды `list`, `add`, `render`, `check`, `sync`, `status`. `sync` клонирует отсутствующие в `projects/<slug>/` и для существующих делает только `git pull --ff-only`, пропуская грязные клоны и клоны без upstream.
 3. `.gitignore`: `/projects/*` и `!/projects/README.md`. Манифест лежит в корне (`projects.json`) и отслеживается; `projects/README.md` — генерируемая витрина между маркерами, проверяемая `check`. Submodules не используются.
-4. Каждый пет-проект — самостоятельный репозиторий: свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/` (`openspec init --tools dsh --scope project --language ru`). Шаблоны — `docs/templates/project-*`.
+4. Каждый пет-проект — самостоятельный репозиторий: свой `AGENTS.md`, свой `openspec/` и свои `.agents/skills/` (`openspec init --tools dsh --scope project --language ru`). Шаблоны — `templates/base/` (общие) и `templates/<stack>/` (стековые).
 5. Корневой `openspec/` описывает только хаб. Управление всеми проектами и работа над ними ведутся из корня хаба: для проекта читается `projects/<slug>/AGENTS.md`, а команды OpenSpec/git запускаются с cwd `projects/<slug>/` и проверкой `root.path`. DSH, открытый в проекте, остаётся альтернативой. Обновлено 2026-12-20: владелец хочет управлять проектами именно из корня.
 
 ## Последствия

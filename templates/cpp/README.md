@@ -31,4 +31,4 @@ python run_cppcheck.py --build-dir build
 
 Для CI: `clang-format --style=file --dry-run -Werror ...`, `clang-tidy` можно запускать с `--warnings-as-errors='*'`, а `run_cppcheck.py` уже возвращает ненулевой код при находках (`--error-exitcode=1`).
 
-Общие практики и договорённости — в [docs/CPP_PRACTICES.md](../../CPP_PRACTICES.md).
+Общие практики — [PRACTICES.md](PRACTICES.md); решение о дефолтах — [ADR.md](ADR.md); индекс шаблонов — [../README.md](../README.md).

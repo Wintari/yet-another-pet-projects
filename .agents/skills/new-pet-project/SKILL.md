@@ -23,10 +23,10 @@ description: Register a new pet project that lives in its own git repository —
 3. Склонируй: `python scripts/projects.py sync <slug>`. Если clone не удался — остановись и покажи ошибку.
 4. В `projects/<slug>/` (только если файла ещё нет — существующее не затирай):
    - `openspec/` отсутствует → выполни `openspec init --tools dsh --scope project --language ru --no-animation` (с `CI=1`).
-   - `README.md` отсутствует → создай по `docs/templates/project-README.md`, замени `<НАЗВАНИЕ>`, `<slug>` и остальные плейсхолдеры.
-   - `AGENTS.md` отсутствует → создай по `docs/templates/project-AGENTS.md`, замени `<НАЗВАНИЕ>`.
-   - `openspec/config.yaml` только что сгенерирован → приведи к `docs/templates/project-openspec-config.yaml`, заменив `<НАЗВАНИЕ>` и `<одна строка о проекте.>` на описание проекта.
-   - если это C++ проект (есть `.cpp/.hpp` или пользователь сказал): скопируй в корень проекта `docs/templates/cpp/.clang-format`, `.clang-tidy`, `cppcheck-profile.json`, `cppcheck-suppressions.txt`, `run_cppcheck.py` (шаблонный README не копируй и существующие файлы не затирай); общие практики — `docs/CPP_PRACTICES.md`.
+   - `README.md` отсутствует → создай по `templates/base/project-README.md`, замени `<НАЗВАНИЕ>`, `<slug>` и остальные плейсхолдеры.
+   - `AGENTS.md` отсутствует → создай по `templates/base/project-AGENTS.md`, замени `<НАЗВАНИЕ>`.
+   - `openspec/config.yaml` только что сгенерирован → приведи к `templates/base/project-openspec-config.yaml`, заменив `<НАЗВАНИЕ>` и `<одна строка о проекте.>` на описание проекта.
+   - если пользователь назвал стек и для него есть `templates/<stack>/` — прочитай `templates/README.md` и `templates/<stack>/README.md`, примени шаблон по инструкции (обычно — скопировать файлы в корень проекта, не затирая существующие; шаблонный README не копируй). Стек-практики — `templates/<stack>/PRACTICES.md`.
 5. Покажи `git -C projects/<slug> status --short`. Не делай commit/push в проект без явной просьбы пользователя.
 6. Следующий шаг — работа из корня: попроси агента вести проект `<slug>` (он прочитает `projects/<slug>/AGENTS.md` и выполнит команды с cwd `projects/<slug>/`), затем `/openspec-propose <change-id>` (например, `bootstrap`). Открывать DSH в проекте не обязательно.
 
