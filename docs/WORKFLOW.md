@@ -130,6 +130,19 @@ openspec init --tools dsh --scope project --language ru
 
 Шаблоны: `docs/templates/project-README.md`, `docs/templates/project-AGENTS.md`, `docs/templates/project-openspec-config.yaml`.
 
+## C++ проект
+
+Скопируй в корень проекта файлы из [docs/templates/cpp/](templates/cpp/README.md): `.clang-format`, `.clang-tidy`, `cppcheck-profile.json`, `cppcheck-suppressions.txt`, `run_cppcheck.py` (шаблонный README не копируй — у проекта свой).
+
+```powershell
+cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+clang-format --style=file -i path/to/file.cpp
+clang-tidy -p build path/to/file.cpp
+python run_cppcheck.py --build-dir build
+```
+
+Добавь эти команды в `## Checks` проекта. `clang-format`/`clang-tidy` нужны версии 22.1.8+ (LLVM 16 не читает часть ключей `.clang-format`), `cppcheck` — 2.23+. Новые общие договорённости C++ записывай в `docs/CPP_PRACTICES.md`.
+
 ## Полезно знать
 
 - Корневые `/openspec-*` относятся к `openspec/` хаба. Для проекта выполняй те же шаги, но с cwd `projects/<slug>/` и после проверки `root.path`; можно также открыть DSH в самом проекте.

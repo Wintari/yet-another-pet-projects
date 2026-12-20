@@ -10,7 +10,7 @@
 
 1. этот файл;
 2. `projects.json` и `projects/README.md`, если задача про реестр;
-3. `projects/<slug>/AGENTS.md` и его README, если задача про проект;
+3. `projects/<slug>/AGENTS.md` и его README, если задача про проект; для C++ — ещё `docs/CPP_PRACTICES.md`;
 4. для изменений хаба — релевантные спеки в `openspec/specs/` и активные change в `openspec/changes/`.
 
 В корне `openspec/` — только OpenSpec самого хаба (реестр, скрипты, шаблоны, документация). У каждого пет-проекта свой `openspec/` внутри его репозитория.
@@ -52,6 +52,7 @@
 - Корневые `/openspec-*` относятся к `openspec/` хаба. Для проекта выполняй те же OpenSpec-шаги, но с cwd проекта. Открыть DSH в `projects/<slug>/` можно как альтернативу — тогда его контекст загрузится сам, но это необязательно.
 - Новый проект: `/new-pet-project <slug> <full-repo-url> [описание]`. Реестр — `projects.json` + `projects/README.md`; после ручной правки `projects.json` — `python scripts/projects.py render`.
 - Синхронизация клонов: `python scripts/projects.py sync [slug]`; статус — `python scripts/projects.py status [slug]`. `sync` не трогает грязные клоны и делает только `--ff-only`.
+- C++ проект: скопируй шаблон из `docs/templates/cpp/` (`.clang-format`, `.clang-tidy`, `cppcheck-profile.json`, `cppcheck-suppressions.txt`, `run_cppcheck.py`). Общие практики — `docs/CPP_PRACTICES.md`; добавляй новые договорённости туда.
 - Реестр и скрипты — часть хаба: изменения в них идут через OpenSpec хаба.
 
 ## Перед ответом «готово»
@@ -84,4 +85,6 @@
 | `docs/ENVIRONMENT.md` | окружение, установка и обновление |
 | `docs/adr/` | принятые решения |
 | `docs/templates/` | шаблоны README, AGENTS.md и OpenSpec-конфига проекта |
+| `docs/templates/cpp/` | C++ шаблон: clang-format, clang-tidy, cppcheck-профиль, раннер |
+| `docs/CPP_PRACTICES.md` | общие практики C++ (живой документ) |
 | `.agents/skills/` | DSH-скиллы хаба |

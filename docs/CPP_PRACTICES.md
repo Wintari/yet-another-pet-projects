@@ -1,0 +1,38 @@
+# Общие практики C++
+
+Живой документ. Сюда складываем договорённости по C++ пет-проектам по мере того, как они появляются в работе. Правила одного проекта остаются в его README/спеках; здесь — общее для всех.
+
+## Базовый профиль C++ проекта
+
+- **Стандарт:** C++20 (зафиксировано в `.clang-format`: `Standard: c++20`). Менять — только осознанным решением и фиксировать здесь.
+- **Форматирование:** [`.clang-format`](templates/cpp/.clang-format) — копия дефолта из [cpp-project-dev-stack-preview](https://github.com/Wintari/cpp-project-dev-stack-preview/blob/main/.clang-format) (commit `4124fa2`): 4 пробела, Allman, 120 колонок, указатель влево, C++20.
+  - Запуск: `clang-format --style=file -i <files>`; в CI — `clang-format --style=file --dry-run -Werror <files>`.
+  - Нужен LLVM/clang-format **22.1.8** (LLVM 16 не извлекает часть ключей).
+- **clang-tidy:** [`.clang-tidy`](templates/cpp/.clang-tidy) — clang-analyzer-*, bugprone-*, cert-*, cppcoreguidelines-*, modernize-*, performance-*, portability-*, readability-* с исключениями шумных проверок.
+  - `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON` → `clang-tidy -p build <file.cpp>`.
+  - В CI добавляй `--warnings-as-errors='*'`; в локальном профиле `WarningsAsErrors` пуст.
+- **cppcheck:** [профиль](templates/cpp/cppcheck-profile.json) + [подавления](templates/cpp/cppcheck-suppressions.txt) + [раннер](templates/cpp/run_cppcheck.py).
+  - `python run_cppcheck.py --build-dir build` (из корня проекта); требует `cppcheck` в PATH (2.23.0).
+  - Флаги: `--std=c++20`, `--enable=warning,style,performance,portability`, `--inline-suppr`, `--error-exitcode=1`.
+- **Compile database:** обязательна для clang-tidy/clangd/cppcheck; генерируй CMake с `CMAKE_EXPORT_COMPILE_COMMANDS=ON`.
+
+Шаблон целиком: [docs/templates/cpp/README.md](templates/cpp/README.md). Скопируй файлы в корень нового C++ проекта и добавь команды проверок в его `## Checks`.
+
+## Копилка практик
+
+Раздел пополняется по ходу работы. Пока здесь зафиксирован только стартовый тулинг; правила дизайна (владение, ошибки, границы API, аллокации, ABI и т. п.) добавляем, когда они реально сработали в проекте.
+
+### Шаблон записи
+
+```text
+### <Короткое правило>
+- Статус: предложено | принято
+- Почему: <какая проблема/опыт>
+- Как проверять: <команда, ревью, тест или ссылка на пример>
+```
+
+## Связанные документы
+
+- [docs/templates/cpp/README.md](templates/cpp/README.md) — как применять шаблон.
+- [docs/adr/0003-cpp-project-defaults.md](adr/0003-cpp-project-defaults.md) — решение о дефолтах C++.
+- [cpp-project-dev-stack-preview](https://github.com/Wintari/cpp-project-dev-stack-preview) — прежний обзор стека и тул-гайды (референс).

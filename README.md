@@ -30,6 +30,10 @@ python scripts/projects.py check         # манифест + актуально
 
 После правки `projects.json`: `python scripts/projects.py render` — таблица в `projects/README.md` генерируется автоматически. Подробнее — [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
+## C++ проекты
+
+Стартовый набор C++ лежит в [docs/templates/cpp/README.md](docs/templates/cpp/README.md): `.clang-format` (дефолт из preview-репозитория), `.clang-tidy`, профиль `cppcheck` с Python-раннером. Скопируй файлы в корень нового C++ проекта. Общие практики и договорённости — [docs/CPP_PRACTICES.md](docs/CPP_PRACTICES.md).
+
 ## Как работать
 
 **Управление — из корня хаба.** `/openspec` — OpenSpec хаба; `/new-pet-project <slug> <full-repo-url> [описание]` — добавить проект в манифест, склонировать и подготовить его OpenSpec.
