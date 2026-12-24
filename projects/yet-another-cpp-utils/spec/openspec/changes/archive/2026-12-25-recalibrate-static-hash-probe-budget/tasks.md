@@ -11,6 +11,7 @@
 
 - `ctest --test-dir build-optimize-probing --output-on-failure`: 32/32 passed.
 - `clang-format --dry-run -Werror`, `clang-tidy --warnings-as-errors=*`, `python runCppcheck.py`: all exit 0.
-- `probeNewPlan` minimum constexpr limit: 744021 of 1048576 with the 48-attempt budget.
+- `probeNewPlan` minimum constexpr limit: 700756 of 1048576 with the 48-attempt budget after the helper refactor (744021 before it).
 - Old-vs-new metrics re-run: `build-sim/compareResults.md`.
 - MaxProbe 5/6 curve metrics: `build-sim/compareLevels.md`.
+- [x] 1.7 Refactor buildPlan: extract `measureCandidate`, flatten perfect shrink; remove unnecessary `if constexpr`.
