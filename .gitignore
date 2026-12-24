@@ -13,9 +13,16 @@ Thumbs.db
 .idea/
 .vs/
 
-# Separate project repositories: clones are local, the manifest and this index are tracked
+# Project containers: spec/instructions are tracked; nested code clones stay local
 /projects/*
 !/projects/README.md
+!/projects/*/
+/projects/*/*
+!/projects/*/spec/
+!/projects/*/spec/**
+!/projects/*/.agents/
+!/projects/*/.agents/**
+!/projects/*/AGENTS.md
 
 # Common build output and caches (projects may add their own .gitignore)
 node_modules/

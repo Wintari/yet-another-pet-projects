@@ -30,5 +30,13 @@ jobs:
       - name: Validate specs and changes
         run: openspec validate --all
 
+      - name: Register and validate project stores
+        run: |
+          for spec in projects/*/spec; do
+            project="$(basename "$(dirname "$spec")")"
+            openspec store register "$spec" --id "$project" --yes
+            openspec validate --all --store "$project"
+          done
+
       - name: Validate projects registry
         run: python3 scripts/projects.py check

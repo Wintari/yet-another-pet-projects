@@ -23,4 +23,4 @@
 
 ## Ссылки
 
-- OpenSpec: `openspec/specs/` (capability-спеки этого репозитория)
+- OpenSpec store: `../spec/openspec/specs/` (id `<slug>`; спеки проекта живут в контейнере хаба)

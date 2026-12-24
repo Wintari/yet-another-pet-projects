@@ -1,17 +1,20 @@
 # Рабочий процесс
 
-Хаб не монолитен. Каждый пет-проект — отдельный Git-репозиторий; у хаба и у каждого проекта свой OpenSpec-корень, свой `AGENTS.md` и свои DSH-скиллы.
+Хаб не монолитен. Каждый пет-проект — отдельный Git-репозиторий с кодом. Его OpenSpec store, инструкции агента и скиллы живут рядом с code-репозиторием, в контейнере проекта внутри хаба. У хаба — свой OpenSpec-корень.
 
-## Два уровня
+## Контейнер проекта
 
 | Где | Что находится |
 |---|---|
-| Хаб (`yet-another-pet-projects`) | `projects.json`, `scripts/`, `docs/`, шаблоны, корневой `openspec/` |
-| Пет-проект (`projects/<slug>/`) | его код, README, `AGENTS.md`, `openspec/`, `.agents/skills/` |
+| Хаб (`yet-another-pet-projects`) | `projects.json`, `scripts/`, `docs/`, шаблоны, корневой `openspec/`, `AGENTS.md`, `.agents/skills/` |
+| Контейнер (`projects/<slug>/`) | `AGENTS.md`, `spec/` (OpenSpec store с id `<slug>`), `.agents/skills/` |
+| Code-репозиторий (`projects/<slug>/<slug>/`) | код, README с `## Checks`, `openspec/config.yaml` с `store: <slug>` |
 
-**Основной режим — DSH открыт в корне хаба.** Отсюда ведётся управление всеми проектами: реестр, `sync`, новый проект и работа над конкретным проектом. Для проекта `<slug>` читай `projects/<slug>/AGENTS.md` и его README, а команды OpenSpec и git запускай с рабочей директорией `projects/<slug>/` (workdir shell-инструмента или `Set-Location` в том же вызове). Перед записью проверь `openspec list --json` из этой директории: `root.path` должен указывать на `projects/<slug>/`, а не на корневой `openspec/`.
+`projects/<slug>/spec/` — OpenSpec store: `spec/openspec/{config.yaml,specs,changes}` и `spec/.openspec-store/store.yaml` (id `<slug>`, remote хаба). Store лежит в git хаба; вложенный code-репозиторий — отдельный клон, который хаб игнорирует. В code-репозитории нет `openspec/specs`, `openspec/changes`, `.agents/skills` и `AGENTS.md`: их роль выполняют store, контейнерный `.agents/skills` и `AGENTS.md`.
 
-Открыть DSH внутри `projects/<slug>/` тоже можно: тогда `.git` проекта становится projectRoot, и его `AGENTS.md`, `.agents/skills/` и `openspec/` подхватываются автоматически. Это альтернатива, а не требование.
+**Основной режим — DSH открыт в корне хаба.** Отсюда ведётся управление всеми проектами: реестр, `sync`, новый проект и работа над конкретным проектом. Для проекта `<slug>` явно прочитай `projects/<slug>/AGENTS.md`; README — у code-репозитория (`projects/<slug>/<slug>/README.md`). Команды git и правки кода — с cwd `projects/<slug>/<slug>/`. Команды OpenSpec — из cwd code-репозитория (минимальный `openspec/config.yaml` указывает на store) или из корня хаба с `--store <slug>`. Перед записью проверь `openspec list --json` из code-репозитория: `root.path` должен указывать на `projects/<slug>/spec`, `root.store_id` — на `<slug>`, а не на корневой `openspec/`.
+
+Проектный `AGENTS.md` лежит в контейнере, а не в code-репозитории. DSH, открытый в code-репозитории, видит корнем его `.git` и не подхватывает правила хаба/контейнера; если открываешь его там, читай `projects/<slug>/AGENTS.md` явно. Основной режим — корень хаба.
 
 ## Рутина и решения
 
@@ -19,21 +22,24 @@
 
 ## Что где лежит
 
-Пути ниже — относительно корня того репозитория, о котором идёт речь (хаб — корень, проект — `projects/<slug>/`):
-
-| Артефакт | Где | Смысл |
+| Артефакт | Хаб | Проект `<slug>` |
 |---|---|---|
-| Постоянная спека | `openspec/specs/<capability>/spec.md` | Как система должна вести себя сейчас. Обновляется при архивации change. |
-| Change | `openspec/changes/<change-id>/` | `proposal.md`, delta-спеки, `design.md` (не всегда), `tasks.md`. |
-| Архив | `openspec/changes/archive/` | История завершённых change. Не источник истины. |
-| Правила | `AGENTS.md`, `openspec/config.yaml` | Как агент работает и что пишет в артефакты. |
+| Постоянная спека | `openspec/specs/<capability>/spec.md` | `projects/<slug>/spec/openspec/specs/<capability>/spec.md` |
+| Change | `openspec/changes/<change-id>/` | `projects/<slug>/spec/openspec/changes/<change-id>/` |
+| Архив | `openspec/changes/archive/` | `projects/<slug>/spec/openspec/changes/archive/` |
+| Конфиг OpenSpec | `openspec/config.yaml` | `projects/<slug>/spec/openspec/config.yaml`; в code-репозитории — `projects/<slug>/<slug>/openspec/config.yaml` с `store: <slug>` |
+| Store | — | `projects/<slug>/spec/.openspec-store/store.yaml` (`id: <slug>`) |
+| Правила агента | `AGENTS.md` | `projects/<slug>/AGENTS.md` |
+| Скиллы | `.agents/skills/` | `projects/<slug>/.agents/skills/` |
+
+В change лежат `proposal.md`, delta-спеки, `design.md` (не всегда) и `tasks.md`. Архив — история завершённых change, не источник истины.
 
 ## Имена
 
-- `slug` — kebab-case; совпадает со slug в `projects.json` и с папкой локального клона `projects/<slug>/`.
+- `slug` — kebab-case; совпадает со slug в `projects.json`, id OpenSpec store и именем code-папки `projects/<slug>/<slug>/`.
 - В пет-проекте: `change-id` — `<verb>-<object>` (`add-rate-limit`), capability — локальное имя (`parser`, `core`).
 - В хабе: `change-id` — `hub-<verb>-<object>`, capability — `hub-<capability>`.
-- Внутри `openspec/changes/` и `openspec/specs/` — один сегмент имени, без вложенных папок-неймспейсов.
+- Внутри `openspec/changes/` и `openspec/specs/` (хаба или `projects/<slug>/spec/openspec/`) — один сегмент имени, без вложенных папок-неймспейсов.
 
 ## Когда change не нужен
 
@@ -42,7 +48,9 @@
 
 В остальных случаях — OpenSpec. Если сомневаешься, начни с `/openspec-explore`: он не меняет код.
 
-## Шаги (для хаба — из корня; для проекта — с cwd `projects/<slug>/`)
+## Шаги (для хаба — из корня; для проекта — из cwd `projects/<slug>/<slug>/` или с `--store <slug>` из корня хаба)
+
+В примерах команды для хаба. Для проекта добавь `--store <slug>` (если команда его принимает) либо выполни ту же команду из code-репозитория после проверки `openspec list --json`.
 
 ### 1. Посмотреть состояние
 
@@ -58,7 +66,7 @@ openspec status --change <change-id>
 
 ### 3. Propose
 
-`/openspec-propose <change-id>` создаёт в `openspec/changes/<change-id>/`:
+`/openspec-propose <change-id>` создаёт в `openspec/changes/<change-id>/` (у проекта — в `projects/<slug>/spec/openspec/changes/<change-id>/`):
 
 - `proposal.md` — зачем это и что меняется;
 - `specs/.../spec.md` — delta-требования (ADDED / MODIFIED / REMOVED);
@@ -82,11 +90,11 @@ openspec status --change <change-id>
 
 ### 6. Verify и проверки
 
-`/openspec-verify-change <change-id>` — проверка реализации против артефактов change (включена в профиль). Это суждение агента, а не доказательство: оно не заменяет тесты и CI. Сначала должны пройти проверки из раздела `## Checks` README проекта, затем — `openspec validate --all`.
+`/openspec-verify-change <change-id>` — проверка реализации против артефактов change (включена в профиль). Это суждение агента, а не доказательство: оно не заменяет тесты и CI. Сначала должны пройти проверки из раздела `## Checks` README code-репозитория, затем `openspec validate --all` (для проекта — `openspec validate --all --store <slug>` из корня хаба или из cwd code-репозитория).
 
 ### 7. Archive
 
-`/openspec-archive-change <change-id>` — дельты вливаются в `openspec/specs/`, change переезжает в `openspec/changes/archive/`. После архивации ещё раз выполни `openspec validate --all`.
+`/openspec-archive-change <change-id>` — дельты вливаются в `openspec/specs/` (у проекта — в `projects/<slug>/spec/openspec/specs/`), change переезжает в `openspec/changes/archive/`. После архивации ещё раз выполни `openspec validate --all`.
 
 ## Проекты: манифест и клоны
 
@@ -102,7 +110,7 @@ python scripts/projects.py status      # ветка и изменения по �
 python scripts/projects.py list
 ```
 
-`projects/README.md` — генерируемая витрина (таблица между маркерами). Не правь её вручную: правь манифест и запускай `render`. Клоны лежат в `projects/<slug>/`, они в `.gitignore` (в отличие от `projects.json` и `projects/README.md`).
+`projects/README.md` — генерируемая витрина: таблицу между маркерами не правь вручную — правь манифест и запускай `render`; текст вокруг маркеров можно править. Code-репозитории клонируются в `projects/<slug>/<slug>/` и в git хаба не попадают. В контейнере хаб отслеживает `AGENTS.md` и `spec/**`; вложенный code-репозиторий игнорируется.
 
 `sync` никогда не делает force/reset: грязные клоны и клоны без upstream пропускаются; для существующих используется только `git pull --ff-only`.
 
@@ -116,19 +124,22 @@ python scripts/projects.py list
 /new-pet-project <slug> <full-repo-url> [краткое описание]
 ```
 
-Скилл добавит запись в `projects.json`, перегенерирует реестр, склонирует проект в `projects/<slug>/`, выполнит `openspec init --tools dsh --scope project --language ru` (если OpenSpec ещё не инициализирован), положит шаблоны README и AGENTS.md и предложит следующий шаг. Коммит и push в проект — только с твоего согласия.
+Скилл добавит запись в `projects.json`, перегенерирует реестр, склонирует code-репозиторий в `projects/<slug>/<slug>/` и подготовит контейнер: OpenSpec store `projects/<slug>/spec/` с id `<slug>`, `AGENTS.md` по `templates/base/project-AGENTS.md`, конфиг store по `templates/base/project-openspec-config.yaml`. В code-репозитории останется `openspec/config.yaml` с `store: <slug>` и README по `templates/base/project-README.md`. Коммит и push — только с твоего согласия.
 
 Вручную:
 
 ```powershell
 python scripts/projects.py add <slug> <full-repo-url> --description "..." --status idea
 python scripts/projects.py sync <slug>
-cd projects/<slug>
-openspec init --tools dsh --scope project --language ru
-# затем README.md и AGENTS.md из templates/base/project-*.md и конфиг из project-openspec-config.yaml
+openspec store setup <slug> --path projects/<slug>/spec --no-init-git --remote <clone-url-хаба>
+# затем:
+# projects/<slug>/AGENTS.md из templates/base/project-AGENTS.md
+# projects/<slug>/spec/openspec/config.yaml из templates/base/project-openspec-config.yaml
+# projects/<slug>/<slug>/openspec/config.yaml: store: <slug>
+# projects/<slug>/<slug>/README.md из templates/base/project-README.md, если README ещё нет
 ```
 
-Шаблоны: `templates/base/project-README.md`, `templates/base/project-AGENTS.md`, `templates/base/project-openspec-config.yaml`.
+Шаблоны: `templates/base/project-AGENTS.md`, `templates/base/project-README.md`, `templates/base/project-openspec-config.yaml`.
 
 ## Шаблоны стеков
 
@@ -136,8 +147,10 @@ openspec init --tools dsh --scope project --language ru
 
 ## Полезно знать
 
-- Корневые `/openspec-*` относятся к `openspec/` хаба. Для проекта выполняй те же шаги, но с cwd `projects/<slug>/` и после проверки `root.path`; можно также открыть DSH в самом проекте.
-- У каждого проекта свой `openspec/`; `openspec init` в корне уже выполнен и для проектов его повторять не надо.
+- Корневые `/openspec-*` относятся к `openspec/` хаба. Для проекта — `--store <slug>` или cwd code-репозитория.
+- У каждого проекта свой OpenSpec store `projects/<slug>/spec/` с id `<slug>`; `openspec init` в корне уже выполнен и для проектов его повторять не надо.
+- Проектный `AGENTS.md` лежит в контейнере и не попадает в code-репозиторий; в корневой сессии читай его явно. Основной режим — корень хаба.
+- После clone хаба на новой машине store нужно зарегистрировать локально: `openspec store register projects/<slug>/spec --id <slug> --yes`; затем `openspec validate --all --store <slug>`.
 - `design.md` живёт в change; в постоянную спеку попадает только поведение.
 - Не читай архив без необходимости и не используй его как описание текущего поведения.
 - Обновление CLI и скиллов — в [ENVIRONMENT.md](ENVIRONMENT.md).
