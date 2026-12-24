@@ -93,3 +93,45 @@ For every set of N distinct supported keys with N ≤ `maxKeys`, `makeMap<Entrie
 #### Scenario: Over the limit
 - **WHEN** `yautils::makeMap` is instantiated with 1025 keys
 - **THEN** the program is ill-formed with a diagnostic mentioning `maxKeys`
+
+### Requirement: Plan selection by worst probe
+
+`yautils::makeMap<Entries>()` SHALL select, among the deterministic multiplier candidates examined within its compile-time budget, a plan whose maximum number of slots checked for a present key (`maxProbe`) is minimal. Among plans with equal minimal `maxProbe`, it SHALL select the one with the lowest total number of successful probes (the lowest average probe length). Average probe length SHALL NOT override a higher `maxProbe`.
+
+Candidate evaluation SHALL stop as soon as the candidate can no longer improve this lexicographic `(maxProbe, totalProbes)` ordering.
+
+#### Scenario: Lower worst probe wins
+- **WHEN** one candidate has a lower `maxProbe` but a higher average probe count than another candidate
+- **THEN** `makeMap` selects the candidate with the lower `maxProbe`
+
+#### Scenario: Equal worst probe uses lower average
+- **WHEN** two candidates have the same minimal `maxProbe` and different average probe lengths
+- **THEN** `makeMap` selects the candidate with the lower total number of successful probes
+
+#### Scenario: Early rejection preserves the best plan
+- **WHEN** a later candidate exceeds the best recorded `maxProbe`, or has reached it with a total probe count that cannot improve the best
+- **THEN** that candidate is abandoned and the best recorded plan remains selected
+
+### Requirement: Perfect capacity preference
+
+When a perfect plan (`maxProbe == 1`) is found for the ordinary `4B` capacity, where `B = std::bit_ceil(N)`, `makeMap` SHALL spend the remaining search budget looking for perfect layouts at `2B` and `B`, and SHALL use the smallest perfect capacity it finds. If no perfect layout is found at a smaller capacity, it SHALL keep the perfect larger-capacity plan and SHALL NOT replace it with a non-perfect plan of any smaller capacity.
+
+#### Scenario: Smaller perfect exists
+- **WHEN** a perfect layout exists at `B` or `2B` within the remaining budget
+- **THEN** the table uses the smallest such perfect capacity
+
+#### Scenario: Only the larger perfect exists
+- **WHEN** the search finds a perfect `4B` layout but no perfect smaller-capacity layout
+- **THEN** the `4B` perfect plan remains selected
+
+### Requirement: Bounded lookup
+
+Every plan selected by `makeMap` SHALL record its `maxProbe`. Lookup SHALL check at most `maxProbe` consecutive slots from the home slot and SHALL return `nullptr` after those checks when the key is absent. The same bounded walk SHALL apply to every `maxProbe`, including `maxProbe == 1` (the home slot only) and large values; the compiler MAY unroll the loop because the bound is constant.
+
+#### Scenario: Bounded absent lookup
+- **WHEN** the selected plan has any `maxProbe` and the queried key is absent
+- **THEN** `find` returns `nullptr` after at most `maxProbe` slot checks without reading beyond the recorded bound
+
+#### Scenario: Large maxProbe remains bounded
+- **WHEN** a valid plan has a large `maxProbe`, for example greater than five
+- **THEN** `find` still finds every present key and rejects absent keys within the same `maxProbe` bound
