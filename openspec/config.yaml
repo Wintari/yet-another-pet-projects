@@ -7,11 +7,12 @@ context: |
 
   Repo: yet-another-pet-projects — the public hub repository for many independent pet projects.
   This OpenSpec root covers the hub itself: registry, scripts, docs, templates and the shared agent workflow.
-  Project code lives in its own git repositories, cloned under projects/<slug>/<slug>/ (ignored by the hub).
+  A project is worked on from its container projects/<slug>/ (AGENTS.md and spec/); its code is the
+  nested git repository projects/<slug>/<slug>/ (code and README only, no openspec/ directory).
   Project OpenSpec lives in hub-tracked stores at projects/<slug>/spec/ with store id <slug>;
   project agent instructions are projects/<slug>/AGENTS.md, and project skills are projects/<slug>/.agents/skills/.
-  From the hub root or a container use --store <slug>; a code repository's minimal openspec/config.yaml
-  contains store: <slug> and resolves to its project store.
+  Project OpenSpec commands must use --store <slug> from the container, hub root or code cwd; without
+  --store, OpenSpec inside the hub resolves the hub's root openspec/ instead of the project store.
   Hub change ids use the hub- prefix: hub-<verb>-<object>; hub capabilities use hub-<capability>.
   Before editing, read AGENTS.md; keep changes scoped to the hub.
 skillsScope: project

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Это `AGENTS.md` пет-проекта `<НАЗВАНИЕ>` — инструкции для агента в контейнере проекта. Он лежит в `projects/<slug>/AGENTS.md` в хабе yet-another-pet-projects, а не в code-репозитории. Если DSH открыт в code-репозитории, файл из родительского контейнера не подхватится — читай его явно; основной режим — из корня хаба.
+Это `AGENTS.md` пет-проекта `<НАЗВАНИЕ>` — инструкции для агента в контейнере проекта. Он лежит в `projects/<slug>/AGENTS.md` в хабе yet-another-pet-projects, а не в code-репозитории. Работа над проектом идёт из контейнера `projects/<slug>/`: там лежат этот файл и `spec/`, и DSH подхватывает `AGENTS.md`. В code-репозитории `projects/<slug>/<slug>/` — только код, тесты и README, без `openspec/`. Если DSH открыт в code-репозитории, этот файл не подхватится — читай его явно.
 
 ## Что это
 
@@ -19,7 +19,7 @@
 
 ## OpenSpec
 
-- Основной режим — из корня хаба. Из него команды проекта требуют `--store <slug>`. Из code-репозитория `projects/<slug>/<slug>/` работает обычный вызов: его `openspec/config.yaml` содержит `store: <slug>`. Перед записью проверь `openspec list --json`: `root.path` = `projects/<slug>/spec`, `root.store_id` = `<slug>`.
+- Работа над проектом — из контейнера `projects/<slug>/` (`AGENTS.md` и `spec/`). OpenSpec-команды проекта выполняй с `--store <slug>` из контейнера, корня хаба или cwd code-репозитория: без `--store` внутри хаба OpenSpec найдёт корневой `openspec/` хаба, а не store. Перед записью проверь `openspec list --store <slug> --json`: `root.path` = `projects/<slug>/spec`, `root.store_id` = `<slug>`.
 - Мелкие правки без изменения поведения — напрямую, change не заводи.
 - Нетривиальные изменения поведения — через OpenSpec store проекта:
   1. `/openspec-explore` — если идея или требования неясны.
@@ -27,13 +27,13 @@
   3. Покажи пользователю план и дождись согласия; правки плана — `/openspec-update-change <change-id>`.
   4. `/openspec-apply-change <change-id>` — иди по `tasks.md`, отмечай чекбоксы; отклоняться от спеки без обновления change нельзя.
   5. Проверки → `/openspec-verify-change <change-id>` → `/openspec-archive-change <change-id>`.
-- `openspec validate --all` должен проходить: из code-репозитория или `openspec validate --all --store <slug>` из корня хаба; после архивации — тоже.
+- `openspec validate --all --store <slug>` должен проходить; после архивации — тоже.
 - Постоянная спека — `projects/<slug>/spec/openspec/specs/<capability>/spec.md`; `design.md` живёт только в change.
 - `openspec-*` в `.agents/skills/` сгенерированы: не правь их вручную.
 
 ## Перед ответом «готово»
 
 1. Пройдены проверки из `## Checks` README (или честно сказано, что их нет).
-2. `openspec validate --all` проходит, если менялись спеки или change.
+2. `openspec validate --all --store <slug>` проходит, если менялись спеки или change.
 3. `git diff` просмотрен; лишние файлы не затронуты.
 4. В ответе: что изменено, чем проверено, что осталось открытым.

@@ -4,13 +4,13 @@
 
 ## Агент делает сам
 
-- работает из корня хаба: для команд проекта `<slug>` использует cwd `projects/<slug>/<slug>/` или `--store <slug>`, проверяет `openspec list --json` → `root.path` = `projects/<slug>/spec` и `root.store_id` = `<slug>`; читает `AGENTS.md` хаба, явно `projects/<slug>/AGENTS.md`, README code-репозитория, релевантные спеки и активные changes, смотрит `openspec list` и `openspec status`;
+- работает над проектом из контейнера `projects/<slug>/` (там `AGENTS.md` и `spec/`), а хабом и реестром управляет из корня; для команд проекта использует `--store <slug>` и проверяет `openspec list --store <slug> --json` → `root.path` = `projects/<slug>/spec` и `root.store_id` = `<slug>`; читает `AGENTS.md` проекта, README code-репозитория, релевантные спеки и активные changes, смотрит `openspec list --store <slug>` и `openspec status`;
 - решает, нужен ли change (мелкие правки — напрямую), и сам проходит `/openspec-explore` → `/openspec-propose` → `/openspec-update-change` (если план меняется) → `/openspec-apply-change` → `/openspec-verify-change` → `/openspec-archive-change`;
 - пишет и правит артефакты change в согласованном scope, отмечает чекбоксы в `tasks.md`, запускает проверки из `## Checks` code-репозитория и `openspec validate --all` (хаб) или `openspec validate --all --store <slug>` (проект);
 - после архивации обновляет документацию, если она затронута;
 - докладывает коротко: что изменено, чем проверено, что осталось открытым.
 
-Не нужно спрашивать разрешения на `list`, `status`, `validate`, чтение файлов, правку `tasks.md`, запуск тестов и прочую механику. Не нужно просить пользователя самого вводить OpenSpec-команды.
+Не нужно спрашивать разрешения на `list`, `status`, `validate`, чтение файлов, правку `tasks.md`, запуск тестов и прочую механику. Не нужно просить пользователя самого вводить OpenSpec-команды. Команды OpenSpec проекта всегда идут с `--store <slug>`: без него внутри хаба OpenSpec найдёт корневой `openspec/` хаба, а не проектный store.
 
 ## Что выносится пользователю
 

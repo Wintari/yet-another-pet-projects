@@ -41,9 +41,9 @@ python scripts/projects.py check         # манифест + актуально
 
 **Управление — из корня хаба.** `/openspec` — OpenSpec хаба; `/new-pet-project <slug> <full-repo-url> [описание]` — добавить проект в манифест, склонировать и подготовить его OpenSpec store.
 
-Работа над проектом `<slug>` тоже идёт из корня: попроси агента «в проекте `<slug>` ...». Он явно прочитает `projects/<slug>/AGENTS.md` и README code-репозитория `projects/<slug>/<slug>/README.md`, а git выполнит с рабочим каталогом `projects/<slug>/<slug>/`. OpenSpec-команды можно запускать оттуда же (конфиг указывает на store) или из корня хаба с `--store <slug>`. Проверка перед записью: `openspec list --json` из code-репозитория показывает `root.path` = `projects/<slug>/spec` и `root.store_id` = `<slug>`, а не корневой `openspec/`.
+Работа над проектом `<slug>` идёт из контейнера `projects/<slug>/`: там `AGENTS.md` и `spec/`, и DSH подхватывает инструкции проекта. Code-репозиторий — `projects/<slug>/<slug>/` (только код, тесты и README); git-команды выполняй с его cwd. OpenSpec-команды проекта — с `--store <slug>` из контейнера, корня хаба или cwd code-репозитория. Проверка перед записью: `openspec list --store <slug> --json` показывает `root.path` = `projects/<slug>/spec` и `root.store_id` = `<slug>`. В code-репозитории каталога `openspec/` нет; без `--store` внутри хаба OpenSpec найдёт корневой `openspec/` хаба, а не store.
 
-Открывать DSH в code-репозитории не нужно: проектный `AGENTS.md` лежит в контейнере; DSH, открытый в code-репозитории, его не подхватит. Если DSH открыт не в корне хаба, читай его явно.
+Открывать DSH в code-репозитории не нужно: проектный `AGENTS.md` лежит в контейнере и там подхватывается; DSH, открытый в code-репозитории, его не загрузит. Если DSH открыт вне контейнера, читай `projects/<slug>/AGENTS.md` явно.
 
 Полный OpenSpec-цикл (explore → propose → review → apply → verify → archive) — в [docs/WORKFLOW.md](docs/WORKFLOW.md).
 
