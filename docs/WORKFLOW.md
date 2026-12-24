@@ -96,6 +96,10 @@ openspec status --change <change-id>
 
 `/openspec-archive-change <change-id>` — дельты вливаются в `openspec/specs/` (у проекта — в `projects/<slug>/spec/openspec/specs/`), change переезжает в `openspec/changes/archive/`. После архивации ещё раз выполни `openspec validate --all` (для проекта — с `--store <slug>`).
 
+### 8. Pull request и слияние
+
+Все изменения в `main` — через отдельную ветку и pull request (MR) с ревью пользователя. После ревью и зелёных проверок MR вливается **только через Squash and merge**; merge-коммиты и rebase запрещены. Squash-коммит становится единственным коммитом изменения в `main`.
+
 ## Проекты: манифест и клоны
 
 Единственный машинный список — `projects.json` в корне хаба. У записи: `slug`, `repo` (полный clone URL), `description`, `status`. `repo` — полная ссылка, которую принимает `git clone`: `https://...`, `ssh://...`, `git@host:path`, `file://...`; скрипт не разбирает хост и не достраивает URL.

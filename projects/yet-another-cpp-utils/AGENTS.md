@@ -35,6 +35,7 @@
 - Имена — kebab-case. Change-id — `<verb>-<object>` (например, `add-rate-limit`); capability — локальное имя (`core`, `parser`).
 - Не трогай секреты и не делай `git commit` / `git push` без явной просьбы пользователя.
 - Все изменения в `main` — только через отдельную ветку и pull request (MR) с ревью пользователя. Не коммить напрямую в `main` и не мержить PR без явного согласия.
+- Все MR вливаются только через **squash merge** (GitHub «Squash and merge»); merge-коммиты и rebase запрещены.
 - Не добавляй зависимости без необходимости; если добавил — объясни, зачем.
 - Исключения и RTTI запрещены: API и реализация — `noexcept`, без `throw`; библиотеки собираются с `-fno-exceptions -fno-rtti`.
 - Имена: camelCase для функций, переменных, файлов и папок; CamelCase для типов; snake_case запрещён. Исключения для имён файлов/папок — только конвенционные (`CMakeLists.txt`, `README.md`, `.github/`, OpenSpec change-id, внешние skill-имена и устанавливаемые CMake package-файлы вроде `cpp_utils-config.cmake` / `cpp_utils-targets.cmake`) и служебные имена контейнера (`AGENTS.md`, `spec/`, `.agents/`). Шаблонные параметры — значащие (`ValueT`, `ErrorT`, не `T`/`E`). Логические операторы — `and`, `or`, `not`; `&&` только для rvalue-ссылок.
