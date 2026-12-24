@@ -23,4 +23,4 @@ python scripts/projects.py check      # проверить манифест и �
 
 `repo` — полный clone URL, который понимает `git clone`: HTTPS, SSH, self-hosted GitLab, `file://` и т. п. Скрипт не разбирает хост и не достраивает URL. Для HTTPS-ссылок таблица делает кликабельную ссылку, SSH-строки показываются кодом.
 
-У каждого проекта свой OpenSpec store `projects/<slug>/spec/` с id `<slug>`: внутри `spec/openspec/` и `spec/.openspec-store/store.yaml`; он коммитится в хаб. В code-репозитории остаётся только `openspec/config.yaml` с `store: <slug>`: из его cwd команды OpenSpec работают с store, а из корня хаба нужен `--store <slug>`. В корневом `openspec/` остаются только изменения самого хаба.
+У каждого проекта свой OpenSpec store `projects/<slug>/spec/` с id `<slug>`: внутри `spec/openspec/` и `spec/.openspec-store/store.yaml`; он коммитится в хаб. В code-репозитории каталога `openspec/` нет — только код, тесты и README. Команды OpenSpec для проекта выполняй с `--store <slug>` из контейнера, корня хаба или cwd code-репозитория: без `--store` внутри хаба OpenSpec найдёт корневой `openspec/` хаба, а не store. В корневом `openspec/` остаются только изменения самого хаба.

@@ -9,8 +9,10 @@ context: |
   Project: <НАЗВАНИЕ> — <одна строка о проекте.>
   This OpenSpec store belongs to one independent pet project and lives in the
   yet-another-pet-projects hub at projects/<slug>/spec (store id: <slug>).
-  The code repository is projects/<slug>/<slug>; its openspec/config.yaml
-  contains only `store: <slug>` and points here.
+  The code repository is projects/<slug>/<slug>; it contains code and README only,
+  with no openspec/ directory. Project OpenSpec commands use --store <slug> from
+  the container, hub root or code cwd; without --store inside the hub they
+  resolve the hub's root openspec/ instead of this store.
   Capability names are local to this project and kebab-case.
   Change ids are kebab-case <verb>-<object> (for example, add-rate-limit).
 skillsScope: project
@@ -33,4 +35,4 @@ operations:
       - Before marking a task done, run the checks declared in the project's README.
   archive:
     guidance:
-      - Run `openspec validate --all` from the code repository (or `openspec validate --all --store <slug>` from the hub root) and report the result before archiving.
+      - Run `openspec validate --all --store <slug>` and report the result before archiving.

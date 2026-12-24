@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Это инструкции пет-проекта `yet-another-cpp-utils` в контейнере `projects/yet-another-cpp-utils/` хаба `yet-another-pet-projects`. Если DSH открыт в code-репозитории, файл из родительского контейнера не подхватится — открывай DSH лучше из корня хаба и читай `projects/yet-another-cpp-utils/AGENTS.md` явно. Прямые указания пользователя важнее.
+Это инструкции пет-проекта `yet-another-cpp-utils` в контейнере `projects/yet-another-cpp-utils/` хаба `yet-another-pet-projects`. Работай с AI из контейнера: здесь `AGENTS.md` и `spec/`, и DSH подхватывает этот файл. В code-репозитории `AGENTS.md` нет; если DSH открыт там, прочитай `projects/yet-another-cpp-utils/AGENTS.md` явно. Прямые указания пользователя важнее.
 
 ## Где что лежит
 
@@ -10,7 +10,7 @@
 - `projects/yet-another-cpp-utils/spec/` — OpenSpec store с id `yet-another-cpp-utils`: `spec/openspec/{config.yaml,specs,changes}` и `spec/.openspec-store/store.yaml`.
 - `projects/yet-another-cpp-utils/AGENTS.md` — этот файл.
 - `projects/yet-another-cpp-utils/.agents/skills/` — проектные скиллы.
-- `projects/yet-another-cpp-utils/yet-another-cpp-utils/openspec/config.yaml` — минимальный указатель в code-репозитории: `store: yet-another-cpp-utils`.
+- В code-репозитории `projects/yet-another-cpp-utils/yet-another-cpp-utils/` нет каталога `openspec/` — только код, тесты и README.
 
 ## Что это
 
@@ -22,10 +22,11 @@
 
 ## Организация работы
 
-- Основной режим — DSH открыт в корне хаба. Открывать DSH в code-репозитории не нужно: там `AGENTS.md` не загрузится автоматически. Если DSH открыт не в корне хаба, прочитай этот файл явно.
-- Код, тесты и README меняй в code-репозитории `projects/yet-another-cpp-utils/yet-another-cpp-utils/`; git-команды для него выполняй с cwd `projects/yet-another-cpp-utils/yet-another-cpp-utils/`.
-- OpenSpec-команды выполняй из code-репозитория (его `openspec/config.yaml` указывает на store) или из корня хаба с `--store yet-another-cpp-utils`.
-- Перед записью проверь `openspec list --json` из code-репозитория: `root.path` должен указывать на `projects/yet-another-cpp-utils/spec`, `root.store_id` = `yet-another-cpp-utils`, а не на корневой `openspec/`.
+- Работа с AI над проектом — из контейнера `projects/yet-another-cpp-utils/`: здесь `AGENTS.md` и `spec/`, DSH подхватывает этот файл. Из корня хаба ведётся управление хабом; если сессия открыта там, прочитай этот файл явно.
+- Открывать DSH в code-репозитории не нужно: его `.git` становится корнем, и `AGENTS.md` из контейнера не загрузится. Если DSH открыт там, читай `projects/yet-another-cpp-utils/AGENTS.md` явно.
+- Код, тесты и README меняй в code-репозитории `projects/yet-another-cpp-utils/yet-another-cpp-utils/`; git-команды для него выполняй с его cwd.
+- OpenSpec-команды выполняй с `--store yet-another-cpp-utils` из контейнера, корня хаба или cwd code-репозитория. Без `--store` внутри хаба OpenSpec найдёт корневой `openspec/` хаба, а не store.
+- Перед записью проверь `openspec list --store yet-another-cpp-utils --json`: `root.path` должен указывать на `projects/yet-another-cpp-utils/spec`, `root.store_id` = `yet-another-cpp-utils`.
 
 ## Правила
 
@@ -49,14 +50,14 @@
   3. Покажи пользователю план и дождись согласия; правки плана — `/openspec-update-change <change-id>`.
   4. `/openspec-apply-change <change-id>` — иди по `tasks.md`, отмечай чекбоксы; отклоняться от спеки без обновления change нельзя.
   5. Проверки → `/openspec-verify-change <change-id>` → `/openspec-archive-change <change-id>`.
-- Из code-репозитория: `openspec list --json`, `openspec validate --all`. Из корня хаба: `openspec list --store yet-another-cpp-utils --json`, `openspec validate --all --store yet-another-cpp-utils`.
-- `openspec validate --all` (или с `--store yet-another-cpp-utils` из корня хаба) должен проходить; после архивации — тоже.
+- Всегда с `--store yet-another-cpp-utils`: `openspec list --store yet-another-cpp-utils --json`, `openspec validate --all --store yet-another-cpp-utils` — из контейнера, корня хаба или cwd code-репозитория. Без `--store` внутри хаба OpenSpec найдёт корневой `openspec/` хаба.
+- `openspec validate --all --store yet-another-cpp-utils` должен проходить; после архивации — тоже.
 - Постоянная спека — `projects/yet-another-cpp-utils/spec/openspec/specs/<capability>/spec.md`; `design.md` живёт только в change.
 - Сгенерированные `openspec-*` скиллы в `projects/yet-another-cpp-utils/.agents/skills/` не правь вручную.
 
 ## Перед ответом «готово»
 
 1. Пройдены проверки из `## Checks` README code-репозитория (или честно сказано, что их нет).
-2. `openspec validate --all` проходит, если менялись спеки или change (из code-репозитория или с `--store yet-another-cpp-utils` из корня хаба).
+2. `openspec validate --all --store yet-another-cpp-utils` проходит, если менялись спеки или change.
 3. `git diff` просмотрен в code-репозитории и в хабе (`AGENTS.md`, `spec/`); лишние файлы не затронуты.
 4. В ответе: что изменено, чем проверено, что осталось открытым.
