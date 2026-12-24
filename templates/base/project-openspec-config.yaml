@@ -1,4 +1,4 @@
-# Project-level OpenSpec config. Copy to <project>/openspec/config.yaml and replace <...>.
+# OpenSpec store config. Copy to projects/<slug>/spec/openspec/config.yaml and replace <...>.
 schema: spec-driven
 
 context: |
@@ -7,7 +7,10 @@ context: |
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
   Project: <НАЗВАНИЕ> — <одна строка о проекте.>
-  This repository is one independent pet project; code and its specs live together.
+  This OpenSpec store belongs to one independent pet project and lives in the
+  yet-another-pet-projects hub at projects/<slug>/spec (store id: <slug>).
+  The code repository is projects/<slug>/<slug>; its openspec/config.yaml
+  contains only `store: <slug>` and points here.
   Capability names are local to this project and kebab-case.
   Change ids are kebab-case <verb>-<object> (for example, add-rate-limit).
 skillsScope: project
@@ -30,4 +33,4 @@ operations:
       - Before marking a task done, run the checks declared in the project's README.
   archive:
     guidance:
-      - Run `openspec validate --all` and report the result before archiving.
+      - Run `openspec validate --all` from the code repository (or `openspec validate --all --store <slug>` from the hub root) and report the result before archiving.

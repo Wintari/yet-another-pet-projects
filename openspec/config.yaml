@@ -5,9 +5,13 @@ context: |
   All artifacts must be written in ru.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-  Repo: yet-another-pet-projects — the hub repository for many independent pet projects.
+  Repo: yet-another-pet-projects — the public hub repository for many independent pet projects.
   This OpenSpec root covers the hub itself: registry, scripts, docs, templates and the shared agent workflow.
-  Pet projects live in their own git repositories; each has its own openspec/ root and .agents/skills.
+  Project code lives in its own git repositories, cloned under projects/<slug>/<slug>/ (ignored by the hub).
+  Project OpenSpec lives in hub-tracked stores at projects/<slug>/spec/ with store id <slug>;
+  project agent instructions are projects/<slug>/AGENTS.md, and project skills are projects/<slug>/.agents/skills/.
+  From the hub root or a container use --store <slug>; a code repository's minimal openspec/config.yaml
+  contains store: <slug> and resolves to its project store.
   Hub change ids use the hub- prefix: hub-<verb>-<object>; hub capabilities use hub-<capability>.
   Before editing, read AGENTS.md; keep changes scoped to the hub.
 skillsScope: project

@@ -12,18 +12,29 @@
 
 - **Хаб**: OpenSpec-корень в корне (`openspec/`), `AGENTS.md`, скиллы в `.agents/skills/` (8 OpenSpec-скиллов + локальный `new-pet-project`).
 - **Реестр проектов**: `projects.json` (slug, полный repo URL, статус, описание) + генерируемый `projects/README.md`; `scripts/projects.py` — add/list/render/check/sync/status.
-- **Пет-проекты — отдельные репозитории.** Их клоны лежат в `projects/<slug>/` и игнорируются гитом (`/projects/*`, но не `projects/README.md`; `projects.json` — в корне и отслеживается).
-- **У каждого пет-проекта — свой OpenSpec-корень**: `projects/<slug>/openspec/`, свой `AGENTS.md`, свои `.agents/skills/` (их создаёт `openspec init --tools dsh --scope project --language ru`). Шаблоны — `templates/base/`; стековые шаблоны и практики — `templates/<stack>/` (индекс: `templates/README.md`).
-- CI: `.github/workflows/openspec-validate.yml` запускает `openspec validate --all` и `python3 scripts/projects.py check` на push и pull request.
+- **Пет-проекты — отдельные репозитории.** Code-репозиторий проекта клонируется в `projects/<slug>/<slug>/` и игнорируется гитом хаба. В контейнере `projects/<slug>/` хаб отслеживает `AGENTS.md` и `spec/`; `.agents/skills/` перенесены туда из code-репозитория.
+- **У каждого проекта свой OpenSpec store**: `projects/<slug>/spec/` с id `<slug>` — `spec/openspec/{config.yaml,specs,changes}` и `spec/.openspec-store/store.yaml`. В code-репозитории остаётся только `openspec/config.yaml` с `store: <slug>`; из его cwd `openspec list --json` возвращает `root.path` = `projects/<slug>/spec` и `root.store_id` = `<slug>`. Из корня хаба или контейнера нужен `--store <slug>`. `AGENTS.md` в контейнере — бывший `AGENTS.md` code-репозитория. Шаблоны — `templates/base/` (`project-AGENTS.md`, `project-README.md`, `project-openspec-config.yaml`, `adr.md`); стековые шаблоны и практики — `templates/<stack>/` (индекс: `templates/README.md`).
+- CI: `.github/workflows/openspec-validate.yml` запускает `openspec validate --all`, регистрирует и валидирует каждый проект store из `projects/*/spec`, а также `python3 scripts/projects.py check` на push и pull request.
 
-## Два контекста DSH
+## Контекст DSH
 
-**Основной режим — DSH открыт в корне хаба.** `projectRoot` = корень хаба: загружаются корневые `AGENTS.md` и `.agents/skills` (OpenSpec хаба + `new-pet-project`), а `/openspec-*` работают с корневым `openspec/`. Отсюда ведётся управление реестром, `sync` и новыми проектами, а также работа над проектом `<slug>`: прочитай `projects/<slug>/AGENTS.md`, а команды OpenSpec/git запускай с cwd `projects/<slug>/` (workdir shell-инструмента). Проверка перед записью: `openspec list --json` из этой директории должен вернуть `root.path` = `.../projects/<slug>`, а не корневой `openspec/`.
+**Основной режим — DSH открыт в корне хаба.** `projectRoot` = корень хаба: загружаются корневые `AGENTS.md` и `.agents/skills` (OpenSpec хаба + `new-pet-project`), а `/openspec-*` работают с корневым `openspec/`. Отсюда ведётся управление реестром, `sync` и новыми проектами, а также работа над проектом `<slug>`: явно прочитай `projects/<slug>/AGENTS.md` и README code-репозитория `projects/<slug>/<slug>/README.md`; git и код — с cwd `projects/<slug>/<slug>/`. OpenSpec-команды запускай из code-репозитория (его `openspec/config.yaml` содержит `store: <slug>`) или из корня хаба с `--store <slug>`. Проверка перед записью: `openspec list --json` из code-репозитория возвращает `root.path` = `.../projects/<slug>/spec`, `root.store_id` = `<slug>`, а не корневой `openspec/`.
 
-**Альтернатива — DSH открыт в `projects/<slug>/`.** Ближайший `.git` — репозиторий проекта, поэтому загружаются его `AGENTS.md`, его `.agents/skills` и его `openspec/`. Правила и спеки хаба в этот контекст не попадают — это самостоятельный проект.
+Проектный `AGENTS.md` лежит в контейнере, а не в code-репозитории. DSH, открытый в code-репозитории, берёт его `.git` как projectRoot: правила хаба и `AGENTS.md` из контейнера в такой контекст не попадают; основной режим — из корня хаба.
+
 - DSH читает `AGENTS.md` от корня Git до текущего каталога; `AGENTS.local.md` и `CLAUDE.local.md` — личные оверлеи, они в `.gitignore`.
 - Скиллы DSH читает из `<projectRoot>/.agents/skills`; `.dsh/skills` (если появится) приоритетнее и может перекрыть одноимённый скилл. Здесь `.dsh/skills` не используется.
 - CLI должен быть в PATH: OpenSpec-скиллы вызывают команду `openspec`.
+
+## Store на новой машине
+
+Store лежит внутри хаба, но его регистрация локальна. После clone хаба зарегистрируй store (пример для единственного проекта):
+
+```powershell
+openspec store register projects/yet-another-cpp-utils/spec --id yet-another-cpp-utils --yes
+openspec store doctor yet-another-cpp-utils
+openspec validate --all --store yet-another-cpp-utils
+```
 
 ## Проверить
 
@@ -33,13 +44,15 @@
 openspec --version
 openspec config list
 openspec validate --all
+openspec validate --all --store yet-another-cpp-utils
 python scripts/projects.py check
 python scripts/projects.py list
 ```
 
-Для пет-проекта (cwd = `projects/<slug>/`; открывать DSH там необязательно):
+Для пет-проекта (cwd = `projects/<slug>/<slug>/`; открывать DSH там необязательно и не рекомендуется):
 
 ```powershell
+openspec list --json   # root.path = .../projects/<slug>/spec, root.store_id = <slug>
 openspec validate --all
 ```
 
@@ -49,12 +62,11 @@ openspec validate --all
 
 ```powershell
 npm install -g @fission-ai/openspec@latest
-openspec update   # в корне хаба
-openspec update   # в каждом проекте, где есть свои скиллы
+openspec update   # в корне хаба — скиллы хаба
 openspec --version
 ```
 
-`openspec update` обновляет скиллы до версии установленного CLI в том репозитории, где запущен. Сгенерированные `openspec-*` скиллы не редактируй вручную — правки в `openspec/config.yaml` и `docs/` переживут обновление.
+`openspec update` обновляет скиллы в том каталоге, где запущен: из корня хаба — скиллы хаба. Сгенерированные `openspec-*` скиллы (в хабе и перенесённые в `projects/<slug>/.agents/skills/`) не редактируй вручную — правки в `openspec/config.yaml` и `docs/` переживут обновление.
 
 Профиль OpenSpec — машинная настройка (не коммитится). Сейчас включены `propose`, `explore`, `apply`, `update`, `sync`, `archive`, `verify` из `%APPDATA%\openspec\config.json`. Добавить или убрать workflow:
 
@@ -65,7 +77,7 @@ openspec update           # применить в текущем репозит�
 
 ## Ограничения и заметки
 
-- Манифест `projects.json` — только в корне хаба. У каждого проекта свой OpenSpec; общие правила для новых проектов лежат в шаблонах, а не в общем OpenSpec-корне.
+- Манифест `projects.json` — только в корне хаба. У каждого проекта свой OpenSpec store `projects/<slug>/spec/` с id `<slug>`; общие правила для новых проектов лежат в шаблонах, а не в общем OpenSpec-корне.
 - `repo` в манифесте — полный clone URL (`https://...`, `ssh://...`, `git@host:path`, `file://...`). Скрипт ничего не достраивает и не предполагает GitHub.
 - `sync` не делает force/reset: грязные клоны и клоны без upstream пропускаются; для существующих используется только `git pull --ff-only`.
 - `openspec validate` проверяет структуру, а не соответствие коду. Соответствие подтверждают тесты, ревью и проверки из `## Checks`.

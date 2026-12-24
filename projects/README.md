@@ -1,6 +1,6 @@
 # Реестр проектов
 
-Каждый пет-проект — отдельный Git-репозиторий. Машиночитаемый список — [`projects.json`](../projects.json): `slug`, полный `repo` (clone URL), `description`, `status`. Локальные клоны кладутся в `projects/<slug>/` и в этот репозиторий не коммитятся.
+Каждый пет-проект — отдельный Git-репозиторий. Машиночитаемый список — [`projects.json`](../projects.json): `slug`, полный `repo` (clone URL), `description`, `status`. Контейнер проекта — `projects/<slug>/`: в нём `AGENTS.md`, `spec/` (OpenSpec store с id `<slug>`) и `.agents/skills/`; code-репозиторий лежит глубже, в `projects/<slug>/<slug>/`, и в хаб не коммитится.
 
 <!-- BEGIN PROJECTS -->
 | Slug | Репозиторий | Статус | Описание |
@@ -23,4 +23,4 @@ python scripts/projects.py check      # проверить манифест и �
 
 `repo` — полный clone URL, который понимает `git clone`: HTTPS, SSH, self-hosted GitLab, `file://` и т. п. Скрипт не разбирает хост и не достраивает URL. Для HTTPS-ссылок таблица делает кликабельную ссылку, SSH-строки показываются кодом.
 
-У каждого проекта свой OpenSpec-корень: `projects/<slug>/openspec/` (коммитится в его репозиторий). В корневом `openspec/` остаются только изменения самого хаба.
+У каждого проекта свой OpenSpec store `projects/<slug>/spec/` с id `<slug>`: внутри `spec/openspec/` и `spec/.openspec-store/store.yaml`; он коммитится в хаб. В code-репозитории остаётся только `openspec/config.yaml` с `store: <slug>`: из его cwd команды OpenSpec работают с store, а из корня хаба нужен `--store <slug>`. В корневом `openspec/` остаются только изменения самого хаба.

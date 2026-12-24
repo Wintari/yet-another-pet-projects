@@ -146,8 +146,12 @@ def is_worktree(directory: Path) -> bool:
     return result.returncode == 0 and result.stdout.strip() == "true"
 
 
-def target_dir(slug: str) -> Path:
+def project_dir(slug: str) -> Path:
     return ROOT / "projects" / slug
+
+
+def target_dir(slug: str) -> Path:
+    return project_dir(slug) / slug
 
 
 def select_projects(data: dict, slugs: list[str]) -> list[dict]:
@@ -215,6 +219,7 @@ def cmd_sync(data: dict, args: argparse.Namespace) -> int:
             print(("would clone -> " if args.dry_run else "cloning -> ") + rel(directory))
             if args.dry_run:
                 continue
+            directory.parent.mkdir(parents=True, exist_ok=True)
             result = subprocess.run(["git", "clone", "--", project["repo"], str(directory)])
             if result.returncode != 0:
                 print(f"clone failed: {project['slug']}", file=sys.stderr)

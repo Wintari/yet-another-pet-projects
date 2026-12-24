@@ -6,7 +6,7 @@
 |---|---|---|
 | C++ | [cpp/README.md](cpp/README.md) | [cpp/PRACTICES.md](cpp/PRACTICES.md) |
 
-Общие (независимые от стека) шаблоны проекта — [templates/base/](base/README.md): README, AGENTS.md, OpenSpec-конфиг, ADR.
+Общие (независимые от стека) шаблоны проекта — [templates/base/](base/README.md): README code-репозитория, `AGENTS.md` контейнера, OpenSpec store-конфиг, ADR.
 
 ## Как добавить новый стек
 

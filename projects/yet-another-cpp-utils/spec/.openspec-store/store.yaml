@@ -1,0 +1,3 @@
+version: 1
+id: yet-another-cpp-utils
+remote: git@github.com:Wintari/yet-another-pet-projects.git
