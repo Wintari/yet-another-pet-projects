@@ -21,6 +21,10 @@ python run_cppcheck.py --build-dir build
 
 `run_cppcheck.py` запускает cppcheck с `--project=build/compile_commands.json`, `--std=c++20`, `--enable=warning,style,performance,portability`, `--inline-suppr`, `--error-exitcode=1`. Настройки профиля — в `cppcheck-profile.json`; при необходимости поправь его под проект.
 
+## Git и MR
+
+Все изменения в `main` — через отдельную ветку и pull request (MR) с ревью пользователя. MR вливаются только через **Squash and merge**; merge-коммиты и rebase запрещены.
+
 ## Проверено на
 
 - clang-format / clang-tidy / clangd 23.1.8 из MSYS2 clang64 (`D:\msys64\clang64\bin`);
