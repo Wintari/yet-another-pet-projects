@@ -126,12 +126,12 @@ When a perfect plan (`maxProbe == 1`) is found for the ordinary `4B` capacity, w
 
 ### Requirement: Bounded lookup
 
-A non-perfect plan selected by `makeMap` SHALL record its `maxProbe`. For `2 <= maxProbe <= 4`, lookup SHALL check at most `maxProbe` consecutive slots starting at the home slot and SHALL return `nullptr` after those checks when the key is absent. For `maxProbe == 1`, lookup SHALL check only the home slot. When `maxProbe > 4`, lookup SHALL retain the correct linear-probing walk.
+Every plan selected by `makeMap` SHALL record its `maxProbe`. Lookup SHALL check at most `maxProbe` consecutive slots from the home slot and SHALL return `nullptr` after those checks when the key is absent. The same bounded walk SHALL apply to every `maxProbe`, including `maxProbe == 1` (the home slot only) and large values; the compiler MAY unroll the loop because the bound is constant.
 
 #### Scenario: Bounded absent lookup
-- **WHEN** the selected plan has `2 <= maxProbe <= 4` and the queried key is absent
+- **WHEN** the selected plan has any `maxProbe` and the queried key is absent
 - **THEN** `find` returns `nullptr` after at most `maxProbe` slot checks without reading beyond the recorded bound
 
-#### Scenario: Long-chain fallback
-- **WHEN** a valid plan has `maxProbe > 4`
-- **THEN** `find` still finds every present key and rejects absent keys using the unbounded linear probing walk
+#### Scenario: Large maxProbe remains bounded
+- **WHEN** a valid plan has a large `maxProbe`, for example greater than five
+- **THEN** `find` still finds every present key and rejects absent keys within the same `maxProbe` bound
