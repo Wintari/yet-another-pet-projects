@@ -8,7 +8,7 @@ Compile-time неизменяемая map для беззнаковых цело
 
 ### Requirement: Compile-time map construction
 
-`yautils::makeMap<Entries>()` SHALL accept a `std::array<std::pair<KeyT, ValueT>, N>` non-type template parameter and SHALL return an immutable table for those entries. The returned table type SHALL NOT be copy-constructible, move-constructible, copy-assignable or move-assignable. Construction SHALL happen at compile time. The returned table SHALL expose `find(KeyT)` and SHALL be usable in constant expressions and `static_assert`.
+`yautils::staticHash::makeMap<Entries>()` SHALL accept a `std::array<std::pair<KeyT, ValueT>, N>` non-type template parameter and SHALL return an immutable table for those entries. The returned table type SHALL NOT be copy-constructible, move-constructible, copy-assignable or move-assignable. Construction SHALL happen at compile time. The returned table SHALL expose `find(KeyT)` and SHALL be usable in constant expressions and `static_assert`.
 
 #### Scenario: Table in constant evaluation
 - **WHEN** `makeMap<entries>()` is assigned to an `inline constexpr auto` variable
@@ -80,25 +80,23 @@ For every set of N distinct supported keys with N ≤ `maxKeys`, `makeMap<Entrie
 
 ### Requirement: Fixed maximum
 
-`yautils::maxKeys` SHALL be a public `inline constexpr std::size_t` equal to 1024 and SHALL be defined by the library, not by a CMake option. The maximum SHALL NOT be configurable with `CPP_UTILS_STATIC_HASH_MAX_KEYS`; `yautils::makeMap` SHALL reject `N > 1024` at compile time with a diagnostic mentioning `maxKeys`.
+`yautils::staticHash::maxKeys` SHALL be a public `inline constexpr std::size_t` equal to 1024 and SHALL be defined by the library, not by a CMake option. The maximum SHALL NOT be configurable with `CPP_UTILS_STATIC_HASH_MAX_KEYS`; `yautils::staticHash::makeMap` SHALL reject `N > 1024` at compile time with a diagnostic mentioning `maxKeys`.
 
 #### Scenario: Public limit
-- **WHEN** consumer code reads `yautils::maxKeys`
+- **WHEN** consumer code reads `yautils::staticHash::maxKeys`
 - **THEN** the value is 1024 regardless of the CMake configuration
 
 #### Scenario: Full limit accepted
-- **WHEN** `yautils::makeMap` is instantiated with 1024 distinct supported keys
+- **WHEN** `yautils::staticHash::makeMap` is instantiated with 1024 distinct supported keys
 - **THEN** the table compiles and every key can be found
 
 #### Scenario: Over the limit
-- **WHEN** `yautils::makeMap` is instantiated with 1025 keys
+- **WHEN** `yautils::staticHash::makeMap` is instantiated with 1025 keys
 - **THEN** the program is ill-formed with a diagnostic mentioning `maxKeys`
 
 ### Requirement: Plan selection by worst probe
 
-`yautils::makeMap<Entries>()` SHALL select, among the deterministic multiplier candidates examined within its compile-time budget, a plan whose maximum number of slots checked for a present key (`maxProbe`) is minimal. Among plans with equal minimal `maxProbe`, it SHALL select the one with the lowest total number of successful probes (the lowest average probe length). Average probe length SHALL NOT override a higher `maxProbe`.
-
-Candidate evaluation SHALL stop as soon as the candidate can no longer improve this lexicographic `(maxProbe, totalProbes)` ordering.
+Within its compile-time budget, `yautils::staticHash::makeMap<Entries>()` SHALL choose a deterministic candidate minimizing the maximum number of slots checked for a present key (`maxProbe`). Among equal `maxProbe`, it SHALL minimize the total number of successful probes; average probe length SHALL NOT override a higher `maxProbe`. Candidate evaluation SHALL stop once it cannot improve this ordering.
 
 #### Scenario: Lower worst probe wins
 - **WHEN** one candidate has a lower `maxProbe` but a higher average probe count than another candidate
@@ -135,3 +133,19 @@ Every plan selected by `makeMap` SHALL record its `maxProbe`. Lookup SHALL check
 #### Scenario: Large maxProbe remains bounded
 - **WHEN** a valid plan has a large `maxProbe`, for example greater than five
 - **THEN** `find` still finds every present key and rejects absent keys within the same `maxProbe` bound
+
+### Requirement: Library-scoped public API and single header
+
+All public `staticHash` API names SHALL be declared in namespace `yautils::staticHash`. The library SHALL expose both `makeMap` and `maxKeys` through the single public header `yautils/staticHash/map.hpp`. The previous `yautils/staticHash.hpp` header SHALL NOT be provided, and `maxKeys` SHALL NOT require a separate header.
+
+#### Scenario: Namespaced public names
+- **WHEN** consumer code includes `yautils/staticHash/map.hpp` and uses `yautils::staticHash::makeMap` and `yautils::staticHash::maxKeys`
+- **THEN** the program is well-formed without importing any name into the `yautils` namespace.
+
+#### Scenario: One public header exposes the full API
+- **WHEN** a translation unit includes only `yautils/staticHash/map.hpp`
+- **THEN** both `yautils::staticHash::makeMap` and `yautils::staticHash::maxKeys` are available.
+
+#### Scenario: Legacy header is removed
+- **WHEN** consumer code includes `yautils/staticHash.hpp`
+- **THEN** the include is not part of the supported API and fails because that header no longer exists.
