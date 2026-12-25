@@ -16,7 +16,7 @@
 
 Один независимый пет-проект из хаба yet-another-pet-projects. Код и тесты живут в code-репозитории, спеки и change — в OpenSpec store контейнера.
 
-Стек: C++20, CMake ≥3.26. CMake-модуль — `cmake/cppUtils.cmake`; декларации под-библиотек — в корневом `CMakeLists.txt`; библиотеки — `libs/expected`, `libs/reflect` и `libs/staticHash` (namespace `yautils`).
+Стек: C++20, CMake ≥3.26. CMake-модуль — `cmake/cppUtils.cmake`; декларации под-библиотек — в корневом `CMakeLists.txt`; библиотеки — `libs/expected`, `libs/reflect`, `libs/staticHash`, `libs/intrusiveContainers`, `libs/intrusivePtr` и `libs/allocators` (namespace `yautils` и его подпространства).
 
 Перед работой прочитай `README.md` code-репозитория (особенно раздел `## Checks`), релевантные спеки в `projects/yet-another-cpp-utils/spec/openspec/specs/` и активные changes в `projects/yet-another-cpp-utils/spec/openspec/changes/`.
 
@@ -38,6 +38,8 @@
 - Все MR вливаются только через **squash merge** (GitHub «Squash and merge»); merge-коммиты и rebase запрещены.
 - Не добавляй зависимости без необходимости; если добавил — объясни, зачем.
 - Исключения и RTTI запрещены: API и реализация — `noexcept`, без `throw`; библиотеки собираются с `-fno-exceptions -fno-rtti`.
+- Заголовки проекта `yautils/...` подключай через угловые скобки: `#include <yautils/...>`, не через кавычки.
+- В каждом заголовке держи все внутренние детали в одном блоке `namespace details { ... }`; не открывай `namespace details` повторно. Если определению детали нужен завершённый публичный тип, объяви функцию в этом блоке, а определи позже как `details::...` без нового блока.
 - Имена: camelCase для функций, переменных, файлов и папок; CamelCase для типов; snake_case запрещён. Исключения для имён файлов/папок — только конвенционные (`CMakeLists.txt`, `README.md`, `.github/`, OpenSpec change-id, внешние skill-имена и устанавливаемые CMake package-файлы вроде `cpp_utils-config.cmake` / `cpp_utils-targets.cmake`) и служебные имена контейнера (`AGENTS.md`, `spec/`, `.agents/`). Шаблонные параметры — значащие (`ValueT`, `ErrorT`, не `T`/`E`). Логические операторы — `and`, `or`, `not`; `&&` только для rvalue-ссылок.
 - Держи изменение в рамках проекта: код — в code-репозитории, спеки — в store контейнера; всё нужное для проекта должно быть в них.
 
