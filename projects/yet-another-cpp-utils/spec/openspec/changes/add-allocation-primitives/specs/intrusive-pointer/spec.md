@@ -98,6 +98,18 @@ Destroying a non-empty `Ptr` and calling `reset()` SHALL each release exactly on
 - **WHEN** code tries to implicitly convert a `Ptr<Base>` to a `Ptr<Derived>`
 - **THEN** the conversion is ill-formed
 
+### Requirement: Custom deleter for RefCounted
+
+`RefCounted<DerivedT, DeleterT = std::default_delete<DerivedT>>` SHALL store an optional deleter and invoke it once on the last release instead of calling `delete`. `DeleterT` SHALL be nothrow-invocable with `DerivedT*`. A stateful deleter SHALL be supplied through the `RefCounted` constructor; the default remains `std::default_delete<DerivedT>`.
+
+#### Scenario: Custom deleter runs once
+- **WHEN** the last owning `Ptr` to a `RefCounted<DerivedT, DeleterT>` object is released
+- **THEN** the supplied deleter runs exactly once with that object and the default delete path is not taken.
+
+#### Scenario: Default deleter is unchanged
+- **WHEN** `RefCounted<DerivedT>` is instantiated without an explicit deleter
+- **THEN** the last release destroys the object with `delete` as before.
+
 ### Requirement: Thread-safe reference accounting
 
 Concurrent `addRef()` and `release()` calls on one object through different `Ptr` instances SHALL be data-race-free. The object SHALL be destroyed by exactly one thread, after that thread observes the final reference; destruction SHALL be ordered after earlier releases.

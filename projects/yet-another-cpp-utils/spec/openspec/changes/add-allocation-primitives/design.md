@@ -140,7 +140,7 @@ public:
     void swap(Ptr& other) noexcept;
 };
 
-template <typename DerivedT>
+template <typename DerivedT, typename DeleterT = std::default_delete<DerivedT>>
 class RefCounted
 {
 public:
@@ -154,7 +154,7 @@ template <typename ValueT, typename... ArgumentsT>
 
 `Ptr` требует от `ValueT` публичные `addRef()` и `release()`, вызываемые через `ValueT*` и оба `noexcept`. До первой владеющей ссылки счётчик объекта обязан быть нулём: `addRef()` увеличивает его, `release()` уменьшает и на последней ссылке завершает время жизни совместимым с `delete` удалением; деструктор должен быть доступен и не бросать. Ненулевой стартовый счётчик или вызов после нуля нарушают предусловие: concept проверяет вызываемость, `noexcept` и `std::is_nothrow_destructible_v<ValueT>`, а начальное значение остаётся документированным контрактом типа. Конструктор `Ptr` из сырого указателя добавляет одну ссылку. `RefCounted<DerivedT>` стартует с нуля; поэтому `new Derived` и `Ptr<Derived>(new Derived)` не требуют adopt-тега.
 
-`RefCounted<DerivedT>` — CRTP-база без собственной виртуальной таблицы. Она хранит `std::atomic<std::size_t>`, `addRef()` использует relaxed-инкремент, `release()` — `fetch_sub` с `memory_order_acq_rel` и удаляет объект только при предыдущем значении 1. Копирование и перемещение счётчика удалены. `DerivedT` MAY быть не-final только при виртуальном деструкторе: при инстанцировании `release()` база проверяет `std::is_final_v<DerivedT> or std::has_virtual_destructor_v<DerivedT>` и отвергает дальнейшее наследование без виртуального деструктора. Иначе `delete` через `DerivedT*` уничтожил бы только подобъект. Для пользовательского типа допустим собственный протокол `addRef`/`release` без CRTP.
+`RefCounted<DerivedT>` — CRTP-база без собственной виртуальной таблицы. Она хранит `std::atomic<std::size_t>`, `addRef()` использует relaxed-инкремент, `release()` — `fetch_sub` с `memory_order_acq_rel` и удаляет объект только при предыдущем значении 1. Копирование и перемещение счётчика удалены. Необязательный `DeleterT` (по умолчанию `std::default_delete<DerivedT>`) хранится в базе; на последнем `release()` вызывается deleter с `DerivedT*` вместо прямого `delete`. Deleter должен быть `noexcept`-вызываемым; stateful-делитель передаётся через конструктор `RefCounted(DerleterT)`. Для `std::default_delete<DerivedT>` используется обычный `delete`, чтобы не требовать от стандартного deleter лишнего условия `noexcept`. `DerivedT` MAY быть не-final только при виртуальном деструкторе: при инстанцировании `release()` база проверяет `std::is_final_v<DerivedT> or std::has_virtual_destructor_v<DerivedT>` и отвергает дальнейшее наследование без виртуального деструктора. Иначе `delete` через `DerivedT*` уничтожил бы только подобъект. Для пользовательского типа допустим собственный протокол `addRef`/`release` без CRTP.
 
 Копирование и присваивание реализуются через retain и copy-and-swap; self-assignment проверяется и не меняет счётчик. Перемещение между разными объектами забирает указатель и обнуляет источник без изменения счётчика. `reset()` и деструктор освобождают одну ссылку. Пустые `operator*` и `operator->` завершают программу; `get()` и `operator bool` безопасны для пустого состояния. Размер самого указателя — один машинный указатель, отдельного control block нет.
 
