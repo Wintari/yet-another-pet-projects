@@ -122,17 +122,25 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 - **WHEN** growth fails once and the same source then supplies a block
 - **THEN** the next fitting allocation succeeds using that block.
 
-### Requirement: Intrusive block list and exact return
+### Requirement: Intrusive block list
 
-`Arena` SHALL maintain the blocks it retains as a `List` whose links live only in those blocks. Each retained block SHALL be reachable only through that list and SHALL be passed exactly once to the same source when the arena's final owner releases it.
+`Arena` SHALL maintain the blocks it retains as a `List` whose links live only in those blocks. Each retained block SHALL be reachable only through that list.
 
-#### Scenario: Destruction returns all blocks once
+#### Scenario: Retained block links live in their blocks
+- **WHEN** the arena acquires additional blocks through growth
+- **THEN** every retained block is reachable through the list and its link resides inside that block without a separate allocation.
+
+### Requirement: Home-block retention
+
+When the arena's final owner releases it, `Arena` SHALL pass every retained block except the home block to the same source exactly once through `releaseBlock`. The home block is the first block returned by that source and contains the embedded `Arena` object. `Arena` SHALL NOT pass the home block to `releaseBlock`; its storage remains allocated after the arena is destroyed.
+
+#### Scenario: Destruction returns every non-home block once
 - **WHEN** the last `Ptr<Arena>` is released after several growths
-- **THEN** the source receives every block exactly once and no block twice.
+- **THEN** the source receives every retained block except the home block exactly once, receives no home block, and no block is received twice.
 
 ### Requirement: Ownership through intrusive pointer
 
-`makeArena` SHALL return an owning `Ptr<Arena>`; copies share ownership and the last release SHALL destroy the arena and return its blocks. The source passed to `makeArena(source)` SHALL remain caller-owned and SHALL outlive every arena pointer; arena SHALL NOT destroy it.
+`makeArena` SHALL return an owning `Ptr<Arena>`; copies share ownership and the last release SHALL destroy the arena and return every retained block except its home block. The source passed to `makeArena(source)` SHALL remain caller-owned and SHALL outlive every arena pointer; arena SHALL NOT destroy it.
 
 #### Scenario: Copies extend arena lifetime
 - **WHEN** one arena pointer is copied and the original is reset
@@ -140,11 +148,15 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 
 #### Scenario: Last owner releases the arena
 - **WHEN** the final owning pointer is destroyed or reset
-- **THEN** all blocks are returned to the source and the embedded arena object is destroyed once.
+- **THEN** every block except the first (home) block is returned to the source and the embedded arena object is destroyed once.
 
 ### Requirement: Default new-backed source
 
-`makeArena()` SHALL use an internal new-backed source with `yautils::allocators::defaultArenaBlockSize` equal to 4096 bytes for the first block and every growth. Every such block SHALL be 4096 bytes and aligned to 4096. The same source SHALL remain in effect for the whole arena lifetime. If acquiring the first block fails, the returned pointer SHALL be empty.
+`makeArena()` SHALL use an internal new-backed source with `yautils::allocators::defaultArenaBlockSize` equal to 4096 bytes for the first block and every growth. Every such block SHALL be 4096 bytes and aligned to 4096. The same source SHALL remain in effect for the whole arena lifetime. If acquiring the first block fails, the returned pointer SHALL be empty. The first block is the home block and SHALL NOT be returned to the source or freed by the arena on release.
+
+#### Scenario: Default home block is retained
+- **WHEN** the last owning pointer of a default arena is released after growth
+- **THEN** the source receives every block except the first one and the first block storage stays allocated.
 
 #### Scenario: Default arena grows from the same fallback
 - **WHEN** a default arena exhausts its first 4096-byte block and keeps allocating
@@ -156,7 +168,7 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 
 #### Scenario: Arena release does not destroy placed objects
 - **WHEN** a caller placement-constructs an object with a non-trivial destructor in arena storage and releases the last pointer without destroying it
-- **THEN** the arena returns its blocks without invoking that object's destructor.
+- **THEN** the arena returns every block except the home block without invoking that object's destructor.
 
 ### Requirement: Exception-free arena API
 
