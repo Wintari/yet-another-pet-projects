@@ -16,7 +16,7 @@
 
 Один независимый пет-проект из хаба yet-another-pet-projects. Код и тесты живут в code-репозитории, спеки и change — в OpenSpec store контейнера.
 
-Стек: C++20, CMake ≥3.26. CMake-модуль — `cmake/cppUtils.cmake`; декларации под-библиотек — в корневом `CMakeLists.txt`; библиотеки — `libs/expected`, `libs/reflect` и `libs/staticHash` (namespace `yautils`).
+Стек: C++20, CMake ≥3.26. CMake-модуль — `cmake/cppUtils.cmake`; декларации под-библиотек — в корневом `CMakeLists.txt`; библиотеки — `libs/expected`, `libs/reflect`, `libs/staticHash`, `libs/intrusiveContainers`, `libs/intrusivePtr` и `libs/allocators` (namespace `yautils` и его подпространства).
 
 Перед работой прочитай `README.md` code-репозитория (особенно раздел `## Checks`), релевантные спеки в `projects/yet-another-cpp-utils/spec/openspec/specs/` и активные changes в `projects/yet-another-cpp-utils/spec/openspec/changes/`.
 
