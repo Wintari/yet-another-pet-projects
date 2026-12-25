@@ -100,20 +100,22 @@ public:
 Фрагмент — одна new-аллокация. Чтобы следующий блок тоже начинался на разрешённом адресе, шаг слота равен `slotStride = alignUp(blockBytes, alignment)`; он не меньше `blockBytes`, кратен `alignment` и не округляет размер полезной части. Если `alignment >= blockBytes`, `slotStride == alignment` и `blockSpan` совпадает с `(blocksPerChunk - 1) * alignment + blockBytes`. Метаданные лежат после блока:
 
 ```text
-base = начало new-выделения, выровнено на max(alignment, alignof(ChunkHeader))
-[ block 0 ... block blocksPerChunk-1 | padding | ChunkHeader {link, base} ]
+chunkAlignment = max(alignment, alignof(ChunkHeader))
+base = начало new-выделения, выровнено на chunkAlignment
+[ block 0 ... block blocksPerChunk-1 | padding | ChunkHeader {link} ]
 block i = base + i * slotStride
 slotStride = alignUp(blockBytes, alignment)
 blockSpan = (blocksPerChunk - 1) * slotStride + blockBytes
-chunkBytes = blockSpan + alignof(ChunkHeader) - 1 + sizeof(ChunkHeader)
-header = alignUp(base + blockSpan, alignof(ChunkHeader))
+headerOffset = alignUp(blockSpan, alignof(ChunkHeader))
+chunkBytes = headerOffset + sizeof(ChunkHeader)
+header = base + headerOffset
 ```
 
-`ChunkHeader` наследует `Link<ChunkHeader>`, хранит `base` для парного освобождения и размещается через placement new в конце своей же аллокации. Выделение делается через `::operator new(chunkBytes, std::align_val_t{...}, std::nothrow)` с выравниванием `max(alignment, alignof(ChunkHeader))`; освобождение — парный aligned delete по сохранённому `base`. Каждый блок начинается на адресе, кратном `alignment`, и имеет ровно `blockBytes` полезных байт; блоки не перекрываются. Хвостовой padding нужен только для выравнивания малого `ChunkHeader`.
+`ChunkHeader` наследует `Link<ChunkHeader>` и не хранит дополнительных полей: его адрес всегда отстоит от `base` на compile-time константу `headerOffset`. Выделение делается через `::operator new(chunkBytes, std::align_val_t{chunkAlignment}, std::nothrow)`, заголовок размещается через placement new по адресу `base + headerOffset`. Благодаря выравниванию `base` на `chunkAlignment` (кратное `alignof(ChunkHeader)`) вычисление `headerOffset` не зависит от конкретного адреса. Каждый блок начинается на адресе, кратном `alignment`, и имеет ровно `blockBytes` полезных байт; блоки не перекрываются. Хвостовой padding нужен только для выравнивания малого `ChunkHeader`.
 
 `BlockAllocator` хранит `List<ChunkHeader> chunks_` и `List<FreeBlock> freeBlocks_`, где `FreeBlock` — тривиальный наследник `Link<FreeBlock>`. При `allocateBlock()` сначала проверяется `freeBlocks_`: непустой стек отдаёт узел через `popFront`. Если стек пуст, создаётся ровно один фрагмент, его хвостовой заголовок размещается через placement new и вставляется в `chunks_`, затем все `blocksPerChunk` слотов инициализируются как `FreeBlock` и добавляются в `freeBlocks_`; после этого один блок возвращается. `releaseBlock(block)` после завершения времени жизни объекта пользователя размещает в первых байтах блока `FreeBlock` через placement new и делает `pushFront`; именно поэтому последний освобождённый блок будет следующим выдан — горячие блоки переиспользуются. `releaseBlock(nullptr)` — no-op. Повторное или чужое освобождение нарушает контракт.
 
-Поток `allocateBlock()` не сканирует фрагменты и не выделяет память, пока есть свободный блок. При исчерпании стека вызывается одна new-аллокация; если она вернула `nullptr`, функция возвращает `nullptr`, не меняя `chunks_`, `freeBlocks_` и уже выданные блоки; повторная попытка возможна. Все фрагменты остаются в `chunks_` до разрушения аллокатора. Деструктор в цикле берёт `ChunkHeader* header = chunks_.popFront()`: `popFront` снимает голову и оставляет следующую голову в самом списке, после чего в локальную переменную сохраняется `base = header->base` и выполняется aligned delete по этому адресу. После delete к `header`, его `base` или его ссылке не обращаются. Каждый фрагмент освобождается ровно один раз; предварительно возвращать все блоки не нужно, но после разрушения аллокатора все выданные блоки недействительны. `BlockAllocator` не копируется и не перемещается, потому что адрес объекта хранится в `Arena`.
+Поток `allocateBlock()` не сканирует фрагменты и не выделяет память, пока есть свободный блок. При исчерпании стека вызывается одна new-аллокация; если она вернула `nullptr`, функция возвращает `nullptr`, не меняя `chunks_`, `freeBlocks_` и уже выданные блоки; повторная попытка возможна. Все фрагменты остаются в `chunks_` до разрушения аллокатора. Деструктор в цикле берёт `ChunkHeader* header = chunks_.popFront()`: `popFront` снимает голову и оставляет следующую голову в самом списке, после чего вычисляется `base = reinterpret_cast<std::byte*>(header) - headerOffset` и выполняется aligned delete по этому адресу с `std::align_val_t{chunkAlignment}`. После delete к `header` или его ссылке не обращаются. Каждый фрагмент освобождается ровно один раз; предварительно возвращать все блоки не нужно, но после разрушения аллокатора все выданные блоки недействительны. `BlockAllocator` не копируется и не перемещается, потому что адрес объекта хранится в `Arena`.
 
 ### 4. `Ptr`: счётчик в объекте, ноль — начальное значение
 
