@@ -100,7 +100,11 @@ Destroying a non-empty `Ptr` and calling `reset()` SHALL each release exactly on
 
 ### Requirement: Custom deleter for RefCounted
 
-`RefCounted<DerivedT, DeleterT = std::default_delete<DerivedT>>` SHALL store an optional deleter and invoke it once on the last release instead of calling `delete`. `DeleterT` SHALL be nothrow-invocable with `DerivedT*`. A stateful deleter SHALL be supplied through the `RefCounted` constructor; the default remains `std::default_delete<DerivedT>`.
+`RefCounted<DerivedT, DeleterT = std::default_delete<DerivedT>>` SHALL store an optional deleter and invoke it once on the last release instead of calling `delete`. `DeleterT` SHALL be nothrow-invocable with `DerivedT*` and nothrow-move-constructible. The deleter SHALL remain alive for the duration of its invocation, even if it destroys the owning object. A stateful deleter SHALL be supplied through the `RefCounted` constructor; the default remains `std::default_delete<DerivedT>`.
+
+#### Scenario: Stateful deleter survives invocation
+- **WHEN** a stateful deleter calls `delete` on the owning object and then reads its own state
+- **THEN** that state is still alive and the deleter is destroyed only after the call returns
 
 #### Scenario: Custom deleter runs once
 - **WHEN** the last owning `Ptr` to a `RefCounted<DerivedT, DeleterT>` object is released
