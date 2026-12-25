@@ -64,7 +64,7 @@ Destroying a non-empty `Ptr` and calling `reset()` SHALL each release exactly on
 
 ### Requirement: Reusable atomic reference count
 
-`RefCounted<DerivedT>` SHALL provide zero-initialized atomic count and public `noexcept` `addRef()` and `release()` for a final `DerivedT` derived from it. Its last release SHALL delete the exact `DerivedT` object. A non-final `DerivedT` SHALL make release ill-formed. Copying or moving the counter SHALL be ill-formed.
+`RefCounted<DerivedT>` SHALL provide zero-initialized atomic count and public `noexcept` `addRef()` and `release()` for `DerivedT` derived from it. Its last release SHALL delete the exact `DerivedT` object. A non-final `DerivedT` SHALL require a virtual destructor; release SHALL be ill-formed otherwise. Copying or moving the counter SHALL be ill-formed.
 
 #### Scenario: Derived object is deleted by its final release
 - **WHEN** a type derives from `RefCounted<DerivedT>`, is owned through `Ptr`, and its last owner is reset
@@ -74,9 +74,29 @@ Destroying a non-empty `Ptr` and calling `reset()` SHALL each release exactly on
 - **WHEN** code attempts to copy-construct or copy-assign a `RefCounted` object
 - **THEN** the program is ill-formed.
 
-#### Scenario: Further derivation is rejected
-- **WHEN** a non-final type is used as `DerivedT` and `release()` is instantiated
+#### Scenario: Further derivation without a virtual destructor is rejected
+- **WHEN** a non-final type without a virtual destructor is used as `DerivedT` and `release()` is instantiated
 - **THEN** the translation is ill-formed.
+
+#### Scenario: Virtual-destructor base supports a polymorphic hierarchy
+- **WHEN** `Base` derives from `RefCounted<Base>`, has a virtual destructor, and `Derived` derives from `Base`
+- **THEN** the last `Ptr<Base>` destroys the `Derived` object through the virtual destructor.
+
+### Requirement: Derived-to-base pointer conversion
+
+`Ptr<OtherT>` SHALL implicitly convert to `Ptr<ValueT>` when `OtherT*` is convertible to `ValueT*`. Converting copy construction and assignment SHALL add one reference to the source target; converting move construction and assignment SHALL transfer the reference without changing the count and SHALL empty the source. Converting assignment SHALL release the destination's previous reference. Downcasts SHALL NOT be convertible.
+
+#### Scenario: Copy conversion keeps the derived object alive
+- **WHEN** a `Ptr<Derived>` is copied into a `Ptr<Base>` and the source is reset
+- **THEN** the count decreases by one, the converted pointer remains valid and the object is destroyed once through the virtual destructor
+
+#### Scenario: Move conversion transfers ownership
+- **WHEN** a `Ptr<Derived>` is moved into a `Ptr<Base>`
+- **THEN** the destination owns the original reference, the source is empty and the count is unchanged
+
+#### Scenario: Downcast is rejected
+- **WHEN** code tries to implicitly convert a `Ptr<Base>` to a `Ptr<Derived>`
+- **THEN** the conversion is ill-formed
 
 ### Requirement: Thread-safe reference accounting
 
