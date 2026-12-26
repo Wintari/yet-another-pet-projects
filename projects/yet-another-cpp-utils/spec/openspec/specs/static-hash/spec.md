@@ -36,7 +36,7 @@ Compile-time неизменяемая map для беззнаковых цело
 
 ### Requirement: Supported keys and values
 
-Keys SHALL be values of unsigned integer types up to 64 bits, excluding `bool`; zero SHALL be accepted as a key. Values SHALL be structural literal types whose default construction, copying and copy assignment are usable in constant expressions. The template-argument object for `entries` SHALL own the values; the table SHALL NOT copy them, and `find` SHALL return a pointer to the corresponding value in that object.
+Keys SHALL be values of unsigned integer types up to 64 bits, excluding `bool`; zero SHALL be accepted as a key. Values SHALL be structural literal types. The library SHALL NOT require `ValueT` to be default-constructible or to support copying or assignment. The template-argument object for `entries` SHALL own the values; the table SHALL NOT copy them, and `find` SHALL return a pointer to the corresponding value in that object.
 
 #### Scenario: Values are shared through the template-argument object
 - **WHEN** two table objects are produced from the same `entries` argument and look up the same present key
@@ -53,6 +53,10 @@ Keys SHALL be values of unsigned integer types up to 64 bits, excluding `bool`; 
 #### Scenario: Unsupported key type
 - **WHEN** `makeMap` is instantiated with `bool`, a signed integral, floating-point, pointer or string key
 - **THEN** the program is ill-formed with a compile-time diagnostic
+
+#### Scenario: Value without a default constructor
+- **WHEN** entries use a structural literal `ValueT` that has no default constructor
+- **THEN** `makeMap` compiles and `find` returns pointers to the stored values
 
 ### Requirement: Duplicate and limit diagnostics
 
