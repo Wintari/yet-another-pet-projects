@@ -56,7 +56,7 @@ Source `blockSize()` SHALL be positive and stable. `blockAlignment()` SHALL be a
 
 #### Scenario: Every successful allocation satisfies its alignment
 - **WHEN** `allocate(size, alignment)` returns a non-null address
-- **THEN** the address is a multiple of `alignment` and the next `size` bytes belong to the caller until arena destruction.
+- **THEN** the address is a multiple of `alignment` and the next `size` bytes belong to the caller until the next `reset()` or arena destruction.
 
 #### Scenario: Zero-size request
 - **WHEN** `allocate(0)` is called
@@ -64,10 +64,10 @@ Source `blockSize()` SHALL be positive and stable. `blockAlignment()` SHALL be a
 
 ### Requirement: Non-overlapping no-header allocations
 
-Successful allocations SHALL NOT overlap while their arena lives and SHALL stay within acquired blocks. Within a block, a successful request SHALL add no overhead beyond its size and alignment padding: it SHALL NOT store a per-object header or link and SHALL NOT initialize the returned bytes.
+Within one allocation generation — from creation or the most recent reset until the next reset or destruction — successful allocations SHALL NOT overlap and SHALL stay within acquired blocks. Within a block, a successful request SHALL add no overhead beyond its size and alignment padding: it SHALL NOT store a per-object header or link and SHALL NOT initialize the returned bytes.
 
 #### Scenario: Consecutive allocations remain distinct
-- **WHEN** two allocations from the same arena succeed
+- **WHEN** two allocations from the same arena generation succeed
 - **THEN** their reserved byte ranges are disjoint and each lies inside one acquired block.
 
 #### Scenario: Caller receives raw uninitialized storage
@@ -96,10 +96,10 @@ Except for a request whose size alone exceeds a fresh block's usable data capaci
 
 ### Requirement: Abandoned remainder stays unused
 
-After growing, the arena SHALL never use the abandoned remainder of the previous block again. Only the current block SHALL accept subsequent allocations, even when an older block could fit a smaller request.
+After growing and until the next `reset()`, the arena SHALL never use the abandoned remainder of the previous block again. Only the current block SHALL accept subsequent allocations, even when an older block could fit a smaller request.
 
 #### Scenario: Abandoned remainder stays unused
-- **WHEN** a request triggers growth while the previous block still has a small remainder
+- **WHEN** a request triggers growth, no reset follows, and the previous block still has a small remainder
 - **THEN** subsequent smaller allocations use the current block and never that remainder.
 
 ### Requirement: Impossible requests leave state unchanged
@@ -150,13 +150,53 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 - **WHEN** a default arena exhausts its first 4096-byte block and keeps allocating
 - **THEN** later blocks are obtained from its internal new-based source rather than another source.
 
-### Requirement: Byte storage has no automatic object lifetime
+### Requirement: Byte storage and manual destruction
 
-`Arena` SHALL manage raw storage only. It SHALL NOT call constructors or destructors of objects that the caller constructs in its allocations; the caller SHALL end those lifetimes before releasing the last arena pointer when cleanup is required.
+`Arena::allocate` SHALL return raw storage only and SHALL NOT call constructors or destructors. `create` and `createArray` SHALL call constructors explicitly. `Arena` SHALL NOT invoke destructors for objects in its storage, whether or not the caller performed cleanup. The caller is responsible for ending nontrivial lifetimes before `reset()` or the last arena pointer release.
 
 #### Scenario: Arena release does not destroy placed objects
-- **WHEN** a caller placement-constructs an object with a non-trivial destructor in arena storage and releases the last pointer without destroying it
-- **THEN** the arena returns its blocks without invoking that object's destructor.
+- **WHEN** a caller placement-constructs an object with a non-trivial destructor, explicitly ends its lifetime, and then releases the last pointer
+- **THEN** the arena returns its blocks without invoking the destructor again.
+
+### Requirement: Resettable arena
+
+`Arena` SHALL provide `void reset() noexcept`. Reset SHALL return every retained block except the home block to the same source exactly once, keep the home block current, and restore the bump position to immediately after the embedded `Arena` object. Source, geometry, and reference count SHALL stay unchanged; reset SHALL NOT call `allocateBlock` or destructors. Pointers returned before reset SHALL be invalid; `Arena` does not track them.
+
+#### Scenario: Reset drops grown blocks and rewinds
+- **WHEN** an arena has grown to several blocks and `reset()` is called
+- **THEN** every non-home block is passed to the source once, the home block stays current, and the next allocation begins after the embedded arena metadata.
+
+#### Scenario: Reset without growth is harmless
+- **WHEN** `reset()` is called while only the home block is retained
+- **THEN** the source is not called, the bump position is restored, and the arena remains usable.
+
+#### Scenario: Pointers before reset become invalid
+- **WHEN** `reset()` runs after earlier allocations
+- **THEN** the caller must not use pointers returned before reset; using them is undefined and no runtime check is provided.
+
+### Requirement: Typed object creation
+
+`Arena` SHALL provide template `create<ValueT>(arguments...)` returning `ValueT*`. It SHALL be available only when `ValueT` is a non-array object type nothrow-constructible from the arguments and SHALL be `noexcept`. Allocation failure SHALL return `nullptr` without invoking the constructor. Success SHALL start exactly one `ValueT` lifetime at an address aligned for `ValueT`; no destructor registration SHALL be stored.
+
+#### Scenario: Object is constructed in arena storage
+- **WHEN** `arena.create<Widget>(7)` succeeds
+- **THEN** exactly one `Widget(7)` is constructed at an aligned address inside the arena.
+
+#### Scenario: Failed object allocation calls no constructor
+- **WHEN** the arena cannot supply storage for `create<Widget>()`
+- **THEN** it returns `nullptr` and does not invoke the constructor.
+
+### Requirement: Typed array creation
+
+`Arena` SHALL provide template `createArray<ValueT>(std::size_t count) noexcept`. It SHALL be available only when `ValueT` is a non-array object type that is nothrow-default-constructible. For zero count, allocation failure, or unrepresentable `count * sizeof(ValueT)`, it SHALL return `nullptr` without constructing elements. Otherwise it SHALL create one `ValueT[count]` array object with exactly `count` value-initialized elements and return a pointer to its first element.
+
+#### Scenario: Array elements are constructed contiguously
+- **WHEN** `arena.createArray<Widget>(3)` succeeds
+- **THEN** three `Widget` objects are constructed in order and the returned pointer addresses the first.
+
+#### Scenario: Empty or impossible array is rejected
+- **WHEN** count is zero or `count * sizeof(ValueT)` overflows
+- **THEN** `createArray` returns `nullptr` without changing arena state or requesting a block.
 
 ### Requirement: Exception-free arena API
 
