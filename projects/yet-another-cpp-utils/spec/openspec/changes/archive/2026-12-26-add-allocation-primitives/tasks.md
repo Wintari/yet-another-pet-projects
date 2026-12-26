@@ -35,9 +35,9 @@
 
 ## 4. Финальная проверка
 
-- [ ] 4.1 После всех трёх MR выполнить полный локальный набор в MSYS2 clang64: configure с compile commands, сборка, `ctest --test-dir build --output-on-failure` с install consumer, `python runCppcheck.py --build-dir build`, `openspec validate --all --store yet-another-cpp-utils` и строгую проверку этого change.
-- [ ] 4.2 Измерить Release-горячий путь: обернуть `BlockAllocator<128 * 1024 * 1024, 128 * 1024 * 1024, 1>` в тонкий считающий адаптер `BlockSource` и вызвать `makeArena(countingSource)`. Выполнить 1 000 000 последовательных выделений по 1 байту с выравниванием по умолчанию и ещё 1 000 000 по 1 байту с выравниванием 64 так, чтобы всё помещалось в первый блок; счётчик адаптера во время замера должен показать одно получение и ноль освобождений, после замера записать ns на выделение без аппаратного порога.
-- [ ] 4.3 Просмотреть `git diff` и итоговые README/CMake, убедиться, что все три библиотеки используют согласованные имена и в change нет невыполненных задач; проверить `openspec status --change add-allocation-primitives` и архивировать change после ревью.
+- [x] 4.1 После всех трёх MR выполнить полный локальный набор в MSYS2 clang64: configure с compile commands, сборка, `ctest --test-dir build --output-on-failure` с install consumer, `python runCppcheck.py --build-dir build`, `openspec validate --all --store yet-another-cpp-utils` и строгую проверку этого change. (выполнено 2026-12-26: configure/сборка, 52/52 ctest, clang-format, clang-tidy, cppcheck, openspec validate).
+- [x] 4.2 Измерить Release-горячий путь: обернуть `BlockAllocator<128 * 1024 * 1024, 128 * 1024 * 1024, 1>` в тонкий считающий адаптер `BlockSource` и вызвать `makeArena(countingSource)`. Выполнить 1 000 000 последовательных выделений по 1 байту с выравниванием по умолчанию и ещё 1 000 000 по 1 байту с выравниванием 64 так, чтобы всё помещалось в первый блок; счётчик адаптера во время замера должен показать одно получение и ноль освобождений, после замера записать ns на выделение без аппаратного порога. Результат Release-замера (Clang 23.1.8, i5-12400): 1.6235 нс/выделение с выравниванием по умолчанию, 1.5920 нс с выравниванием 64; за обе серии счётчик адаптера показал 1 allocateBlock и 0 releaseBlock, после разрушения arena — 1 releaseBlock.
+- [x] 4.3 Просмотреть `git diff` и итоговые README/CMake, убедиться, что все три библиотеки используют согласованные имена и в change нет невыполненных задач; проверить `openspec status --change add-allocation-primitives` и архивировать change после ревью.
 
 ## Workflow follow-up
 
