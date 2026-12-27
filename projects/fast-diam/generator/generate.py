@@ -1,0 +1,567 @@
+#!/usr/bin/env python3
+"""Generate the narrow S6a ULR/ULA C++ model from reviewed CCF/AVP sources."""
+
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import difflib
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+
+class GrammarError(Exception):
+    pass
+
+
+@dataclasses.dataclass(frozen=True)
+class FieldSpec:
+    name: str
+    qualifier: str
+    min_count: int
+    max_count: int | None
+    line: int
+
+
+@dataclasses.dataclass(frozen=True)
+class AvpSpec:
+    name: str
+    code: int
+    vendor: int
+    wire_type: str
+    must: str
+    may: str
+    should_not: str
+    must_not: str
+    source: str
+    line: int
+
+
+@dataclasses.dataclass(frozen=True)
+class GroupSpec:
+    name: str
+    fields: tuple[FieldSpec, ...]
+    source: str
+    line: int
+
+
+@dataclasses.dataclass(frozen=True)
+class MessageSpec:
+    name: str
+    code: int
+    application_id: int
+    kind: str
+    fields: tuple[FieldSpec, ...]
+    source: str
+    line: int
+
+
+@dataclasses.dataclass(frozen=True)
+class Grammar:
+    avps: tuple[AvpSpec, ...]
+    groups: tuple[GroupSpec, ...]
+    messages: tuple[MessageSpec, ...]
+
+
+PRIMITIVE_TYPES = {
+    "Unsigned32": "Unsigned32",
+    "Unsigned64": "Unsigned64",
+    "Integer32": "Integer32",
+    "Integer64": "Integer64",
+    "Float32": "Float32",
+    "Float64": "Float64",
+    "UTF8String": "UTF8String",
+    "OctetString": "OctetString",
+    "DiamIdent": "DiameterIdentity",
+    "DiameterIdentity": "DiameterIdentity",
+    "DiameterURI": "DiameterURI",
+    "IPFilterRule": "IPFilterRule",
+    "Address": "Address",
+    "Time": "Time",
+}
+
+FIELD_RE = re.compile(r"^\s*(?:(\*)|(\d+)\s*\*\s*(\d*))?\s*([\[{<])\s*([A-Za-z0-9-]+)\s*([\]}>])\s*$")
+
+
+def _check_source(source: str, where: str) -> None:
+    if not source or "§" not in source:
+        raise GrammarError(f"{where}: missing source reference with document, version and section")
+    has_rfc = re.search(r"RFC\s+\d+", source) is not None
+    has_ts = re.search(r"TS\s+\d+\.\d+\s+V\d+\.\d+\.\d+", source) is not None
+    if not (has_rfc or has_ts):
+        raise GrammarError(f"{where}: source must name an RFC or a 3GPP TS with a version and section")
+
+
+def _parse_field(line: str, line_no: int) -> FieldSpec:
+    match = FIELD_RE.match(line)
+    if match is None:
+        raise GrammarError(f"line {line_no}: invalid CCF field: {line.strip()}")
+    opening = match.group(4)
+    closing = match.group(6)
+    if {("[", "]"): 1, ("{", "}"): 1, ("<", ">"): 1}.get((opening, closing)) is None:
+        raise GrammarError(f"line {line_no}: mismatched CCF brackets: {line.strip()}")
+    name = match.group(5)
+    if name == "AVP":
+        raise GrammarError(f"line {line_no}: wildcard AVP rows must not be listed as fields")
+    repeated = match.group(1) is not None or match.group(2) is not None
+    if repeated:
+        low_text = match.group(2) or "0"
+        high_text = match.group(3) or ""
+        min_count = int(low_text)
+        max_count = int(high_text) if high_text else None
+        if max_count is not None and min_count > max_count:
+            raise GrammarError(f"line {line_no}: repeated minimum exceeds maximum: {line.strip()}")
+        return FieldSpec(name, "repeated", min_count, max_count, line_no)
+    if opening == "[":
+        return FieldSpec(name, "optional", 0, 1, line_no)
+    return FieldSpec(name, "required", 1, 1, line_no)
+
+
+def _read_fenced_block(lines: list[str], index: int) -> tuple[list[str], int]:
+    while index < len(lines) and not lines[index].strip().startswith("```"):
+        index += 1
+    if index == len(lines):
+        raise GrammarError("missing fenced CCF block")
+    index += 1
+    block: list[str] = []
+    while index < len(lines) and not lines[index].strip().startswith("```"):
+        if lines[index].strip():
+            block.append(lines[index].strip())
+        index += 1
+    if index == len(lines):
+        raise GrammarError("unterminated fenced CCF block")
+    return block, index + 1
+
+
+def _parse_ccf_fields(block: list[str], first_line: int) -> tuple[FieldSpec, ...]:
+    return tuple(_parse_field(line, first_line + offset) for offset, line in enumerate(block))
+
+
+def _parse_message(name: str, block: list[str], source: str, line: int) -> MessageSpec:
+    if not block:
+        raise GrammarError(f"line {line}: empty message CCF block")
+    header = block[0]
+    match = re.search(r"Diameter Header:\s*(\d+)([^>]*)>", header)
+    if match is None:
+        raise GrammarError(f"line {line}: missing Diameter Header in message CCF")
+    code = int(match.group(1))
+    tokens = [token.strip() for token in match.group(2).split(",") if token.strip()]
+    kind = "Request" if "REQ" in tokens else "Error" if "ERR" in tokens else "Answer"
+    application_ids = [int(token) for token in tokens if token.isdigit()]
+    if not application_ids:
+        raise GrammarError(f"line {line}: message CCF has no application id")
+    return MessageSpec(name, code, application_ids[-1], kind, _parse_ccf_fields(block[1:], line + 1), source, line)
+
+
+def parse_source(path: pathlib.Path) -> Grammar:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    avps: list[AvpSpec] = []
+    groups: list[GroupSpec] = []
+    messages: list[MessageSpec] = []
+    index = 0
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if stripped.startswith("### Message "):
+            name = stripped[len("### Message ") :].strip()
+            line = index + 1
+            index += 1
+            if index == len(lines) or not lines[index].strip().startswith("Source:"):
+                raise GrammarError(f"{path}:{line}: message block has no Source line")
+            source = lines[index].split("Source:", 1)[1].strip()
+            _check_source(source, f"{path}:{index + 1}")
+            index += 1
+            block, index = _read_fenced_block(lines, index)
+            messages.append(_parse_message(name, block, source, line))
+            continue
+        if stripped.startswith("### Group "):
+            name = stripped[len("### Group ") :].strip()
+            line = index + 1
+            index += 1
+            if index == len(lines) or not lines[index].strip().startswith("Source:"):
+                raise GrammarError(f"{path}:{line}: group block has no Source line")
+            source = lines[index].split("Source:", 1)[1].strip()
+            _check_source(source, f"{path}:{index + 1}")
+            index += 1
+            block, index = _read_fenced_block(lines, index)
+            groups.append(GroupSpec(name, _parse_ccf_fields(block, line + 1), source, line))
+            continue
+        if stripped == "### AVP catalog":
+            index += 1
+            while index < len(lines) and not lines[index].lstrip().startswith("| Name |"):
+                index += 1
+            if index == len(lines):
+                raise GrammarError(f"{path}: AVP catalog table missing")
+            index += 2
+            while index < len(lines) and lines[index].strip().startswith("|"):
+                row_line = index + 1
+                cells = [cell.strip() for cell in lines[index].strip().strip("|").split("|")]
+                if len(cells) != 9:
+                    raise GrammarError(f"{path}:{row_line}: AVP catalog row must have nine columns")
+                name, code, vendor, wire_type, must, may, should_not, must_not, source = cells
+                _check_source(source, f"{path}:{row_line}")
+                avps.append(AvpSpec(name, int(code), int(vendor), wire_type, must, may, should_not, must_not, source, row_line))
+                index += 1
+            continue
+        index += 1
+    return Grammar(tuple(avps), tuple(groups), tuple(messages))
+
+
+def _rule_letters(value: str, where: str) -> set[str]:
+    letters = set(value.replace(",", " ").split())
+    expanded = {char for token in letters for char in token}
+    unknown = expanded - set("MVP")
+    if unknown or any(not token for token in letters):
+        raise GrammarError(f"{where}: unsupported AVP flag letters: {value!r}")
+    return expanded
+
+
+def _flag_expression(bits: int) -> str:
+    parts: list[str] = []
+    if bits & 0x40:
+        parts.append("AvpFlag::Mandatory")
+    if bits & 0x20:
+        parts.append("AvpFlag::Protected")
+    return " | ".join(parts) if parts else "AvpFlag::None"
+
+
+def _flag_arguments(avp: AvpSpec, where: str) -> tuple[str, str]:
+    must = _rule_letters(avp.must, f"{where} Must")
+    may = _rule_letters(avp.may, f"{where} May")
+    should_not = _rule_letters(avp.should_not, f"{where} Should not")
+    must_not = _rule_letters(avp.must_not, f"{where} Must not")
+    categories = [must, may, should_not, must_not]
+    for index, category in enumerate(categories):
+        if category & set().union(*(other for i, other in enumerate(categories) if i != index)):
+            raise GrammarError(f"{where}: AVP flag appears in more than one rule column")
+    flag_bits = (0x40 if "M" in must else 0) | (0x20 if "P" in must else 0)
+    mask_bits = flag_bits | ((0x40 if "M" in must_not else 0) | (0x20 if "P" in must_not else 0))
+    return _flag_expression(flag_bits), _flag_expression(mask_bits)
+
+def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[str, ...]]:
+    avps = list(grammar.avps)
+    by_name: dict[str, AvpSpec] = {}
+    by_key: dict[tuple[int, int], AvpSpec] = {}
+    for avp in avps:
+        if avp.name in by_name:
+            raise GrammarError(f"{source_label}:{avp.line}: duplicate AVP name {avp.name} (also line {by_name[avp.name].line})")
+        key = (avp.vendor, avp.code)
+        if key in by_key:
+            raise GrammarError(f"{source_label}:{avp.line}: duplicate AVP code/vendor {key} (also line {by_key[key].line})")
+        by_name[avp.name] = avp
+        by_key[key] = avp
+        _flag_arguments(avp, f"{source_label}:{avp.line}")
+        if avp.wire_type not in PRIMITIVE_TYPES and avp.wire_type not in ("Grouped", "Enumerated"):
+            raise GrammarError(f"{source_label}:{avp.line}: unknown AVP wire type {avp.wire_type}")
+    groups = {group.name: group for group in grammar.groups}
+    for name in groups:
+        if name not in by_name or by_name[name].wire_type != "Grouped":
+            raise GrammarError(f"{source_label}: group {name} is not a Grouped AVP definition")
+    for avp in avps:
+        if avp.wire_type == "Grouped" and avp.name not in groups:
+            raise GrammarError(f"{source_label}:{avp.line}: Grouped AVP has no member definition: {avp.name}")
+    for group in grammar.groups:
+        for field in group.fields:
+            if field.name not in by_name:
+                raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in group {group.name}")
+    seen_keys: dict[tuple[int, int, str], MessageSpec] = {}
+    for message in grammar.messages:
+        key = (message.application_id, message.code, message.kind)
+        if key in seen_keys:
+            raise GrammarError(f"{source_label}:{message.line}: duplicate message key {key} (also line {seen_keys[key].line})")
+        seen_keys[key] = message
+        for field in message.fields:
+            if field.name not in by_name:
+                raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in message {message.name}")
+    state: dict[str, int] = {}
+    stack: list[str] = []
+    order: list[str] = []
+
+    def visit(name: str) -> None:
+        state[name] = 1
+        stack.append(name)
+        for field in groups[name].fields:
+            if by_name[field.name].wire_type == "Grouped":
+                if state.get(field.name) == 1:
+                    cycle_start = stack.index(field.name)
+                    raise GrammarError(f"{source_label}:{field.line}: grouped AVP cycle: {' -> '.join(stack[cycle_start:] + [field.name])}")
+                if state.get(field.name, 0) == 0:
+                    visit(field.name)
+        stack.pop()
+        state[name] = 2
+        order.append(name)
+
+    for name in sorted(groups):
+        if state.get(name, 0) == 0:
+            visit(name)
+    return avps, tuple(order)
+
+
+def pascal(name: str) -> str:
+    parts = [part for part in re.split(r"[^A-Za-z0-9]+", name) if part]
+    result = "".join(part[:1].upper() + part[1:].lower() for part in parts)
+    if not result:
+        result = "Avp"
+    if result[0].isdigit():
+        result = "Avp" + result
+    return result
+
+
+def camel(name: str) -> str:
+    value = pascal(name)
+    return value[:1].lower() + value[1:]
+
+
+def data_name(name: str) -> str:
+    return pascal(name) + "Data"
+
+
+def _field_declaration(field: FieldSpec) -> str:
+    argument = pascal(field.name)
+    if field.qualifier == "required":
+        return f"Required<{argument}> {camel(field.name)};"
+    if field.qualifier == "optional":
+        return f"Optional<{argument}> {camel(field.name)};"
+    maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
+    return f"Repeated<{argument}, {field.min_count}U, {maximum}> {camel(field.name)};"
+
+
+def _header_guard(relative: pathlib.Path) -> str:
+    parts = relative.with_suffix("").parts[1:]
+    return "FASTDIAM_" + "_".join(part.upper() for part in parts) + "_HPP"
+
+
+def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
+    if avp.source.startswith("RFC 6733 "):
+        return pathlib.Path("fastdiam/avps/ietf/base.hpp")
+    if avp.source.startswith("3GPP TS 29.272 "):
+        return pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")
+    raise GrammarError(f"{avp.name}: unsupported AVP source for generated layout: {avp.source}")
+
+
+def _message_output_path(message: MessageSpec) -> pathlib.Path:
+    if message.source.startswith("3GPP TS 29.272 "):
+        return pathlib.Path("fastdiam/messages/3gpp/ts29272") / (camel(message.name) + ".hpp")
+    raise GrammarError(f"{message.name}: unsupported message source for generated layout: {message.source}")
+
+
+def _avp_dependencies(field_names: list[str],
+                      avps_by_name: dict[str, AvpSpec],
+                      groups_by_name: dict[str, GroupSpec],
+                      avp_target: dict[str, pathlib.Path]) -> set[pathlib.Path]:
+    pending = list(field_names)
+    visited: set[str] = set()
+    targets: set[pathlib.Path] = set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        targets.add(avp_target[name])
+        avp = avps_by_name[name]
+        if avp.wire_type == "Grouped":
+            pending.extend(field.name for field in groups_by_name[name].fields)
+    return targets
+
+
+def _open_generated_file(relative: pathlib.Path,
+                         source_label: str,
+                         includes: list[str]) -> list[str]:
+    guard = _header_guard(relative)
+    out: list[str] = [
+        "// Generated by projects/fast-diam/generator/generate.py from " + source_label + ".",
+        "// Do not edit manually: run python projects/fast-diam/generator/generate.py.",
+        "",
+        "#ifndef " + guard,
+        "#define " + guard,
+        "",
+    ]
+    out.extend(includes)
+    out.extend(["", "namespace fastdiam", "{"])
+    return out
+
+
+def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, str]:
+    avps = {avp.name: avp for avp in grammar.avps}
+    groups = {group.name: group for group in grammar.groups}
+    group_order = validate(grammar, source_label)[1]
+    avp_target = {avp.name: _avp_output_path(avp) for avp in grammar.avps}
+    message_target = {message.name: _message_output_path(message) for message in grammar.messages}
+
+    outputs: dict[pathlib.Path, list[str]] = {}
+
+    for target in sorted(set(avp_target.values()), key=lambda value: value.as_posix()):
+        file_avps = [avp for avp in grammar.avps if avp_target[avp.name] == target]
+        enums = sorted((avp for avp in file_avps if avp.wire_type == "Enumerated"), key=lambda a: pascal(a.name))
+        primitives = sorted(
+            (avp for avp in file_avps if avp.wire_type not in ("Grouped", "Enumerated")),
+            key=lambda a: pascal(a.name),
+        )
+        dependencies = _avp_dependencies([avp.name for avp in file_avps], avps, groups, avp_target)
+        dependencies.discard(target)
+        includes = [
+            "#include <cstddef>",
+            "#include <cstdint>",
+            "#include <limits>",
+            "",
+            "#include <fastdiam/core/avp.hpp>",
+            "#include <fastdiam/core/wireTypes.hpp>",
+        ]
+        includes.extend(
+            f"#include <{dependency.as_posix()}>"
+            for dependency in sorted(dependencies, key=lambda value: value.as_posix())
+        )
+        out = _open_generated_file(target, source_label, includes)
+        for avp in enums:
+            out.extend([
+                f"enum class {pascal(avp.name)}Enum : std::uint32_t",
+                "{",
+                "};",
+                "",
+            ])
+        for avp in primitives:
+            must, mask = _flag_arguments(avp, avp.name)
+            out.append(
+                f"using {pascal(avp.name)} = "
+                f"Avp<{avp.code}U, {avp.vendor}U, {PRIMITIVE_TYPES[avp.wire_type]}, {must}, {mask}>;"
+            )
+        for avp in enums:
+            must, mask = _flag_arguments(avp, avp.name)
+            out.append(
+                f"using {pascal(avp.name)} = "
+                f"Avp<{avp.code}U, {avp.vendor}U, {pascal(avp.name)}Enum, {must}, {mask}>;"
+            )
+        out.append("")
+        for group_name in group_order:
+            if avp_target[group_name] != target:
+                continue
+            group = groups[group_name]
+            out.extend([f"struct {pascal(group_name)}Data", "{"])
+            out.extend("    " + _field_declaration(field) for field in group.fields)
+            out.extend(["};", ""])
+            must, mask = _flag_arguments(avps[group_name], group_name)
+            out.append(
+                f"using {pascal(group_name)} = "
+                f"Avp<{avps[group_name].code}U, {avps[group_name].vendor}U, {pascal(group_name)}Data, {must}, {mask}>;"
+            )
+            out.append("")
+        out.extend(["}", "", "#endif", ""])
+        outputs[target] = out
+
+    messages_by_target: dict[pathlib.Path, list[MessageSpec]] = {}
+    for message in grammar.messages:
+        messages_by_target.setdefault(message_target[message.name], []).append(message)
+
+    for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
+        file_messages = sorted(messages_by_target[target], key=lambda message: pascal(message.name))
+        dependencies: set[pathlib.Path] = set()
+        for message in file_messages:
+            dependencies.update(
+                _avp_dependencies([field.name for field in message.fields], avps, groups, avp_target)
+            )
+        includes = [
+            "#include <cstddef>",
+            "#include <limits>",
+            "",
+            "#include <fastdiam/core/message.hpp>",
+        ]
+        includes.extend(f"#include <{dependency.as_posix()}>" for dependency in sorted(dependencies, key=lambda value: value.as_posix()))
+        out = _open_generated_file(target, source_label, includes)
+        for message in file_messages:
+            out.extend([f"struct {data_name(message.name)}", "{"])
+            out.extend("    " + _field_declaration(field) for field in message.fields)
+            out.extend(["};", ""])
+        for message in file_messages:
+            out.append(
+                f"using {pascal(message.name)} = "
+                f"Message<{data_name(message.name)}, {message.application_id}U, {message.code}U, MessageType::{message.kind}>;"
+            )
+            out.append("")
+        out.extend(["}", "", "#endif", ""])
+        outputs[target] = out
+
+    return {relative: "\n".join(lines) for relative, lines in outputs.items()}
+
+
+def _format_cpp(text: str, output_path: pathlib.Path) -> str:
+    executable = shutil.which("clang-format")
+    if executable is None:
+        raise GrammarError("clang-format is required to format the generated header")
+    result = subprocess.run(
+        [executable, "--style=file", f"--assume-filename={output_path}"],
+        input=text,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise GrammarError(f"clang-format failed: {result.stderr.strip()}")
+    return result.stdout.replace("\r\n", "\n")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    here = pathlib.Path(__file__).resolve().parent
+    parser.add_argument("--source", type=pathlib.Path, default=here / "sources" / "s6a-ulr-ula.md")
+    parser.add_argument(
+        "--out",
+        type=pathlib.Path,
+        default=here.parent / "fast-diam" / "generated" / "include",
+        help="include root for fastdiam/avps/... and fastdiam/messages/... outputs",
+    )
+    parser.add_argument("--check", action="store_true", help="compare generated output with committed headers")
+    args = parser.parse_args()
+    try:
+        grammar = parse_source(args.source)
+        try:
+            label = args.source.resolve().relative_to(here.parent).as_posix()
+        except ValueError:
+            label = args.source.name
+        generated = {
+            relative: _format_cpp(text, args.out / relative)
+            for relative, text in generate_files(grammar, label).items()
+        }
+    except GrammarError as error:
+        print(f"grammar error: {error}", file=sys.stderr)
+        return 1
+    if args.check:
+        differences = 0
+        for relative, text in generated.items():
+            path = args.out / relative
+            try:
+                current = path.read_text(encoding="utf-8")
+            except FileNotFoundError:
+                print(f"generated file is missing: {path}", file=sys.stderr)
+                differences += 1
+                continue
+            if current != text:
+                sys.stdout.writelines(
+                    difflib.unified_diff(
+                        current.splitlines(True),
+                        text.splitlines(True),
+                        fromfile=str(path),
+                        tofile=str(path) + " (generated)",
+                    )
+                )
+                differences += 1
+        expected = set(generated)
+        actual = {path.relative_to(args.out) for path in args.out.rglob("*.hpp") if path.is_file()}
+        for extra in sorted(actual - expected, key=lambda value: value.as_posix()):
+            print(f"unexpected generated header: {args.out / extra}", file=sys.stderr)
+            differences += 1
+        if differences:
+            return 1
+        print(f"up to date: {len(generated)} generated files under {args.out}")
+        return 0
+    for relative, text in generated.items():
+        path = args.out / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+    print(f"wrote {len(generated)} generated files under {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
