@@ -64,11 +64,11 @@
 
 - [x] 5.1 Реализовать encode типизированного сообщения: Message-Length, AVP-длины, padding, тот же активный словарь. (PR #34; ULR/ULA acceptance — 5.2 и generator slice)
 - [x] 5.2 Покрыть ULR и ULA референсными byte-примерами: decode → typed поля → encode → decode эквивалентен. (PR #35, `s6aTests.cpp`; также routing и generated M-bit).
-- [ ] 5.3 Покрыть структурно битые примеры (длина, обязательный AVP, дубликат, неизвестный M-bit, запрещённые флаги); первый Ptr<Error> без частичного DTO.
-- [ ] 5.4 Проверить владение: после освобождения входного буфера поля сообщения валидны; арена живёт вместе с BaseMessage/Error.
+- [x] 5.3 Покрыть структурно битые примеры (длина, обязательный AVP, неизвестный M-bit, запрещённые флаги) и lenient-поведение дубликата (last-wins); первый Ptr<Error> без частичного DTO.
+- [x] 5.4 Проверить владение: после освобождения входного буфера поля сообщения валидны; арена живёт вместе с BaseMessage/Error.
 - [x] 5.5 Прогнать ctest, clang-format, clang-tidy, cppcheck; при потребности ASan/UBSan; локально выполнить первый benchmark на согласованном железе/профиле (вне репозитория). (PR #37)
 - [x] 5.7 Interop: openDiameter 1.0.7-i и go-diameter читают наши ULR/ULA; openDiameter ULA round-trip разбирается нашим decoder. Bench: fastDiam with BlockAllocator<4096,4096,1024> vs openDiameter 1.0.7-i and go-diameter; результаты и методика в benchmarks/README.md. (PR #37)
 - [x] 5.8 Arena-owned Message через MessageDeleter (паттерн ErrorDeleter): arena->create вместо intrusive::make; убрать дублирующий ArenaPtr-поле; AvpContext — только в error-ветках. (PR #38; cold hints PR #39)
 - [x] 5.9 Заменить handler-таблицу скалярных полей на X-macro switch по индексу 0..63 и упаковать `index/flags/flagsMask` в `AvpFieldLookup`; замеры pinned: X-macro + FieldLookup быстрее handler baseline; ASan/ctest/clang-format/clang-tidy/cppcheck зелёные.
 - [x] 5.10 Свести весь `namespace details` каждого core-заголовка в один блок вверху и упорядочить поля структур по убыванию выравнивания (Address, DiamHeader, AvpContext, AvpFrameMeta, Error и производные); пройти `-Wpadded`-аудит.
-- [ ] 5.6 После закрытия всех пунктов — openspec verify, отметка tasks, архивация change.
+- [x] 5.6 После закрытия всех пунктов — openspec verify, отметка tasks, архивация change.

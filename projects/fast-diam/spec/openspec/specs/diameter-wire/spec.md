@@ -1,10 +1,10 @@
-# Spec Delta
+# diameter-wire Specification
 
 ## Purpose
 
 Описывает wire-контракт Diameter-кодека: одно полное сообщение, 20-байтный заголовок, AVP-фрейминг, типы значений, структурную валидацию, ошибки и encode/decode без исключений.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: One complete message per decode
 
@@ -96,7 +96,7 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 
 ### Requirement: Structural validation scope
 
-`decode` SHALL проверять только структуру wire/CCF: границы, длины, version и length, флаги, обязательность, кратность, дубликаты, правила unknown M-bit и разрядность типов. Семантические TS-инварианты (условные/XOR-правила и валидность значения enum) SHALL быть отложены в будущую валидацию.
+`decode` SHALL проверять только структуру wire/CCF: границы, длины, version и length, флаги, обязательность, правила unknown M-bit и разрядность типов. Проверка дубликатов, Optional max1 и Repeated min/max SHALL быть отложена в будущую валидацию и не блокирует decode. Семантические TS-инварианты (условные/XOR-правила и валидность значения enum) SHALL быть отложены в будущую валидацию.
 
 #### Scenario: Missing required AVP
 - **WHEN** в сообщении нет обязательного для грамматики AVP
@@ -145,8 +145,6 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 #### Scenario: Round-trip of decoded message
 - **WHEN** сообщение успешно декодировано и затем закодировано
 - **THEN** повторный decode даёт эквивалентный набор значений полей
-
-
 
 ### Requirement: Encode lengths
 
