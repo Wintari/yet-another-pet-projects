@@ -6,6 +6,7 @@
 | Slug | Репозиторий | Статус | Описание |
 |---|---|---|---|
 | `yet-another-cpp-utils` | `git@github.com:Wintari/yet-another-cpp-utils.git` | `active` | C++20 utility libraries and a reusable CMake module |
+| `fast-diam` | `git@github.com:Wintari/fastDiam.git` | `design` | C++20 Diameter codec, typed message model, routing and schema generator |
 <!-- END PROJECTS -->
 
 Статусы: `idea` → `design` → `prototype` → `active` → `paused` → `archived`.
