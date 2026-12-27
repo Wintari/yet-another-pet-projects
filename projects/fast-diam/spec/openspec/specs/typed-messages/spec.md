@@ -26,14 +26,6 @@ Successful decode SHALL return `BaseMessage`, inheriting `DiamHeader` and `RefCo
 - **WHEN** ключ заголовка не совпадает с ключом `MessageInfo<TypedMessage>`
 - **THEN** as<TypedMessage>() возвращает nullptr
 
-### Requirement: Message factory fills the header
-
-`makeMessage<TypedMessage>(hopByHopId, endToEndId, proxiable, retransmitted)` SHALL создавать сообщение с version=1, applicationId/commandCode/R/E из `MessageInfo`, а P/T-биты и оба ID — из аргументов. Message-Length SHALL NOT храниться в DTO.
-
-#### Scenario: Message factory fills the header
-- **WHEN** вызывается `makeMessage<Ulr>(hopByHopId, endToEndId, proxiable, retransmitted)`
-- **THEN** version=1, applicationId, commandCode и R/E-биты взяты из `MessageInfo`, P/T-биты и оба ID — из аргументов, а Message-Length не хранится в DTO
-
 ### Requirement: Owned message arena
 
 `BaseMessage` SHALL владеть `ArenaPtr` (`Ptr<Arena>`); arena-aware поля SHALL хранить только наблюдающий сырой `Arena*`. `Error` SHALL владеть `ArenaPtr` через свой deleter. Всё декодированное содержимое SHALL храниться в этой арене. Результат decode SHALL оставаться валидным после уничтожения входного буфера. Строки, октеты, Grouped-данные и Repeated-списки используют эту арену; сообщение SHALL быть RefCounted.
@@ -102,22 +94,6 @@ Grouped-значение SHALL быть сгенерированным агре�
 - **WHEN** в Grouped value отсутствует обязательный AVP
 - **THEN** decode возвращает MissingRequiredAvpError
 
-### Requirement: Required field presence
-
-AVP-декодер SHALL проверять присутствие всех `Required` полей; отсутствие SHALL давать `MissingRequiredAvpError`. Проверка дубликатов, Optional max1 и Repeated min/max SHALL быть отложена в будущую валидацию и сейчас не блокирует decode.
-
-#### Scenario: Required AVP is missing
-- **WHEN** в Data отсутствует Required поле
-- **THEN** decode возвращает MissingRequiredAvpError
-
-#### Scenario: Duplicate optional is accepted for now
-- **WHEN** Optional поле встречается дважды
-- **THEN** decode не отвергает сообщение из-за дубликата; проверка отложена
-
-#### Scenario: Repeated count below minimum is accepted for now
-- **WHEN** Repeated поле встречается меньше minCount раз
-- **THEN** decode не отвергает сообщение из-за кратности; проверка отложена
-
 ### Requirement: Unknown AVPs
 
 Неизвестный AVP с установленным M-битом SHALL давать UnknownMandatoryAvpError. Неизвестный AVP без M-бита SHALL пропускаться.
@@ -135,7 +111,7 @@ AVP-декодер SHALL проверять присутствие всех `Req
 При создании `Message` или нового Grouped `Data` SHALL вызываться reflection-bind: все arena-aware поля (строковые, октетные, Grouped `Avp`, `Repeated`) получают указатель на корневую арену. Вложенный Grouped `Data`, созданный `operator->`, SHALL биндиться тем же helper. Binding и arena storage не входят в публичный API Avp.
 
 #### Scenario: Constructed message has bound arena
-- **WHEN** сообщение создано `makeMessage<Ulr>(...)` без декодирования
+- **WHEN** сообщение создано `Ulr::create(...)` без декодирования
 - **THEN** его `Repeated`-могут добавлять элементы через `emplaceBack()` без аргумента, а Grouped `operator->` создаёт Data в арене
 
 ### Requirement: Enumerated stores underlying numeric
@@ -147,7 +123,7 @@ AVP-декодер SHALL проверять присутствие всех `Req
 - **THEN** значение сохраняется и возвращается как `EnumT`, а не как primitive int.
 
 #### Scenario: Enum access preserves the enum type
-- **WHEN** значение `Avp<EnumT>` или не-Grouped `Optional` читается через `get()`, `operator*` или `operator->`
+- **WHEN** значение `Avp<EnumT>` читается через `get()`, `operator*` или `operator->`, а не-Grouped `Optional` — через `value()`, `operator*` или `operator->`
 - **THEN** тип результата — `EnumT` (с const/ссылкой по контексту), не его underlying integer.
 
 ### Requirement: Repeated intrusive-list storage
@@ -212,10 +188,10 @@ AVP-декодер SHALL проверять присутствие всех `Req
 
 ### Requirement: Required grouped fields are materialized after arena binding
 
-После привязки арены к созданному `Message` или новому Grouped `Data` каждое поле `Required<Avp<..., GroupedValue, ...>>` SHALL иметь созданные данные в этой арене; материализация SHALL быть рекурсивной для вложенных Required-grouped. Не-const `operator->`, лениво создающий новое Grouped `Data`, SHALL применять то же правило, чтобы результат был готов к encode. До привязки арены данные не создаются.
+После привязки арены к созданному `Message` или новому Grouped `Data` каждое поле `Required<Avp<..., GroupedValue, ...>>` SHALL иметь созданные данные в этой арене; материализация SHALL быть рекурсивной для вложенных Required-grouped. Не-const `operator->`, лениво создающий новое Grouped `Data`, SHALL применять то же правило, чтобы результат был готов к encode. До привязки арены данные не создаются. Если аллокация арены для этой материализации не удалась, действует требование «Required grouped materialization failure is reported».
 
 #### Scenario: Fresh message encodes required grouped data without manual access
-- **WHEN** `makeMessage<T>()` returns a message with a Required grouped field and `encodedSize`/`encode` are called without touching that field
+- **WHEN** `Message::create(...)` returns a message with a Required grouped field and `encodedSize`/`encode` are called without touching that field
 - **THEN** encoding succeeds and decode returns the required grouped data.
 
 #### Scenario: Nested required grouped fields are materialized recursively
@@ -233,3 +209,139 @@ AVP-декодер SHALL проверять присутствие всех `Req
 #### Scenario: Wide command code is rejected
 - **WHEN** `Message` is instantiated with a command code greater than `0xFFFFFFU`
 - **THEN** the translation is ill-formed with a diagnostic naming the command-code limit.
+
+### Requirement: Required grouped materialization failure is reported
+
+Если при привязке арены или ленивом создании Grouped Data аллокация для Required-grouped (включая вложенные) не удалась, частично материализованное поле SHALL NOT считаться готовым. Non-const `operator->` SHALL вернуть `nullptr`; `Message::create` SHALL вернуть пустой `MessagePtr`; `decode` SHALL вернуть `OutOfMemoryError`, если эта ошибка встречена раньше другого нарушения.
+
+#### Scenario: Failed factory materialization returns no message
+- **WHEN** `Message::create(...)` не смог материализовать Required-grouped поле из-за нехватки памяти арены
+- **THEN** он возвращает пустой `MessagePtr`, а не сообщение с `nullptr` в обязательной группе.
+
+#### Scenario: Lazy grouped creation reports allocation failure
+- **WHEN** non-const `operator->` не смог выделить или рекурсивно материализовать Required-grouped Data
+- **THEN** `operator->` возвращает `nullptr` и не публикует частично созданные данные как готовое поле.
+
+#### Scenario: Decode reports OOM instead of producing a partial message
+- **WHEN** разбор сообщения требует повторной материализации Required-grouped поля и арена снова не может её выделить
+- **THEN** `decode` возвращает `OutOfMemoryError`, а не успешное сообщение с пустой группой.
+
+### Requirement: Grouped value has explicit no-create and get-or-create paths
+
+`Avp<..., GroupedValue, ...>` SHALL предоставлять `value()` и `valueOrNew()`. `value()` SHALL вернуть текущий указатель или `nullptr` и SHALL NOT создавать Grouped Data. `valueOrNew()` SHALL создать и привязать Data, если указатель пуст. Non-const `operator->` и `operator*` SHALL использовать путь `valueOrNew()`, а const-версии — путь `value()`. Неудачная материализация SHALL оставлять указатель пустым.
+
+#### Scenario: value does not create grouped data
+- **WHEN** у свежего `Avp<Grouped>` указатель пуст и вызывается `value()`
+- **THEN** `value()` возвращает `nullptr`, данные не создаются и повторный `value()` также возвращает `nullptr`.
+
+#### Scenario: valueOrNew creates grouped data
+- **WHEN** у `Avp<Grouped>` с пустым указателем вызывается `valueOrNew()` при доступной арене
+- **THEN** возвращается созданный указатель, а последующий `value()` возвращает тот же указатель.
+
+#### Scenario: Non-const grouped operators take the valueOrNew path
+- **WHEN** non-const `operator->` или `operator*` используется на `Avp<Grouped>` с пустым указателем
+- **THEN** данные создаются, как при `valueOrNew()`; const-версии возвращают только результат `value()` и ничего не создают.
+
+### Requirement: Required field presence and AVP occurrence cardinality
+
+AVP-декодер SHALL проверять присутствие всех `Required` полей; отсутствие SHALL давать `MissingRequiredAvpError`. Для известных `Required` и `Optional` полей второе вхождение SHALL давать `AvpOccursTooManyTimesError` с maximum=1.
+
+#### Scenario: Required AVP is missing
+- **WHEN** в Data отсутствует Required поле
+- **THEN** decode возвращает MissingRequiredAvpError
+
+#### Scenario: Duplicate optional AVP is rejected
+- **WHEN** Optional поле встречается дважды
+- **THEN** decode возвращает `AvpOccursTooManyTimesError` с maximum=1 и кодом ошибочного AVP.
+
+#### Scenario: Duplicate required AVP is rejected
+- **WHEN** Required поле встречается дважды
+- **THEN** decode возвращает `AvpOccursTooManyTimesError` с maximum=1.
+
+### Requirement: Repeated AVP count bounds
+
+Для `Repeated<AvpT, Min, Max>` число вхождений SHALL быть в диапазоне [Min, Max] включительно. Меньше Min SHALL давать `AvpOccursTooFewTimesError` с minimum и actual; больше Max SHALL давать `AvpOccursTooManyTimesError` с maximum. Повторения `Repeated`-поля не являются дубликатом singular AVP.
+
+#### Scenario: Repeated below minimum is rejected
+- **WHEN** `Repeated` поле встречается меньше Min раз
+- **THEN** decode возвращает `AvpOccursTooFewTimesError` с minimum и actual.
+
+#### Scenario: Repeated above maximum is rejected
+- **WHEN** `Repeated` поле встречается больше Max раз
+- **THEN** decode возвращает `AvpOccursTooManyTimesError` с maximum.
+
+#### Scenario: Repeated bounds are inclusive
+- **WHEN** `Repeated` поле встречается ровно Min или ровно Max раз
+- **THEN** decode успешен, все элементы присутствуют в порядке wire.
+
+### Requirement: Optional value access without get
+
+`Optional<AvpT>` SHALL предоставлять `value()` и `valueOrNew()` и SHALL NOT предоставлять `get()`. `value()` SHALL NOT создавать Grouped Data и SHALL NOT менять presence. `valueOrNew()` SHALL выставлять presence при успехе (для Grouped — после создания Data). Non-const `operator->`/`operator*` SHALL использовать `valueOrNew()`, const-версии — `value()`. `set()` SHALL возвращать `bool` и выставлять presence только после успешного присваивания; при `false` presence SHALL NOT меняться. Для inline-значений `value()` возвращает указатель на хранимое значение.
+
+#### Scenario: value read does not mark optional present
+- **WHEN** у отсутствующего `Optional` вызывается `value()` (для scalar или Grouped)
+- **THEN** указатель возвращается без создания Grouped Data, а `exists()` остаётся false.
+
+#### Scenario: valueOrNew marks optional present
+- **WHEN** у отсутствующего `Optional` вызывается `valueOrNew()`
+- **THEN** для Grouped создаются данные, `exists()` становится true, и возвращается ненулевой указатель.
+
+#### Scenario: set marks optional present
+- **WHEN** у свежего `Optional` вызывается `set()` и присваивание успешно
+- **THEN** `set()` возвращает true, а `exists()` становится true.
+
+#### Scenario: failed string set leaves optional absent
+- **WHEN** у `Optional<String Avp>` без привязанной арены вызывается `set()`
+- **THEN** `set()` возвращает false, `exists()` остаётся false, значение не меняется.
+
+#### Scenario: Optional has no get accessor
+- **WHEN** программа пытается обратиться к `get()` у `Optional`
+- **THEN** такая перегрузка отсутствует (выражение ill-formed); доступны только `value()`, `valueOrNew()` и операторы.
+
+#### Scenario: Optional operators follow valueOrNew and value
+- **WHEN** отсутствующий `Optional` читается через const `operator->` или `operator*`
+- **THEN** создание не происходит и presence не меняется; non-const версия использует `valueOrNew()` и выставляет presence.
+
+### Requirement: Message factories fill the header
+
+`Message::create(hopByHopId, endToEndId, proxiable = false, retransmitted = false, ArenaPtr arena = {})` SHALL создавать сообщение с version=1, applicationId/commandCode/R/E из `MessageInfo`, а P/T-биты и оба ID — из аргументов. Арена SHALL быть последним необязательным аргументом; при пустом `ArenaPtr` фабрика SHALL создать арену сама. Message-Length SHALL NOT храниться в DTO.
+
+#### Scenario: Message factory fills the header
+- **WHEN** вызывается `Ulr::create(hopByHopId, endToEndId, proxiable, retransmitted)`
+- **THEN** version=1, applicationId, commandCode и R/E-биты взяты из `MessageInfo`, P/T-биты и оба ID — из аргументов, а Message-Length не хранится в DTO
+
+### Requirement: Message is created only through static factories
+
+`Message<DataT, ...>` SHALL не иметь публичного конструктора и свободная `makeMessage` SHALL отсутствовать. Публичное создание SHALL идти только через перегрузки `Message::create(...)`; арена SHALL быть последним необязательным `ArenaPtr`-аргументом со значением `{}` по умолчанию. `Message::create(header, arena = {})` SHALL проверить `MessageInfo<Message>::matches(header)`, затем при пустой арене создать новую `Arena::create()` или использовать переданную, создать Message в арене и проверить материализацию required-групп. При несовпадении header или отказе аллокации SHALL вернуть пустой `MessagePtr`. Конструктор `BaseMessage` SHALL оставаться protected.
+
+#### Scenario: Direct Message construction is unavailable
+- **WHEN** проверяется `std::is_constructible_v<Message<...>, const DiamHeader&, const ArenaPtr&>`
+- **THEN** результат false; создание возможно только через фабричные методы.
+
+#### Scenario: Factory rejects mismatched header
+- **WHEN** `Message::create(header, arena)` получает header с другим ключом
+- **THEN** он возвращает пустой `MessagePtr` и не создаёт Message.
+
+#### Scenario: Factory supplies a default or uses an explicit arena
+- **WHEN** `Message::create(header)` вызывается без арены, с пустой `ArenaPtr` или с переданной ареной
+- **THEN** при совпадающем header первыми двумя вызовами фабрика создаёт арену сама, а в третьем использует переданную; возвращается непустой `MessagePtr` и required-группы готовы к encode.
+
+#### Scenario: Factory constructs valid message and materializes required groups
+- **WHEN** header совпадает с `MessageInfo<Message>` и арена доступна
+- **THEN** `Message::create` возвращает непустой `MessagePtr`, а required-группы готовы к encode.
+
+### Requirement: String and octet values copy into the arena
+
+`Avp` для `StringValue`/`OctetStringValue` SHALL при `set()` копировать байты в привязанную арену; `get().view()` SHALL указывать на эту копию. `set()` SHALL возвращать `bool`: true при успехе, false при отсутствии арены или нехватке памяти, не меняя прежнее значение. Пустое присваивание SHALL успешно делать view пустым без аллокации. Decode SHALL давать view на копию в арене, а не на входной буфер.
+
+#### Scenario: Set copies from a mutable source
+- **WHEN** у привязанного `Avp<StringValue>` вызывается `set()` со view на изменяемый буфер, после чего буфер перезаписывается
+- **THEN** `get().view()` всё ещё содержит исходные байты — view указывает на копию в арене.
+
+#### Scenario: Set without arena or memory fails safely
+- **WHEN** у строкового/октетного `Avp` нет арены или арена не может выделить память
+- **THEN** `set()` возвращает false, а прежнее значение остаётся без изменений.
+
+#### Scenario: Decoded bytes survive input buffer overwrite
+- **WHEN** после `decode` входной wire-буфер перезаписывается
+- **THEN** строковые и октетные view указывают на копии в арене и сохраняют исходные значения.
