@@ -1,0 +1,46 @@
+# OpenSpec store config for fastDiam.
+schema: spec-driven
+
+context: |
+  Language: ru
+  All artifacts must be written in ru.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: fastDiam — C++20 Diameter codec, typed messages, routing and grammar-to-C++ generator.
+  This OpenSpec store belongs to one independent pet project and lives in the
+  yet-another-pet-projects hub at projects/fast-diam/spec (store id: fast-diam).
+  The code repository is projects/fast-diam/fast-diam; it contains code and README only,
+  with no openspec/ directory. Project OpenSpec commands use --store fast-diam from
+  the container, hub root or code cwd; without --store inside the hub they
+  resolve the hub's root openspec/ instead of this store.
+  Capability names are local to this project and kebab-case.
+  Change ids are kebab-case <verb>-<object> (for example, design-diameter-codec).
+  Project stage: design. Do not implement codec behavior before the design change is approved.
+  C++ standard: C++20; exceptions and RTTI are forbidden; noexcept APIs;
+  follow the configuration copied from the hub templates/cpp pack.
+  Reuse yet-another-cpp-utils where it fits (yautils::expected, yautils::allocators);
+  add no dependency without a recorded decision.
+  Public C++ names: namespace fastdiam, headers under <fastdiam/...>.
+  Naming: camelCase for functions, variables, files and folders; CamelCase for types.
+  Directory layout, module split and generated-code boundaries are settled in design.md.
+skillsScope: project
+
+rules:
+  proposal:
+    - State the goal and what is out of scope in the first paragraph.
+    - Keep it short.
+  specs:
+    - Use requirements with SHALL/MUST and at least one concrete WHEN/THEN scenario per requirement.
+    - Leave implementation details to design.md.
+  design:
+    - Record only decisions that constrain implementation, with alternatives when they matter.
+  tasks:
+    - Each task must state a verifiable outcome.
+
+operations:
+  apply:
+    guidance:
+      - Before marking a task done, run the checks declared in the project's README.
+  archive:
+    guidance:
+      - Run `openspec validate --all --store fast-diam` and report the result before archiving.
