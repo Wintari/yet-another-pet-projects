@@ -74,17 +74,21 @@
 - **WHEN** срез заявлен готовым
 - **THEN** ctest, clang-format, clang-tidy и cppcheck зелёные, а локальный benchmark выполнен вне репозитория
 
-### Requirement: Generated header layout and flat namespace
+### Requirement: Generated header layout and interface namespaces
 
-Генератор SHALL раскладывать вывод по `fastdiam/avps/...` (общий AVP-словарь по источнику) и `fastdiam/messages/...` (сообщения по приложению/TS), без сегмента `generated` в публичном include-пути. Все сгенерированные типы SHALL находиться в плоском `namespace fastdiam`, а не в namespace, зеркалирующих подпапки. Message-заголовок SHALL содержать только сообщения выбранного command-файла и SHALL NOT включать `core/decode.hpp` или `core/encode.hpp`.
+Генератор SHALL раскладывать AVP по `fastdiam/avps/...`, а message-заголовки — по интерфейсным группам `fastdiam/messages/<interfaceGroup>/<message>.hpp`, без `generated` в include-пути. AVP-типы SHALL находиться в `namespace fastdiam`, message-типы — в `fastdiam::<interfaceGroup>`. Имя группы — lowerCamel без подчёркиваний; парные интерфейсы используют одну группу.
 
-#### Scenario: S6a/S6d messages and shared AVPs
+#### Scenario: S6a/S6d interface pair
 - **WHEN** генератор обрабатывает текущий срез TS 29.272
-- **THEN** ULR и ULA находятся в `fastdiam/messages/3gpp/ts29272/ulr.hpp` и `.../ula.hpp`, общие RFC-AVP — в `fastdiam/avps/ietf/base.hpp`, TS-AVP — в `fastdiam/avps/3gpp/ts29272.hpp`, а типы доступны как `fastdiam::Ulr`, `fastdiam::Ula`, `fastdiam::SessionId`.
+- **THEN** ULR и ULA находятся в `fastdiam/messages/s6aS6d/ulr.hpp` и `.../ula.hpp`, message-типы доступны как `fastdiam::s6aS6d::Ulr`/`Ula`, а общие AVP остаются в `namespace fastdiam` и путях `fastdiam/avps/...`.
+
+#### Scenario: Message header dependencies
+- **WHEN** сгенерирован message-заголовок
+- **THEN** он включает только нужные AVP и `core/message.hpp`, но не `core/decode.hpp` или `core/encode.hpp`
 
 #### Scenario: Registry is user-composed
 - **WHEN** сгенерированные сообщения используются с `decode`
-- **THEN** генератор не выпускает `S6aRegistry`, а пользователь собирает `MessageRegistry<Ula, Ulr>` сам.
+- **THEN** генератор не выпускает `S6aRegistry`, а пользователь собирает `MessageRegistry<s6aS6d::Ula, s6aS6d::Ulr>` сам.
 
 #### Scenario: Deterministic multi-file check
 - **WHEN** запущен `--check` и хотя бы один ожидаемый файл отсутствует, отличается или появился лишний сгенерированный заголовок
