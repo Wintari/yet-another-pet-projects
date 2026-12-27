@@ -79,7 +79,7 @@ TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 Текущее состояние: реализован только узкий срез TS 29.272 — ULR/ULA (команда 316);
 полное покрытие TS 29.272 начинается с этого плана.
 
-## Формат сгенерированных заголовков и namespace
+## Формат сгенерированных заголовков
 
 Публичный include-корень: `fastdiam/`. Сегмента `generated` в include-пути нет.
 
@@ -89,28 +89,25 @@ include/fastdiam/
     ietf/base.hpp              # RFC 6733 AVP vocabulary
     3gpp/ts29272.hpp           # TS 29.272 AVP vocabulary
   messages/
-    s6aS6d/
-      ulr.hpp                  # UlrData, Ulr
-      ula.hpp                  # UlaData, Ula
+    3gpp/
+      ts29272/
+        ulr.hpp                # UlrData, Ulr
+        ula.hpp                # UlaData, Ula
 ```
 
-AVP (включая enum и Grouped Data) остаются общим словарём в `namespace fastdiam` и
-переиспользуются всеми интерфейсами. Сообщения раскладываются по папкам интерфейсов и
-получают namespace этого интерфейса: `fastdiam::s6aS6d::Ulr`, `fastdiam::s6aS6d::Ula`.
-Парные интерфейсы группируются вместе; имена папок/namespace — lowerCamel без подчёркиваний:
-`s6aS6d`, `cxDx`, `shPh`, `s6cSgd`, `s6mS6nS6t`. Одиночные интерфейсы — по своему имени:
-`swx`, `slh`, `zh`, `pc4a`, `v4`. Папка интерфейсная, а не по номеру TS: один TS может
-давать несколько групп интерфейсов.
+Для следующих TS действует тот же принцип: AVP-словарь — в `fastdiam/avps/<org>/<ts>.hpp`,
+а сообщения — в `fastdiam/messages/<org>/<ts>/<message>.hpp`, по одному command-файлу
+на request/answer. Папка называется по номеру TS/приложению, а не по имени интерфейса:
+S6a и S6d — одно приложение (App-ID 16777251).
 
-- AVP лежат по источнику: `fastdiam/avps/ietf/base.hpp`, `fastdiam/avps/3gpp/ts29272.hpp`.
-- Message-файлы лежат в `fastdiam/messages/<interfaceGroup>/<message>.hpp`; один файл на
-  request/answer.
-- `MessageRegistry` / alias вида `S6aRegistry` не генерируются: registry собирает пользователь:
-  `fastdiam::MessageRegistry<fastdiam::s6aS6d::Ula, fastdiam::s6aS6d::Ulr>`.
-- Message-заголовок не включает `core/decode.hpp` и `core/encode.hpp`; только нужные AVP и
-  `core/message.hpp`.
-- Generator `--out` задаёт include-корень; `--check` проверяет все ожидаемые файлы и сообщает
-  missing/changed/stale. Вывод детерминирован по source-набору.
-
-Правило для будущих групп: имя интерфейса/пары в нижнем camelCase без `_`, например
-`s6aS6d`, `cxDx`, `shPh`. Оно совпадает с названием папки и namespace сообщений.
+- Все сгенерированные типы живут в плоском `namespace fastdiam`; папки не превращаются
+  в namespace.
+- AVP (включая enum и Grouped Data) принадлежат общему AVP-словарю и переиспользуются
+  всеми интерфейсами; сообщения принадлежат конкретному приложению.
+- `MessageRegistry` / alias вида `S6aRegistry` не генерируются: registry собирает пользователь.
+- Message-заголовок не включает `core/decode.hpp` и `core/encode.hpp`; только нужные AVP
+  и `core/message.hpp`.
+- Generator `--out` задаёт include-корень; `--check` проверяет все ожидаемые файлы и
+  сообщает missing/changed/stale. Вывод детерминирован, один и тот же source даёт
+  один и тот же набор файлов.
+- Имена файлов/папок читаемые, нижним camelCase; без склеенных сокращений вроде `ulrUla`.
