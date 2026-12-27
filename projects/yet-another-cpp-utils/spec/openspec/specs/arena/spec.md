@@ -84,15 +84,23 @@ When the current block holds enough bytes for an aligned request, `allocate` SHA
 
 ### Requirement: Growth uses the original allocator
 
-Except for a request whose size alone exceeds a fresh block's usable data capacity, when the current block cannot fit an aligned request, `Arena` SHALL request exactly one fresh block from the same source that supplied its first block. If that block can hold the aligned request, it SHALL link the block and satisfy the request from it. It SHALL NOT switch sources or use `new` for a custom source.
+Когда текущий блок не вмещает выровненный запрос и запрос помещается в свежий обычный блок, `Arena` SHALL запросить ровно один свежий блок у того же источника, что дал первый блок. Если источник вернул `nullptr` или запрос не помещается в свежий обычный блок, запрос SHALL обслуживаться heap-backed блоком: обычным, который становится текущим, или dedicated. Fallback SHALL NOT повторять запрос к источнику.
 
 #### Scenario: A request beyond the current block grows once
 - **WHEN** an allocation does not fit the current block and fits an empty block from the source
 - **THEN** exactly one `allocateBlock()` call occurs on that same source and the allocation is served from the new block.
 
+#### Scenario: Source exhaustion falls back to a heap-backed block
+- **WHEN** the request fits a fresh regular block but the source returns `nullptr`
+- **THEN** the allocation succeeds from a heap-backed block and the source is not called again for that request.
+
+#### Scenario: A fallback regular block becomes current
+- **WHEN** growth uses the heap-backed fallback for a request that fits a fresh regular block
+- **THEN** subsequent small allocations continue in that block without touching the source.
+
 #### Scenario: Repeated growth stays with the same source
-- **WHEN** allocations force multiple block growths
-- **THEN** every acquired block comes from the source used to create the arena.
+- **WHEN** allocations fit fresh blocks and the source keeps returning blocks
+- **THEN** every acquired source block comes from the source used to create the arena.
 
 ### Requirement: Abandoned remainder stays unused
 
@@ -102,37 +110,21 @@ After growing and until the next `reset()`, the arena SHALL never use the abando
 - **WHEN** a request triggers growth, no reset follows, and the previous block still has a small remainder
 - **THEN** subsequent smaller allocations use the current block and never that remainder.
 
-### Requirement: Impossible requests leave state unchanged
-
-If `size` alone exceeds the usable data capacity of a fresh block, `allocate` SHALL return `nullptr` before requesting a block. If a freshly acquired block cannot hold the aligned request, `Arena` SHALL release that block immediately and return `nullptr`; the candidate SHALL NOT be linked and the previous bump position and block list SHALL stay unchanged.
-
-#### Scenario: Oversized request changes nothing
-- **WHEN** the requested size exceeds what a fresh block can hold after its metadata
-- **THEN** `allocate` returns `nullptr` and the block source receives no call.
-
-#### Scenario: Unusable fresh block is returned
-- **WHEN** a fresh block is acquired but cannot hold the aligned request
-- **THEN** the arena releases that block and returns `nullptr` without changing its current block or bump position.
-
-### Requirement: Failed growth preserves the arena
-
-If the block source returns `nullptr` during growth, `allocate` SHALL return `nullptr`, SHALL leave the current bump position and all successful allocations intact, and SHALL leave the arena usable for later requests.
-
-#### Scenario: Allocation can retry after the source recovers
-- **WHEN** growth fails once and the same source then supplies a block
-- **THEN** the next fitting allocation succeeds using that block.
-
 ### Requirement: Intrusive block list and exact return
 
-`Arena` SHALL maintain the blocks it retains as a `List` whose links live only in those blocks. Each retained block SHALL be reachable only through that list and SHALL be passed exactly once to the same source when the arena's final owner releases it.
+`Arena` SHALL хранить удерживаемые блоки в `List`, ссылки которой живут только в этих блоках. Каждый удерживаемый блок SHALL быть достижим только через этот список. При финальном освобождении каждый source-блок SHALL быть передан ровно один раз тому же источнику, а каждый heap-блок SHALL быть освобождён ровно один раз парным aligned deallocation.
 
 #### Scenario: Destruction returns all blocks once
 - **WHEN** the last `Ptr<Arena>` is released after several growths
-- **THEN** the source receives every block exactly once and no block twice.
+- **THEN** the source receives every source-owned block exactly once and no heap-owned block.
+
+#### Scenario: Heap blocks are not returned to the source
+- **WHEN** the last `Ptr<Arena>` is released after a heap-backed fallback
+- **THEN** its aligned deallocation happens exactly once and the source does not receive that block.
 
 ### Requirement: Ownership through intrusive pointer
 
-`makeArena` SHALL return an owning `Ptr<Arena>`; copies share ownership and the last release SHALL destroy the arena and return its blocks. The source passed to `makeArena(source)` SHALL remain caller-owned and SHALL outlive every arena pointer; arena SHALL NOT destroy it.
+`makeArena` SHALL return an owning `Ptr<Arena>`; copies share ownership and the last release SHALL destroy the arena and release its blocks. The source passed to `makeArena(source)` SHALL remain caller-owned and SHALL outlive every arena pointer; arena SHALL NOT destroy it.
 
 #### Scenario: Copies extend arena lifetime
 - **WHEN** one arena pointer is copied and the original is reset
@@ -140,7 +132,7 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 
 #### Scenario: Last owner releases the arena
 - **WHEN** the final owning pointer is destroyed or reset
-- **THEN** all blocks are returned to the source and the embedded arena object is destroyed once.
+- **THEN** all source-owned blocks are returned to the source, all heap-owned blocks are deallocated, and the embedded arena object is destroyed once.
 
 ### Requirement: Default new-backed source
 
@@ -160,11 +152,11 @@ If the block source returns `nullptr` during growth, `allocate` SHALL return `nu
 
 ### Requirement: Resettable arena
 
-`Arena` SHALL provide `void reset() noexcept`. Reset SHALL return every retained block except the home block to the same source exactly once, keep the home block current, and restore the bump position to immediately after the embedded `Arena` object. Source, geometry, and reference count SHALL stay unchanged; reset SHALL NOT call `allocateBlock` or destructors. Pointers returned before reset SHALL be invalid; `Arena` does not track them.
+`Arena` SHALL provide `void reset() noexcept`. Reset SHALL release every retained block except the home block: source-owned blocks SHALL be returned to the same source exactly once and heap-owned blocks SHALL be deallocated exactly once. It SHALL keep the home block current and restore the bump position to immediately after the embedded `Arena` object. Source, geometry, and reference count SHALL stay unchanged; reset SHALL NOT call `allocateBlock` or destructors. Pointers returned before reset SHALL be invalid; `Arena` does not track them.
 
 #### Scenario: Reset drops grown blocks and rewinds
 - **WHEN** an arena has grown to several blocks and `reset()` is called
-- **THEN** every non-home block is passed to the source once, the home block stays current, and the next allocation begins after the embedded arena metadata.
+- **THEN** every non-home source block is returned to the source once, every heap-owned block is deallocated once, the home block stays current, and the next allocation begins after the embedded arena metadata.
 
 #### Scenario: Reset without growth is harmless
 - **WHEN** `reset()` is called while only the home block is retained
@@ -205,3 +197,47 @@ All `makeArena` and `Arena` operations, including `addRef` and `release` used by
 #### Scenario: Exception-free compilation
 - **WHEN** the arena tests and public header are compiled with `-fno-exceptions -fno-rtti`
 - **THEN** the translation succeeds and all public arena operations can be called from a `noexcept` context.
+
+### Requirement: Dedicated blocks for requests larger than a regular block
+
+`Arena` SHALL satisfy a request that cannot fit in a fresh regular block from a dedicated block owned by the arena, allocated from aligned heap storage. The returned storage SHALL be contiguous, aligned to the requested alignment and cover the requested size. A successful dedicated allocation SHALL NOT change the current bump position or current block. Dedicated blocks SHALL be released exactly once on `reset()` or final arena release.
+
+#### Scenario: Over-sized request succeeds
+- **WHEN** `allocate(size, alignment)` is called with a representable `size` that cannot fit a fresh regular block
+- **THEN** it returns a non-null aligned address and the block source is not called.
+
+#### Scenario: Bump position stays unchanged
+- **WHEN** an over-sized request is served by a dedicated block
+- **THEN** the next small request that fits the current block continues from the previous bump position.
+
+#### Scenario: Requested alignment beyond block alignment
+- **WHEN** `alignment` is greater than the source's `blockAlignment`
+- **THEN** the dedicated block still satisfies the requested alignment.
+
+#### Scenario: Dedicated block is released once
+- **WHEN** an arena with a dedicated block is reset or its last owner is released
+- **THEN** the dedicated block is deallocated exactly once and no source `releaseBlock()` is called for it.
+
+### Requirement: Unrepresentable requests are rejected
+
+`Arena` SHALL treat a request as unrepresentable only when its size, together with block metadata and alignment padding, cannot be represented in `std::size_t`. `allocate` SHALL return `nullptr` without requesting a source block or heap storage, leaving the bump position and block list unchanged. A request that merely exceeds a fresh regular block's capacity is representable and SHALL NOT be rejected.
+
+#### Scenario: Overflowing request leaves state unchanged
+- **WHEN** the requested size plus block metadata and alignment padding overflows `std::size_t`
+- **THEN** `allocate` returns `nullptr`, the block source receives no call, and the bump position is unchanged.
+
+#### Scenario: Representable over-sized request is accepted
+- **WHEN** the requested size exceeds a fresh regular block's usable capacity but is representable
+- **THEN** `allocate` succeeds from a dedicated block.
+
+### Requirement: Failed fallback preserves the arena
+
+`Arena` SHALL return `nullptr` when a growth request still fails after the heap fallback is attempted. The bump position, block list, existing allocations and future usability SHALL remain intact. Source failure alone SHALL NOT fail the request: a heap fallback SHALL be attempted first.
+
+#### Scenario: Allocation can retry after a failed fallback
+- **WHEN** both the source and its heap fallback fail once and the source later supplies a block
+- **THEN** the next fitting allocation succeeds using that block.
+
+#### Scenario: Failed fallback changes nothing
+- **WHEN** both the source and the heap fallback allocation fail
+- **THEN** `allocate` returns `nullptr` and existing allocations remain intact.
