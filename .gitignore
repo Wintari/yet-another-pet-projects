@@ -13,13 +13,15 @@ Thumbs.db
 .idea/
 .vs/
 
-# Project containers: spec/instructions are tracked; nested code clones stay local
+# Project containers: spec/instructions/generator are tracked; nested code clones stay local
 /projects/*
 !/projects/README.md
 !/projects/*/
 /projects/*/*
 !/projects/*/spec/
 !/projects/*/spec/**
+!/projects/*/generator/
+!/projects/*/generator/**
 !/projects/*/.agents/
 !/projects/*/.agents/**
 !/projects/*/AGENTS.md

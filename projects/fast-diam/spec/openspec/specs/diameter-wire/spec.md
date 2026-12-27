@@ -96,7 +96,7 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 
 ### Requirement: Structural validation scope
 
-`decode` SHALL проверять только структуру wire/CCF: границы, длины, version и length, флаги, обязательность, правила unknown M-bit и разрядность типов. Проверка дубликатов, Optional max1 и Repeated min/max SHALL быть отложена в будущую валидацию и не блокирует decode. Семантические TS-инварианты (условные/XOR-правила и валидность значения enum) SHALL быть отложены в будущую валидацию.
+`decode` SHALL проверять структуру wire/CCF: границы, длины, version и length, флаги, обязательность, правила unknown M-bit, разрядность типов и кардинальность известных AVP. Дубликат `Required`/`Optional` AVP, превышение `max` или недобор `min` для `Repeated` SHALL давать `AvpOccursTooManyTimesError` или `AvpOccursTooFewTimesError` и останавливать разбор. Семантические TS-инварианты (условные/XOR-правила и валидность значения enum) SHALL быть отложены в будущую валидацию.
 
 #### Scenario: Missing required AVP
 - **WHEN** в сообщении нет обязательного для грамматики AVP
@@ -129,14 +129,6 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 #### Scenario: Short input is not an Error
 - **WHEN** span короче 20 байт
 - **THEN** никакой Error-объект не создаётся
-
-### Requirement: Arena-backed errors
-
-`makeDecodeError` SHALL создавать ошибку через `arena->create<ErrorT>` в той же арене, что и сообщение. `ErrorDeleter` SHALL хранить `ArenaPtr`, удерживать арену до завершения деструктора и вызывать `~Error()` вместо `delete`.
-
-#### Scenario: Error survives destroyed message
-- **WHEN** сообщение-кандидат уничтожено после ошибки разбора
-- **THEN** Error остаётся валидным до последнего `ErrorPtr`, а арена освобождается после деструктора
 
 ### Requirement: Encode and round-trip
 
@@ -173,3 +165,39 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 #### Scenario: Vendor survives a bad AVP length
 - **WHEN** V-bit AVP с Vendor-ID 10415 имеет объявленную AVP Length меньше 12, но 12-байтный заголовок присутствует
 - **THEN** `InvalidAvpLengthError::avp().key().vendor() == 10415` и `code()` равен AVP Code.
+
+### Requirement: AvpContext availableBytes has one meaning
+
+`AvpContext::availableBytes()` SHALL означать число байт, доступных для AVP от его начала. Для разобранного AVP SHALL равняться `AvpFrameMeta::length()` (заголовок + payload, без padding). Для `InvalidAvpLengthError` SHALL равняться числу байт, оставшихся в буфере от начала AVP. Поле SHALL NOT означать размер payload `value().size()`.
+
+#### Scenario: Post-frame error carries full AVP length
+- **WHEN** AVP с 8-байтным заголовком и 5-байтным payload даёт `InvalidAvpValueError`
+- **THEN** `error->avp().availableBytes() == 13`, а не 5.
+
+#### Scenario: Invalid length error keeps remaining buffer size
+- **WHEN** `decodeAvpFrameMeta` получает слишком короткий/длинный AVP
+- **THEN** `error->avp().availableBytes()` равно числу байт буфера от начала AVP (как раньше).
+
+### Requirement: Error factories own the arena
+
+`ErrorT::create(header, ...контекст..., ArenaPtr arena = {})` SHALL создавать ошибку в переданной арене; при пустой `ArenaPtr` фабрика SHALL создать арену сама. `ErrorDeleter` SHALL хранить `ArenaPtr`, удерживать арену до завершения деструктора и вызывать `~Error()` вместо `delete`. При отказе создать ошибку (нет арены или памяти) фабрика SHALL завершить выполнение через `std::terminate()`.
+
+#### Scenario: Error survives destroyed message
+- **WHEN** сообщение-кандидат уничтожено после ошибки разбора
+- **THEN** Error остаётся валидным до последнего `ErrorPtr`, а арена освобождается после деструктора
+
+#### Scenario: Error factory accepts an optional arena
+- **WHEN** `ErrorT::create(header, ...контекст..., arena)` вызван с ареной или без неё
+- **THEN** переданная арена используется, а при отсутствии арены создаётся новая; ошибка остаётся валидной до последнего `ErrorPtr`.
+
+### Requirement: Error creation is factory-only
+
+`Error`-подклассы SHALL иметь приватные конструкторы; свободная `makeDecodeError` SHALL отсутствовать. Публичное создание ошибки SHALL идти через `ErrorT::create(header, ...контекст..., ArenaPtr arena = {})`, возвращающий `ErrorPtr`. Все пути decode SHALL передавать в эту фабрику арену, в которой создаётся сообщение.
+
+#### Scenario: Error subclass constructors are unavailable
+- **WHEN** проверяется конструктор конкретного `Error`-подкласса
+- **THEN** он не является publicly constructible; доступен только фабричный метод `create`.
+
+#### Scenario: Decode errors use the message arena
+- **WHEN** decode создаёт ошибку в переданной арене
+- **THEN** ошибка и сообщение разделяют арену, а `Error::as<ExactErrorT>()` возвращает корректный тип.
