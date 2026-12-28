@@ -51,6 +51,8 @@ fastdiam::MessageRegistry<fastdiam::Ula, fastdiam::Ulr>;`. Message headers inclu
 AVP vocabulary they need and `fastdiam/core/message.hpp`; they do not include `decode.hpp`
 or `encode.hpp`.
 
+Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) become `Repeated<RawAvp>`: `extraAvps` in messages, `avps` in groups. `RawAvp` stores code/vendor/flags/value without interpreting the value.
+
 The generated headers are committed in the code repository; do not edit them by hand.
 `--check` compares all expected files and fails on missing, changed or stale generated
 headers without writing on mismatch.

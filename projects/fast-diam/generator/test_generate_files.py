@@ -105,5 +105,17 @@ class GenerateFilesTests(unittest.TestCase):
             generate.generate_files(grammar, "test")
 
 
+    def test_wildcard_avp_renders_repeated_raw_avp(self) -> None:
+        field = generate._parse_field("* [ AVP ]", 1)
+        self.assertEqual(
+            generate._field_declaration(field),
+            "Repeated<RawAvp, 0U, std::numeric_limits<std::size_t>::max()> extraAvps;",
+        )
+        self.assertEqual(
+            generate._field_declaration(field, "avps"),
+            "Repeated<RawAvp, 0U, std::numeric_limits<std::size_t>::max()> avps;",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
