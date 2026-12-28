@@ -9,7 +9,7 @@
     },
     {
       "slug": "fast-diam",
-      "repo": "git@github.com:Wintari/fastDiam.git",
+      "repo": "git@github.com:Wintari/fastdiam.git",
       "description": "C++20 Diameter codec, typed message model, routing and schema generator",
       "status": "design"
     }
