@@ -102,17 +102,17 @@
 - **WHEN** один и тот же флаг не встречается в двух колонках
 - **THEN** валидатор грамматики принимает AVP и генерация продолжается.
 
-### Requirement: Generated AVP aggregate includes all cross-file dependencies
+### Requirement: Generated AVP aggregate includes direct cross-file dependencies
 
-Сгенерированный AVP-заголовок SHALL включать заголовки других сгенерированных файлов, которые определяют AVP, используемые в его `Grouped`-полях или в полях message-Data, владельцем которого является этот файл (включая транзитивно вложенные `Grouped`). Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
+Сгенерированный AVP-заголовок SHALL включать только заголовки других сгенерированных файлов, определяющие непосредственно используемые AVP из его `Grouped`-полей и message-Data этого файла. Для `Grouped` внутри того же файла обход SHALL продолжаться; во внешний `Grouped`-заголовок SHALL добавляться только прямая include-директива, а его собственные зависимости SHALL подключаться его собственными include. Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
 
 #### Scenario: Grouped AVP references an AVP from another generated header
 - **WHEN** `Grouped` AVP из `fastdiam/avps/ts29272.hpp` содержит поле AVP из `fastdiam/avps/rfc6733.hpp`
 - **THEN** сгенерированный `ts29272.hpp` содержит `#include <fastdiam/avps/rfc6733.hpp>` и не содержит собственный include.
 
-#### Scenario: Nested cross-file dependency is included
+#### Scenario: Nested cross-file dependency is indirect
 - **WHEN** Grouped-поле ссылается на Grouped из другого файла, который ссылается на AVP из третьего файла
-- **THEN** заголовок-потребитель включает оба transitive-заголовка без циклов.
+- **THEN** заголовок-потребитель включает только прямой заголовок Grouped, а зависимость третьего файла включается уже из него.
 
 #### Scenario: Same-file dependency is not self-included
 - **WHEN** все AVP Grouped-поля определены в том же файле

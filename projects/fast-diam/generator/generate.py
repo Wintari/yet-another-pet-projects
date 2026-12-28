@@ -590,7 +590,8 @@ def _output_path(relative: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
 def _avp_dependencies(field_names: list[str],
                       avps_by_name: dict[str, AvpSpec],
                       groups_by_name: dict[str, GroupSpec],
-                      avp_target: dict[str, pathlib.Path]) -> set[pathlib.Path]:
+                      avp_target: dict[str, pathlib.Path],
+                      own_target: pathlib.Path | None = None) -> set[pathlib.Path]:
     pending = [name for name in field_names if name != "AVP"]
     visited: set[str] = set()
     targets: set[pathlib.Path] = set()
@@ -601,7 +602,7 @@ def _avp_dependencies(field_names: list[str],
         visited.add(name)
         targets.add(avp_target[name])
         avp = avps_by_name[name]
-        if avp.wire_type == "Grouped":
+        if avp.wire_type == "Grouped" and (own_target is None or avp_target[name] == own_target):
             pending.extend(field.name for field in groups_by_name[name].fields if field.name != "AVP")
     return targets
 
@@ -643,7 +644,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         dependency_fields = [avp.name for avp in file_avps]
         for message in data_messages:
             dependency_fields.extend(field.name for field in message.fields if field.name != "AVP")
-        dependencies = _avp_dependencies(dependency_fields, avps, groups, avp_target)
+        dependencies = _avp_dependencies(dependency_fields, avps, groups, avp_target, target)
         dependencies.discard(target)
         includes = [
             "#include <cstddef>",
