@@ -4195,7 +4195,7 @@
     {
       "code": 1404,
       "name": "QoS-Subscribed",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -4279,7 +4279,7 @@
     {
       "code": 1418,
       "name": "HPLMN-ODB",
-      "dataType": "Enumerated",
+      "dataType": "Unsigned32",
       "vendor": 10415
     },
     {
@@ -4669,7 +4669,7 @@
     {
       "code": 1487,
       "name": "TS-Code",
-      "dataType": "Enumerated",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -5160,13 +5160,13 @@
     },
     {
       "code": 1629,
-      "name": "Event-ThresholdRSRP",
+      "name": "Event-Threshold-RSRP",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
     {
       "code": 1630,
-      "name": "Event-ThresholdRSRQ",
+      "name": "Event-Threshold-RSRQ",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
@@ -5682,7 +5682,7 @@
     },
     {
       "code": 1719,
-      "name": "Third-Context-ID",
+      "name": "Third-Context-Identifier",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
@@ -7716,13 +7716,13 @@
     },
     {
       "code": 3143,
-      "name": "Supported-Service",
+      "name": "Supported-Services",
       "dataType": "Grouped",
       "vendor": 10415
     },
     {
       "code": 3144,
-      "name": "Supported-Monitoring-Event",
+      "name": "Supported-Monitoring-Events",
       "dataType": "Unsigned64",
       "vendor": 10415
     },
@@ -9762,7 +9762,7 @@
     },
     {
       "code": 4008,
-      "name": "eNodeB-Id",
+      "name": "eNodeB-ID",
       "dataType": "OctetString",
       "vendor": 10415
     },
@@ -10292,6 +10292,12 @@
       "code": 4700,
       "name": "V2X-Authorization-Data",
       "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 13,
+      "name": "3GPP-Charging-Characteristics",
+      "dataType": "UTF8String",
       "vendor": 10415
     }
   ],
