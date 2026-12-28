@@ -1,6 +1,6 @@
-# fastDiam S6a ULR/ULA full grammar
+# fastDiam RFC 6733 + S6a ULR/ULA full grammar
 
-Full named fields for TS 29.272 V18.6.0 ULR (7.2.3) and ULA (7.2.4), with transitive grouped-AVP definitions. Generic *[AVP] extension and Failed-AVP wildcard remain outside the typed grammar.
+Full named fields for TS 29.272 V18.6.0 ULR (7.2.3) and ULA (7.2.4), with transitive grouped-AVP definitions. Wildcard AVP fields are modeled explicitly as Repeated<RawAvp>.
 
 ### Message Ulr
 Source: 3GPP TS 29.272 V18.6.0 §7.2.3
@@ -318,6 +318,37 @@ Source: 3GPP TS 29.272 V18.6.0 §7.2.4
 | WLAN-offloadability-UTRAN | 1669 | 10415 | Unsigned32 | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | eDRX-Cycle-Length | 1691 | 10415 | Grouped | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | eDRX-Cycle-Length-Value | 1692 | 10415 | OctetString | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
+| Firmware-Revision | 267 | 0 | Unsigned32 |  |  |  | M | RFC 6733 §5.3.4 |
+| Host-IP-Address | 257 | 0 | Address | M |  |  |  | RFC 6733 §5.3.5 |
+| Supported-Vendor-Id | 265 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §5.3.6 |
+| Product-Name | 269 | 0 | UTF8String |  |  |  | M | RFC 6733 §5.3.7 |
+| Disconnect-Cause | 273 | 0 | Enumerated | M |  |  |  | RFC 6733 §5.4.3 |
+| Inband-Security-Id | 299 | 0 | Unsigned32 |  |  |  |  | RFC 6733 §6.10 |
+| Redirect-Host | 292 | 0 | DiameterURI | M |  |  |  | RFC 6733 §6.12 |
+| Redirect-Host-Usage | 261 | 0 | Enumerated | M |  |  |  | RFC 6733 §6.13 |
+| Redirect-Max-Cache-Time | 262 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §6.14 |
+| Error-Message | 281 | 0 | UTF8String |  |  |  | M | RFC 6733 §7.3 |
+| Error-Reporting-Host | 294 | 0 | DiameterIdentity |  |  |  | M | RFC 6733 §7.4 |
+| Failed-AVP | 279 | 0 | Grouped | M |  |  |  | RFC 6733 §7.5 |
+| Auth-Request-Type | 274 | 0 | Enumerated | M |  |  |  | RFC 6733 §8.7 |
+| Authorization-Lifetime | 291 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.9 |
+| Auth-Grace-Period | 276 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.10 |
+| Re-Auth-Request-Type | 285 | 0 | Enumerated | M |  |  |  | RFC 6733 §8.12 |
+| Session-Timeout | 27 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.13 |
+| Termination-Cause | 295 | 0 | Enumerated | M |  |  |  | RFC 6733 §8.15 |
+| Origin-State-Id | 278 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.16 |
+| Session-Binding | 270 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.17 |
+| Session-Server-Failover | 271 | 0 | Enumerated | M |  |  |  | RFC 6733 §8.18 |
+| Multi-Round-Time-Out | 272 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §8.19 |
+| Class | 25 | 0 | OctetString | M |  |  |  | RFC 6733 §8.20 |
+| Event-Timestamp | 55 | 0 | Time | M |  |  |  | RFC 6733 §8.21 |
+| Accounting-Record-Type | 480 | 0 | Enumerated | M |  |  |  | RFC 6733 §9.8.1 |
+| Acct-Interim-Interval | 85 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §9.8.2 |
+| Accounting-Record-Number | 485 | 0 | Unsigned32 | M |  |  |  | RFC 6733 §9.8.3 |
+| Acct-Session-Id | 44 | 0 | OctetString | M |  |  |  | RFC 6733 §9.8.4 |
+| Acct-Multi-Session-Id | 50 | 0 | UTF8String | M |  |  |  | RFC 6733 §9.8.5 |
+| Accounting-Sub-Session-Id | 287 | 0 | Unsigned64 | M |  |  |  | RFC 6733 §9.8.6 |
+| Accounting-Realtime-Required | 483 | 0 | Enumerated | M |  |  |  | RFC 6733 §9.8.7 |
 
 ### Group AESE-Communication-Pattern
 Source: 3GPP TS 29.272 V18.6.0 §7.3.1
@@ -927,3 +958,293 @@ Source: 3GPP TS 29.272 V18.6.0 §7.3.1
 { eDRX-Cycle-Length-Value }
 ```
 
+
+
+### Group Failed-AVP
+Source: RFC 6733 §7.5
+
+```ccf
+1* { AVP }
+```
+
+### Message Cer
+Source: RFC 6733 §5.3.1
+Application-Id: 0
+
+```ccf
+<CER> ::= < Diameter Header: 257, REQ >
+{ Origin-Host }
+{ Origin-Realm }
+1* { Host-IP-Address }
+{ Vendor-Id }
+{ Product-Name }
+[ Origin-State-Id ]
+* [ Supported-Vendor-Id ]
+* [ Auth-Application-Id ]
+* [ Inband-Security-Id ]
+* [ Acct-Application-Id ]
+* [ Vendor-Specific-Application-Id ]
+[ Firmware-Revision ]
+* [ AVP ]
+```
+
+### Message Cea
+Source: RFC 6733 §5.3.2
+Application-Id: 0
+
+```ccf
+<CEA> ::= < Diameter Header: 257 >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+1* { Host-IP-Address }
+{ Vendor-Id }
+{ Product-Name }
+[ Origin-State-Id ]
+[ Error-Message ]
+[ Failed-AVP ]
+* [ Supported-Vendor-Id ]
+* [ Auth-Application-Id ]
+* [ Inband-Security-Id ]
+* [ Acct-Application-Id ]
+* [ Vendor-Specific-Application-Id ]
+[ Firmware-Revision ]
+* [ AVP ]
+```
+
+### Message Dpr
+Source: RFC 6733 §5.4.1
+Application-Id: 0
+
+```ccf
+<DPR>  ::= < Diameter Header: 282, REQ >
+{ Origin-Host }
+{ Origin-Realm }
+{ Disconnect-Cause }
+* [ AVP ]
+```
+
+### Message Dpa
+Source: RFC 6733 §5.4.2
+Application-Id: 0
+
+```ccf
+<DPA>  ::= < Diameter Header: 282 >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+[ Error-Message ]
+[ Failed-AVP ]
+* [ AVP ]
+```
+
+### Message Dwr
+Source: RFC 6733 §5.5.1
+Application-Id: 0
+
+```ccf
+<DWR>  ::= < Diameter Header: 280, REQ >
+{ Origin-Host }
+{ Origin-Realm }
+[ Origin-State-Id ]
+* [ AVP ]
+```
+
+### Message Dwa
+Source: RFC 6733 §5.5.2
+Application-Id: 0
+
+```ccf
+<DWA>  ::= < Diameter Header: 280 >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+[ Error-Message ]
+[ Failed-AVP ]
+[ Origin-State-Id ]
+* [ AVP ]
+```
+
+### Message Rar
+Source: RFC 6733 §8.3.1
+Application-Id: any
+
+```ccf
+<RAR>  ::= < Diameter Header: 258, REQ, PXY >
+< Session-Id >
+{ Origin-Host }
+{ Origin-Realm }
+{ Destination-Realm }
+{ Destination-Host }
+{ Auth-Application-Id }
+{ Re-Auth-Request-Type }
+[ User-Name ]
+[ Origin-State-Id ]
+* [ Proxy-Info ]
+* [ Route-Record ]
+* [ AVP ]
+```
+
+### Message Raa
+Source: RFC 6733 §8.3.2
+Application-Id: any
+
+```ccf
+<RAA>  ::= < Diameter Header: 258, PXY >
+< Session-Id >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+[ User-Name ]
+[ Origin-State-Id ]
+[ Error-Message ]
+[ Error-Reporting-Host ]
+[ Failed-AVP ]
+* [ Redirect-Host ]
+[ Redirect-Host-Usage ]
+[ Redirect-Max-Cache-Time ]
+* [ Proxy-Info ]
+* [ AVP ]
+```
+
+### Message Str
+Source: RFC 6733 §8.4.1
+Application-Id: any
+
+```ccf
+<STR>  ::= < Diameter Header: 275, REQ, PXY >
+< Session-Id >
+{ Origin-Host }
+{ Origin-Realm }
+{ Destination-Realm }
+{ Auth-Application-Id }
+{ Termination-Cause }
+[ User-Name ]
+[ Destination-Host ]
+* [ Class ]
+[ Origin-State-Id ]
+* [ Proxy-Info ]
+* [ Route-Record ]
+* [ AVP ]
+```
+
+### Message Sta
+Source: RFC 6733 §8.4.2
+Application-Id: any
+
+```ccf
+<STA> ::= < Diameter Header: 275, PXY >
+< Session-Id >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+[ User-Name ]
+* [ Class ]
+[ Error-Message ]
+[ Error-Reporting-Host ]
+[ Failed-AVP ]
+[ Origin-State-Id ]
+* [ Redirect-Host ]
+[ Redirect-Host-Usage ]
+[ Redirect-Max-Cache-Time ]
+* [ Proxy-Info ]
+* [ AVP ]
+```
+
+### Message Asr
+Source: RFC 6733 §8.5.1
+Application-Id: any
+
+```ccf
+<ASR>  ::= < Diameter Header: 274, REQ, PXY >
+< Session-Id >
+{ Origin-Host }
+{ Origin-Realm }
+{ Destination-Realm }
+{ Destination-Host }
+{ Auth-Application-Id }
+[ User-Name ]
+[ Origin-State-Id ]
+* [ Proxy-Info ]
+* [ Route-Record ]
+* [ AVP ]
+```
+
+### Message Asa
+Source: RFC 6733 §8.5.2
+Application-Id: any
+
+```ccf
+<ASA>  ::= < Diameter Header: 274, PXY >
+< Session-Id >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+[ User-Name ]
+[ Origin-State-Id ]
+[ Error-Message ]
+[ Error-Reporting-Host ]
+[ Failed-AVP ]
+* [ Redirect-Host ]
+[ Redirect-Host-Usage ]
+[ Redirect-Max-Cache-Time ]
+* [ Proxy-Info ]
+* [ AVP ]
+```
+
+### Message Acr
+Source: RFC 6733 §9.7.1
+Application-Id: any
+
+```ccf
+<ACR> ::= < Diameter Header: 271, REQ, PXY >
+< Session-Id >
+{ Origin-Host }
+{ Origin-Realm }
+{ Destination-Realm }
+{ Accounting-Record-Type }
+{ Accounting-Record-Number }
+[ Acct-Application-Id ]
+[ Vendor-Specific-Application-Id ]
+[ User-Name ]
+[ Destination-Host ]
+[ Accounting-Sub-Session-Id ]
+[ Acct-Session-Id ]
+[ Acct-Multi-Session-Id ]
+[ Acct-Interim-Interval ]
+[ Accounting-Realtime-Required ]
+[ Origin-State-Id ]
+[ Event-Timestamp ]
+* [ Proxy-Info ]
+* [ Route-Record ]
+* [ AVP ]
+```
+
+### Message Aca
+Source: RFC 6733 §9.7.2
+Application-Id: any
+
+```ccf
+<ACA> ::= < Diameter Header: 271, PXY >
+< Session-Id >
+{ Result-Code }
+{ Origin-Host }
+{ Origin-Realm }
+{ Accounting-Record-Type }
+{ Accounting-Record-Number }
+[ Acct-Application-Id ]
+[ Vendor-Specific-Application-Id ]
+[ User-Name ]
+[ Accounting-Sub-Session-Id ]
+[ Acct-Session-Id ]
+[ Acct-Multi-Session-Id ]
+[ Error-Message ]
+[ Error-Reporting-Host ]
+[ Failed-AVP ]
+[ Acct-Interim-Interval ]
+[ Accounting-Realtime-Required ]
+[ Origin-State-Id ]
+[ Event-Timestamp ]
+* [ Proxy-Info ]
+* [ AVP ]
+```

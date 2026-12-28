@@ -1,18 +1,15 @@
 # fastDiam grammar generator
 
 This directory is outside the fastDiam code repository. It contains the reviewed source
-extract and the deterministic offline generator for the S6a ULR/ULA grammar.
+extract and the deterministic offline generator for the RFC 6733 Diameter Base Protocol and S6a ULR/ULA grammar.
 
 ## Sources
 
-`sources/s6a-ulr-ula.md` is the reviewed grammar input: official CCF blocks from
-3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 and the full named AVP catalogue from RFC 6733 and
-the cited TS clauses (including AVP Flag rules columns Must/May/Should not/Must not), with
-their transitive grouped closure. The enum value catalogue lives in
+`sources/s6a-ulr-ula.md` is the reviewed grammar input: all RFC 6733 AVPs (49), all 14 base message types, and the official CCF blocks from 3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 with their transitive AVP/group closure (including Must/May/Should not/Must not flag rules). The enum value catalogue lives in
 `sources/s6a-enumerations.json`: source reference, C++ member name, numeric value and
 original label for every Enumerated AVP. `Day-Of-Week-Mask` is RFC 5777 Unsigned32, not
-an enum. The generic `*[AVP]` extension and wildcard-only `Failed-AVP` remain outside the
-typed grammar.
+an enum. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`.
+Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
 
 ## Run
 

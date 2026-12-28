@@ -1485,6 +1485,216 @@
           "label": "LIPA_ALLOWED"
         }
       ]
+    },
+    "Disconnect-Cause": {
+      "source": "IETF RFC 6733 §5.4.3",
+      "members": [
+        {
+          "name": "Rebooting",
+          "value": 0,
+          "label": "REBOOTING"
+        },
+        {
+          "name": "Busy",
+          "value": 1,
+          "label": "BUSY"
+        },
+        {
+          "name": "DoNotWantToTalkToYou",
+          "value": 2,
+          "label": "DO_NOT_WANT_TO_TALK_TO_YOU"
+        }
+      ]
+    },
+    "Redirect-Host-Usage": {
+      "source": "IETF RFC 6733 §6.13",
+      "members": [
+        {
+          "name": "DontCache",
+          "value": 0,
+          "label": "DONT_CACHE"
+        },
+        {
+          "name": "AllSession",
+          "value": 1,
+          "label": "ALL_SESSION"
+        },
+        {
+          "name": "AllRealm",
+          "value": 2,
+          "label": "ALL_REALM"
+        },
+        {
+          "name": "RealmAndApplication",
+          "value": 3,
+          "label": "REALM_AND_APPLICATION"
+        },
+        {
+          "name": "AllApplication",
+          "value": 4,
+          "label": "ALL_APPLICATION"
+        },
+        {
+          "name": "AllHost",
+          "value": 5,
+          "label": "ALL_HOST"
+        },
+        {
+          "name": "AllUser",
+          "value": 6,
+          "label": "ALL_USER"
+        }
+      ]
+    },
+    "Auth-Request-Type": {
+      "source": "IETF RFC 6733 §8.7",
+      "members": [
+        {
+          "name": "AuthenticateOnly",
+          "value": 1,
+          "label": "AUTHENTICATE_ONLY"
+        },
+        {
+          "name": "AuthorizeOnly",
+          "value": 2,
+          "label": "AUTHORIZE_ONLY"
+        },
+        {
+          "name": "AuthorizeAuthenticate",
+          "value": 3,
+          "label": "AUTHORIZE_AUTHENTICATE"
+        }
+      ]
+    },
+    "Re-Auth-Request-Type": {
+      "source": "IETF RFC 6733 §8.12",
+      "members": [
+        {
+          "name": "AuthorizeOnly",
+          "value": 0,
+          "label": "AUTHORIZE_ONLY"
+        },
+        {
+          "name": "AuthorizeAuthenticate",
+          "value": 1,
+          "label": "AUTHORIZE_AUTHENTICATE"
+        }
+      ]
+    },
+    "Termination-Cause": {
+      "source": "IETF RFC 6733 §8.15",
+      "members": [
+        {
+          "name": "DiameterLogout",
+          "value": 1,
+          "label": "DIAMETER_LOGOUT"
+        },
+        {
+          "name": "DiameterServiceNotProvided",
+          "value": 2,
+          "label": "DIAMETER_SERVICE_NOT_PROVIDED"
+        },
+        {
+          "name": "DiameterBadAnswer",
+          "value": 3,
+          "label": "DIAMETER_BAD_ANSWER"
+        },
+        {
+          "name": "DiameterAdministrative",
+          "value": 4,
+          "label": "DIAMETER_ADMINISTRATIVE"
+        },
+        {
+          "name": "DiameterLinkBroken",
+          "value": 5,
+          "label": "DIAMETER_LINK_BROKEN"
+        },
+        {
+          "name": "DiameterAuthExpired",
+          "value": 6,
+          "label": "DIAMETER_AUTH_EXPIRED"
+        },
+        {
+          "name": "DiameterUserMoved",
+          "value": 7,
+          "label": "DIAMETER_USER_MOVED"
+        },
+        {
+          "name": "DiameterSessionTimeout",
+          "value": 8,
+          "label": "DIAMETER_SESSION_TIMEOUT"
+        }
+      ]
+    },
+    "Session-Server-Failover": {
+      "source": "IETF RFC 6733 §8.18",
+      "members": [
+        {
+          "name": "RefuseService",
+          "value": 0,
+          "label": "REFUSE_SERVICE"
+        },
+        {
+          "name": "TryAgain",
+          "value": 1,
+          "label": "TRY_AGAIN"
+        },
+        {
+          "name": "AllowService",
+          "value": 2,
+          "label": "ALLOW_SERVICE"
+        },
+        {
+          "name": "TryAgainAllowService",
+          "value": 3,
+          "label": "TRY_AGAIN_ALLOW_SERVICE"
+        }
+      ]
+    },
+    "Accounting-Record-Type": {
+      "source": "IETF RFC 6733 §9.8.1",
+      "members": [
+        {
+          "name": "EventRecord",
+          "value": 1,
+          "label": "EVENT_RECORD"
+        },
+        {
+          "name": "StartRecord",
+          "value": 2,
+          "label": "START_RECORD"
+        },
+        {
+          "name": "InterimRecord",
+          "value": 3,
+          "label": "INTERIM_RECORD"
+        },
+        {
+          "name": "StopRecord",
+          "value": 4,
+          "label": "STOP_RECORD"
+        }
+      ]
+    },
+    "Accounting-Realtime-Required": {
+      "source": "IETF RFC 6733 §9.8.7",
+      "members": [
+        {
+          "name": "DeliverAndGrant",
+          "value": 1,
+          "label": "DELIVER_AND_GRANT"
+        },
+        {
+          "name": "GrantAndStore",
+          "value": 2,
+          "label": "GRANT_AND_STORE"
+        },
+        {
+          "name": "GrantAndLose",
+          "value": 3,
+          "label": "GRANT_AND_LOSE"
+        }
+      ]
     }
   }
 }

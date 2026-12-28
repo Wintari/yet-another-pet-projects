@@ -53,7 +53,7 @@ class GroupSpec:
 class MessageSpec:
     name: str
     code: int
-    application_id: int
+    application_id: int | None
     kind: str
     fields: tuple[FieldSpec, ...]
     source: str
@@ -165,9 +165,8 @@ def _parse_message(name: str, block: list[str], source: str, line: int) -> Messa
     tokens = [token.strip() for token in match.group(2).split(",") if token.strip()]
     kind = "Request" if "REQ" in tokens else "Error" if "ERR" in tokens else "Answer"
     application_ids = [int(token) for token in tokens if token.isdigit()]
-    if not application_ids:
-        raise GrammarError(f"line {line}: message CCF has no application id")
-    return MessageSpec(name, code, application_ids[-1], kind, _parse_ccf_fields(block[1:], line + 1), source, line)
+    application_id = application_ids[-1] if application_ids else None
+    return MessageSpec(name, code, application_id, kind, _parse_ccf_fields(block[1:], line + 1), source, line)
 
 
 def parse_source(path: pathlib.Path) -> Grammar:
@@ -187,8 +186,26 @@ def parse_source(path: pathlib.Path) -> Grammar:
             source = lines[index].split("Source:", 1)[1].strip()
             _check_source(source, f"{path}:{index + 1}")
             index += 1
+            has_application_override = False
+            application_override: int | None = None
+            while index < len(lines) and not lines[index].strip().startswith("\x60\x60\x60"):
+                metadata = lines[index].strip()
+                if metadata.startswith("Application-Id:"):
+                    value = metadata.split(":", 1)[1].strip()
+                    has_application_override = True
+                    application_override = None if value.lower() == "any" else int(value)
+                elif metadata:
+                    raise GrammarError(f"{path}:{index + 1}: unknown message metadata {metadata}")
+                index += 1
             block, index = _read_fenced_block(lines, index)
-            messages.append(_parse_message(name, block, source, line))
+            message = _parse_message(name, block, source, line)
+            if has_application_override:
+                if message.application_id is not None and message.application_id != application_override:
+                    raise GrammarError(f"{path}:{line}: Application-Id metadata conflicts with CCF")
+                message = dataclasses.replace(message, application_id=application_override)
+            if not has_application_override and message.application_id is None:
+                raise GrammarError(f"{path}:{line}: message has no application id")
+            messages.append(message)
             continue
         if stripped.startswith("### Group "):
             name = stripped[len("### Group ") :].strip()
@@ -373,6 +390,8 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         state[name] = 1
         stack.append(name)
         for field in groups[name].fields:
+            if field.name == "AVP":
+                continue
             if by_name[field.name].wire_type == "Grouped":
                 if state.get(field.name) == 1:
                     cycle_start = stack.index(field.name)
@@ -408,17 +427,25 @@ def data_name(name: str) -> str:
     return pascal(name) + "Data"
 
 
+CPP_KEYWORDS = {"alignas", "alignof", "asm", "auto", "bool", "break", "case", "catch", "char", "class", "const", "consteval", "constexpr", "constinit", "const_cast", "continue", "co_await", "co_return", "co_yield", "decltype", "default", "delete", "do", "double", "dynamic_cast", "else", "enum", "explicit", "export", "extern", "false", "float", "for", "friend", "goto", "if", "inline", "int", "long", "mutable", "namespace", "new", "noexcept", "nullptr", "operator", "private", "protected", "public", "register", "reinterpret_cast", "requires", "return", "short", "signed", "sizeof", "static", "static_assert", "static_cast", "struct", "switch", "template", "this", "thread_local", "throw", "true", "try", "typedef", "typeid", "typename", "union", "unsigned", "using", "virtual", "void", "volatile", "wchar_t", "while"}
+
+
+def field_identifier(name: str) -> str:
+    value = camel(name)
+    return value + "Avp" if value in CPP_KEYWORDS else value
+
+
 def _field_declaration(field: FieldSpec, wildcard_name: str = "extraAvps") -> str:
     if field.name == "AVP":
         maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
         return f"Repeated<RawAvp, {field.min_count}U, {maximum}> {wildcard_name};"
     argument = pascal(field.name)
     if field.qualifier == "required":
-        return f"Required<{argument}> {camel(field.name)};"
+        return f"Required<{argument}> {field_identifier(field.name)};"
     if field.qualifier == "optional":
-        return f"Optional<{argument}> {camel(field.name)};"
+        return f"Optional<{argument}> {field_identifier(field.name)};"
     maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
-    return f"Repeated<{argument}, {field.min_count}U, {maximum}> {camel(field.name)};"
+    return f"Repeated<{argument}, {field.min_count}U, {maximum}> {field_identifier(field.name)};"
 
 
 def _header_guard(relative: pathlib.Path) -> str:
@@ -435,6 +462,8 @@ def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
 
 
 def _message_output_path(message: MessageSpec) -> pathlib.Path:
+    if message.source.startswith("RFC 6733 "):
+        return pathlib.Path("fastdiam/messages/rfc6733") / (camel(message.name) + ".hpp")
     if message.source.startswith("3GPP TS 29.272 "):
         return pathlib.Path("fastdiam/messages/ts29272") / (camel(message.name) + ".hpp")
     raise GrammarError(f"{message.name}: unsupported message source for generated layout: {message.source}")
@@ -460,7 +489,7 @@ def _avp_dependencies(field_names: list[str],
         targets.add(avp_target[name])
         avp = avps_by_name[name]
         if avp.wire_type == "Grouped":
-            pending.extend(field.name for field in groups_by_name[name].fields)
+            pending.extend(field.name for field in groups_by_name[name].fields if field.name != "AVP")
     return targets
 
 
@@ -576,9 +605,10 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             out.extend("    " + _field_declaration(field) for field in message.fields)
             out.extend(["};", ""])
         for message in file_messages:
+            app_id = "AnyApplicationId" if message.application_id is None else f"ApplicationId<{message.application_id}U>"
             out.append(
                 f"using {pascal(message.name)} = "
-                f"Message<{data_name(message.name)}, ApplicationId<{message.application_id}U>, {message.code}U, MessageType::{message.kind}>;"
+                f"Message<{data_name(message.name)}, {app_id}, {message.code}U, MessageType::{message.kind}>;"
             )
             out.append("")
         out.extend(["}", "", "#endif", ""])
