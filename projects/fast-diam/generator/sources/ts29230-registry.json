@@ -955,7 +955,7 @@
     {
       "code": 308,
       "name": "APN-Id",
-      "dataType": "Unknown",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {

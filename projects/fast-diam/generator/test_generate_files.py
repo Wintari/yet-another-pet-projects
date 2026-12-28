@@ -128,5 +128,21 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn("Failed-AVP", {group.name for group in grammar.groups})
 
 
+    def test_rfc6733_registry_fully_covers_grammar(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.parse_source(base / "rfc6733.md")
+        registries = generate.load_registries([base / "rfc6733-registry.json"])
+        self.assertEqual(generate.registry_issues(grammar, registries), [])
+
+    def test_registry_detects_mismatched_name(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.parse_source(base / "rfc6733.md")
+        registries = generate.load_registries([base / "rfc6733-registry.json"])
+        broken = generate.dataclasses.replace(grammar.avps[0], name="Wrong-Name")
+        grammar = generate.dataclasses.replace(grammar, avps=(broken, *grammar.avps[1:]))
+        issues = generate.registry_issues(grammar, registries)
+        self.assertTrue(any(issue.startswith("Wrong-Name: registry says ") for issue in issues))
+
+
 if __name__ == "__main__":
     unittest.main()
