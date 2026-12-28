@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import difflib
+import json
 import pathlib
 import re
 import shutil
@@ -60,10 +61,25 @@ class MessageSpec:
 
 
 @dataclasses.dataclass(frozen=True)
+class EnumMemberSpec:
+    name: str
+    value: int
+    label: str
+
+
+@dataclasses.dataclass(frozen=True)
+class EnumSpec:
+    name: str
+    source: str
+    members: tuple[EnumMemberSpec, ...]
+
+
+@dataclasses.dataclass(frozen=True)
 class Grammar:
     avps: tuple[AvpSpec, ...]
     groups: tuple[GroupSpec, ...]
     messages: tuple[MessageSpec, ...]
+    enumerations: tuple[EnumSpec, ...] = ()
 
 
 PRIMITIVE_TYPES = {
@@ -209,6 +225,42 @@ def parse_source(path: pathlib.Path) -> Grammar:
     return Grammar(tuple(avps), tuple(groups), tuple(messages))
 
 
+def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise GrammarError(f"{path}: cannot read enum catalog: {error}") from error
+    if not isinstance(payload, dict) or payload.get("schema") != 1:
+        raise GrammarError(f"{path}: enum catalog must have schema 1")
+    entries = payload.get("enums")
+    if not isinstance(entries, dict):
+        raise GrammarError(f"{path}: enum catalog has no 'enums' object")
+    result: list[EnumSpec] = []
+    for avp_name in sorted(entries):
+        entry = entries[avp_name]
+        if not isinstance(entry, dict):
+            raise GrammarError(f"{path}: enum {avp_name} must be an object")
+        source = entry.get("source")
+        if not isinstance(source, str):
+            raise GrammarError(f"{path}: enum {avp_name} has no source")
+        _check_source(source, f"{path}: enum {avp_name}")
+        raw_members = entry.get("members")
+        if not isinstance(raw_members, list) or not raw_members:
+            raise GrammarError(f"{path}: enum {avp_name} must list at least one member")
+        members: list[EnumMemberSpec] = []
+        for raw in raw_members:
+            if not isinstance(raw, dict):
+                raise GrammarError(f"{path}: enum {avp_name} member must be an object")
+            name = raw.get("name")
+            value = raw.get("value")
+            label = raw.get("label")
+            if not isinstance(name, str) or not isinstance(label, str) or type(value) is not int:
+                raise GrammarError(f"{path}: enum {avp_name} member needs name, integer value and label")
+            members.append(EnumMemberSpec(name, value, label))
+        result.append(EnumSpec(avp_name, source, tuple(members)))
+    return tuple(result)
+
+
 def _rule_letters(value: str, where: str) -> set[str]:
     letters = set(value.replace(",", " ").split())
     expanded = {char for token in letters for char in token}
@@ -275,6 +327,38 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         for field in message.fields:
             if field.name not in by_name:
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in message {message.name}")
+    enumerated_names = {avp.name for avp in avps if avp.wire_type == "Enumerated"}
+    enums_by_name: dict[str, EnumSpec] = {}
+    for enumeration in grammar.enumerations:
+        if enumeration.name in enums_by_name:
+            raise GrammarError(f"{source_label}: duplicate enum catalog entry {enumeration.name}")
+        avp = by_name.get(enumeration.name)
+        if avp is None:
+            raise GrammarError(f"{source_label}: enum catalog names unknown AVP {enumeration.name}")
+        if avp.wire_type != "Enumerated":
+            raise GrammarError(f"{source_label}: enum catalog entry {enumeration.name} is not an Enumerated AVP")
+        _check_source(enumeration.source, f"{source_label}: enum {enumeration.name}")
+        if not enumeration.members:
+            raise GrammarError(f"{source_label}: enum {enumeration.name} has no values")
+        member_names: set[str] = set()
+        member_values: set[int] = set()
+        for member in enumeration.members:
+            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", member.name) is None:
+                raise GrammarError(f"{source_label}: enum {enumeration.name} has invalid member name {member.name!r}")
+            if member.value < 0 or member.value > 0xFFFFFFFF:
+                raise GrammarError(f"{source_label}: enum {enumeration.name} member {member.name} is outside uint32")
+            if member.name in member_names:
+                raise GrammarError(f"{source_label}: enum {enumeration.name} has duplicate member {member.name}")
+            if member.value in member_values:
+                raise GrammarError(f"{source_label}: enum {enumeration.name} has duplicate value {member.value}")
+            if not member.label:
+                raise GrammarError(f"{source_label}: enum {enumeration.name} member {member.name} has no label")
+            member_names.add(member.name)
+            member_values.add(member.value)
+        enums_by_name[enumeration.name] = enumeration
+    missing_enums = sorted(enumerated_names - set(enums_by_name))
+    if missing_enums:
+        raise GrammarError(f"{source_label}: Enumerated AVPs missing from enum catalog: {', '.join(missing_enums)}")
     state: dict[str, int] = {}
     stack: list[str] = []
     order: list[str] = []
@@ -335,15 +419,15 @@ def _header_guard(relative: pathlib.Path) -> str:
 
 def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
     if avp.source.startswith("RFC 6733 "):
-        return pathlib.Path("fastdiam/avps/ietf/base.hpp")
+        return pathlib.Path("fastdiam/messages/rfc6733/avps.hpp")
     if avp.source.startswith("3GPP TS 29.272 "):
-        return pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")
+        return pathlib.Path("fastdiam/messages/ts29272/avps.hpp")
     raise GrammarError(f"{avp.name}: unsupported AVP source for generated layout: {avp.source}")
 
 
 def _message_output_path(message: MessageSpec) -> pathlib.Path:
     if message.source.startswith("3GPP TS 29.272 "):
-        return pathlib.Path("fastdiam/messages/3gpp/ts29272") / (camel(message.name) + ".hpp")
+        return pathlib.Path("fastdiam/messages/ts29272") / (camel(message.name) + ".hpp")
     raise GrammarError(f"{message.name}: unsupported message source for generated layout: {message.source}")
 
 
@@ -387,6 +471,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     avps = {avp.name: avp for avp in grammar.avps}
     groups = {group.name: group for group in grammar.groups}
     group_order = validate(grammar, source_label)[1]
+    enum_values = {enumeration.name: enumeration.members for enumeration in grammar.enumerations}
     avp_target = {avp.name: _avp_output_path(avp) for avp in grammar.avps}
     message_target = {message.name: _message_output_path(message) for message in grammar.messages}
 
@@ -416,11 +501,14 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         out = _open_generated_file(target, source_label, includes)
         for avp in enums:
             out.extend([
+                "// NOLINTNEXTLINE(performance-enum-size): matches the 32-bit wire enum",
                 f"enum class {pascal(avp.name)}Enum : std::uint32_t",
                 "{",
-                "};",
-                "",
             ])
+            for member in enum_values[avp.name]:
+                label = " ".join(member.label.split())
+                out.append(f"    {member.name} = {member.value}U, // {label}")
+            out.extend(["};", ""])
         for avp in primitives:
             must, mask = _flag_arguments(avp, avp.name)
             out.append(
@@ -508,13 +596,19 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=pathlib.Path,
-        default=here.parent / "fast-diam" / "generated" / "include",
-        help="include root for fastdiam/avps/... and fastdiam/messages/... outputs",
+        default=here.parent / "fast-diam" / "include",
+        help="include root for fastdiam/messages/... outputs",
+    )
+    parser.add_argument(
+        "--enumerations",
+        type=pathlib.Path,
+        default=here / "sources" / "s6a-enumerations.json",
+        help="reviewed catalog of Enumerated AVP values",
     )
     parser.add_argument("--check", action="store_true", help="compare generated output with committed headers")
     args = parser.parse_args()
     try:
-        grammar = parse_source(args.source)
+        grammar = dataclasses.replace(parse_source(args.source), enumerations=load_enumerations(args.enumerations))
         try:
             label = args.source.resolve().relative_to(here.parent).as_posix()
         except ValueError:

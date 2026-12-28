@@ -129,7 +129,7 @@ Source: 3GPP TS 29.272 V18.6.0 §7.2.4
 | Coupled-Node-Diameter-ID | 1666 | 10415 | DiameterIdentity | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | DL-Buffering-Suggested-Packet-Count | 1674 | 10415 | Integer32 | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | DRMP | 301 | 0 | Enumerated |  | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
-| Day-Of-Week-Mask | 563 | 0 | Enumerated |  | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
+| Day-Of-Week-Mask | 563 | 0 | Unsigned32 |  | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1; IETF RFC 5777 §4.2.4 |
 | E-UTRAN-Cell-Global-Identity | 1602 | 10415 | OctetString | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | EPS-Subscribed-QoS-Profile | 1431 | 10415 | Grouped | M, V |  |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |
 | Emergency-Info | 1687 | 10415 | Grouped | V | M |  |  | 3GPP TS 29.272 V18.6.0 §7.3.1 |

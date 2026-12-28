@@ -8,42 +8,47 @@ extract and the deterministic offline generator for the S6a ULR/ULA grammar.
 `sources/s6a-ulr-ula.md` is the reviewed grammar input: official CCF blocks from
 3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 and the full named AVP catalogue from RFC 6733 and
 the cited TS clauses (including AVP Flag rules columns Must/May/Should not/Must not), with
-their transitive grouped closure. The generic `*[AVP]`
-extension and wildcard-only `Failed-AVP` remain outside the typed grammar.
+their transitive grouped closure. The enum value catalogue lives in
+`sources/s6a-enumerations.json`: source reference, C++ member name, numeric value and
+original label for every Enumerated AVP. `Day-Of-Week-Mask` is RFC 5777 Unsigned32, not
+an enum. The generic `*[AVP]` extension and wildcard-only `Failed-AVP` remain outside the
+typed grammar.
 
 ## Run
 
 From `projects/fast-diam/`:
 
 ```powershell
-python generator/generate.py          # write fast-diam/generated/include/fastdiam/{avps,messages}/...
+python generator/generate.py          # write fast-diam/include/fastdiam/messages/...
 python generator/generate.py --check  # fail on drift without writing
-python generator/test_flag_rules.py   # unit tests for AVP flag rule validation
-python generator/test_generate_files.py # unit tests for generated include dependencies
+python -m unittest discover -s generator -p "test_*.py"
 ```
 
 The generator uses only the Python standard library; formatting the generated headers
 uses the repository `clang-format` (available through the same toolchain as the project checks).
 It validates source references, duplicate AVP names/code+vendor pairs, unknown references,
-grouped cycles, min/max, message-key uniqueness and mutually exclusive AVP flag columns before writing anything.
+grouped cycles, min/max, message-key uniqueness, mutually exclusive AVP flag columns and
+complete, unique enum-value entries before writing anything.
 
 ## Output
 
-`--out` is the include root (default `fast-diam/generated/include`). Generation writes a
-deterministic, sorted set of headers:
+`--out` is the include root (default `fast-diam/include`). Generation writes a deterministic,
+sorted set of headers:
 
 ```text
-fastdiam/avps/ietf/base.hpp            # RFC 6733 AVP vocabulary (enums, leaf AVPs, Grouped Data)
-fastdiam/avps/3gpp/ts29272.hpp         # TS 29.272 AVP vocabulary
-fastdiam/messages/3gpp/ts29272/ulr.hpp # UlrData, Ulr
-fastdiam/messages/3gpp/ts29272/ula.hpp # UlaData, Ula
+fastdiam/messages/rfc6733/avps.hpp             # RFC 6733 AVP vocabulary
+fastdiam/messages/ts29272/avps.hpp             # TS 29.272 AVP vocabulary, enums with values
+fastdiam/messages/ts29272/ulr.hpp              # UlrData, Ulr
+fastdiam/messages/ts29272/ula.hpp              # UlaData, Ula
 ```
 
-All generated types live in the flat `namespace fastdiam`; directories are file layout only.
-The generator does not emit a registry alias: user code composes it, e.g.
-`using S6aRegistry = fastdiam::MessageRegistry<fastdiam::Ula, fastdiam::Ulr>;`.
-Message headers include only the AVP vocabulary they need and `fastdiam/core/message.hpp`;
-they do not include `decode.hpp` or `encode.hpp`.
+AVP and message directories are named by source (`rfc6733`, `ts29272`) and contain one
+`avps.hpp` per source plus message files. All generated types live in the flat
+`namespace fastdiam`; directories are file layout only. The generator does not emit a
+registry alias: user code composes it, e.g. `using S6aRegistry =
+fastdiam::MessageRegistry<fastdiam::Ula, fastdiam::Ulr>;`. Message headers include only the
+AVP vocabulary they need and `fastdiam/core/message.hpp`; they do not include `decode.hpp`
+or `encode.hpp`.
 
 The generated headers are committed in the code repository; do not edit them by hand.
 `--check` compares all expected files and fails on missing, changed or stale generated
