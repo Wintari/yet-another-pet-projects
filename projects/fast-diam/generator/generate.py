@@ -50,6 +50,12 @@ class GroupSpec:
 
 
 @dataclasses.dataclass(frozen=True)
+class MessageBinding:
+    interface: str
+    application_id: int | None
+
+
+@dataclasses.dataclass(frozen=True)
 class MessageSpec:
     name: str
     code: int
@@ -58,7 +64,7 @@ class MessageSpec:
     fields: tuple[FieldSpec, ...]
     source: str
     line: int
-
+    bindings: tuple[MessageBinding, ...] = ()
 
 @dataclasses.dataclass(frozen=True)
 class EnumMemberSpec:
@@ -188,12 +194,15 @@ def parse_source(path: pathlib.Path) -> Grammar:
             index += 1
             has_application_override = False
             application_override: int | None = None
+            interface_specs: list[str] = []
             while index < len(lines) and not lines[index].strip().startswith("\x60\x60\x60"):
                 metadata = lines[index].strip()
                 if metadata.startswith("Application-Id:"):
                     value = metadata.split(":", 1)[1].strip()
                     has_application_override = True
                     application_override = None if value.lower() == "any" else int(value)
+                elif metadata.startswith("Interface:"):
+                    interface_specs.append(metadata.split(":", 1)[1].strip())
                 elif metadata:
                     raise GrammarError(f"{path}:{index + 1}: unknown message metadata {metadata}")
                 index += 1
@@ -205,6 +214,22 @@ def parse_source(path: pathlib.Path) -> Grammar:
                 message = dataclasses.replace(message, application_id=application_override)
             if not has_application_override and message.application_id is None:
                 raise GrammarError(f"{path}:{line}: message has no application id")
+            bindings: list[MessageBinding] = []
+            for spec in interface_specs:
+                if "=" in spec:
+                    interface, raw = (part.strip() for part in spec.split("=", 1))
+                    binding_app = None if raw.lower() == "any" else int(raw)
+                else:
+                    interface, binding_app = spec.strip(), message.application_id
+                if not interface:
+                    raise GrammarError(f"{path}:{line}: message has empty Interface metadata")
+                bindings.append(MessageBinding(interface, binding_app))
+            if not bindings:
+                if source.startswith("RFC 6733 "):
+                    bindings.append(MessageBinding("base", message.application_id))
+                else:
+                    raise GrammarError(f"{path}:{line}: message {name} has no Interface metadata")
+            message = dataclasses.replace(message, bindings=tuple(bindings))
             messages.append(message)
             continue
         if stripped.startswith("### Group "):
@@ -309,8 +334,9 @@ def registry_issues(grammar: Grammar, registries: list[dict]) -> list[str]:
         elif entry.get("name") != avp.name or entry.get("dataType") != avp.wire_type:
             issues.append(f"{avp.name}: registry says {entry.get('name')} / {entry.get('dataType')}")
     for message in grammar.messages:
-        if message.application_id is not None and message.application_id not in apps:
-            issues.append(f"{message.name}: application id {message.application_id} is not in a registry")
+        for binding in message.bindings:
+            if binding.application_id is not None and binding.application_id not in apps:
+                issues.append(f"{message.name}: application id {binding.application_id} is not in a registry")
         if message.code not in commands:
             issues.append(f"{message.name}: command code {message.code} is not in a registry")
     return issues
@@ -377,12 +403,18 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
                 continue
             if field.name not in by_name:
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in group {group.name}")
-    seen_keys: dict[tuple[int, int, str], MessageSpec] = {}
+    seen_keys: dict[tuple[int | None, int, str], MessageSpec] = {}
+    seen_names: dict[tuple[str, str], MessageSpec] = {}
     for message in grammar.messages:
-        key = (message.application_id, message.code, message.kind)
-        if key in seen_keys:
-            raise GrammarError(f"{source_label}:{message.line}: duplicate message key {key} (also line {seen_keys[key].line})")
-        seen_keys[key] = message
+        for binding in message.bindings:
+            key = (binding.application_id, message.code, message.kind)
+            if key in seen_keys:
+                raise GrammarError(f"{source_label}:{message.line}: duplicate message key {key} (also line {seen_keys[key].line})")
+            seen_keys[key] = message
+            name_key = (binding.interface, message.name)
+            if name_key in seen_names:
+                raise GrammarError(f"{source_label}:{message.line}: duplicate interface message {name_key}")
+            seen_names[name_key] = message
         for index, field in enumerate(message.fields):
             if field.name == "AVP":
                 if field.qualifier != "repeated" or index != len(message.fields) - 1:
@@ -493,20 +525,24 @@ def _header_guard(relative: pathlib.Path) -> str:
     return "FASTDIAM_" + "_".join(part.upper() for part in parts) + "_HPP"
 
 
+def _source_slug(source: str, where: str) -> str:
+    if source.startswith("RFC 6733 "):
+        return "rfc6733"
+    if source.startswith("3GPP TS 29.272 "):
+        return "ts29272"
+    raise GrammarError(f"{where}: unsupported source for generated layout: {source}")
+
+
 def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
-    if avp.source.startswith("RFC 6733 "):
-        return pathlib.Path("fastdiam/avps/rfc6733/avps.hpp")
-    if avp.source.startswith("3GPP TS 29.272 "):
-        return pathlib.Path("fastdiam/avps/ts29272/avps.hpp")
-    raise GrammarError(f"{avp.name}: unsupported AVP source for generated layout: {avp.source}")
+    return pathlib.Path("fastdiam/avps") / (_source_slug(avp.source, avp.name) + ".hpp")
 
 
-def _message_output_path(message: MessageSpec) -> pathlib.Path:
-    if message.source.startswith("RFC 6733 "):
-        return pathlib.Path("fastdiam/messages/rfc6733") / (camel(message.name) + ".hpp")
-    if message.source.startswith("3GPP TS 29.272 "):
-        return pathlib.Path("fastdiam/messages/ts29272") / (camel(message.name) + ".hpp")
-    raise GrammarError(f"{message.name}: unsupported message source for generated layout: {message.source}")
+def _message_data_output_path(message: MessageSpec) -> pathlib.Path:
+    return pathlib.Path("fastdiam/avps") / (_source_slug(message.source, message.name) + ".hpp")
+
+
+def _message_output_path(message: MessageSpec, interface: str) -> pathlib.Path:
+    return pathlib.Path("fastdiam/messages") / interface / (camel(message.name) + ".hpp")
 
 
 def _output_path(relative: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
@@ -555,7 +591,6 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     group_order = validate(grammar, source_label)[1]
     enum_values = {enumeration.name: enumeration.members for enumeration in grammar.enumerations}
     avp_target = {avp.name: _avp_output_path(avp) for avp in grammar.avps}
-    message_target = {message.name: _message_output_path(message) for message in grammar.messages}
 
     outputs: dict[pathlib.Path, list[str]] = {}
 
@@ -617,17 +652,27 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 f"Avp<{avps[group_name].code}U, {avps[group_name].vendor}U, {pascal(group_name)}Data, {must}, {mask}>;"
             )
             out.append("")
+        file_messages = sorted(
+            (message for message in grammar.messages if _message_data_output_path(message) == target),
+            key=lambda message: pascal(message.name),
+        )
+        for message in file_messages:
+            out.extend([f"struct {data_name(message.name)}", "{"])
+            out.extend("    " + _field_declaration(field) for field in message.fields)
+            out.extend(["};", ""])
         out.extend(["}", "", "#endif", ""])
         outputs[target] = out
 
-    messages_by_target: dict[pathlib.Path, list[MessageSpec]] = {}
+    messages_by_target: dict[pathlib.Path, list[tuple[MessageSpec, MessageBinding]]] = {}
     for message in grammar.messages:
-        messages_by_target.setdefault(message_target[message.name], []).append(message)
+        for binding in message.bindings:
+            messages_by_target.setdefault(_message_output_path(message, binding.interface), []).append((message, binding))
 
     for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
-        file_messages = sorted(messages_by_target[target], key=lambda message: pascal(message.name))
+        file_entries = sorted(messages_by_target[target], key=lambda entry: pascal(entry[0].name))
+        interface = file_entries[0][1].interface
         dependencies: set[pathlib.Path] = set()
-        for message in file_messages:
+        for message, _binding in file_entries:
             dependencies.update(
                 _avp_dependencies([field.name for field in message.fields], avps, groups, avp_target)
             )
@@ -639,18 +684,16 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         ]
         includes.extend(f"#include <{dependency.as_posix()}>" for dependency in sorted(dependencies, key=lambda value: value.as_posix()))
         out = _open_generated_file(target, source_label, includes)
-        for message in file_messages:
-            out.extend([f"struct {data_name(message.name)}", "{"])
-            out.extend("    " + _field_declaration(field) for field in message.fields)
-            out.extend(["};", ""])
-        for message in file_messages:
-            app_id = "AnyApplicationId" if message.application_id is None else f"ApplicationId<{message.application_id}U>"
+        out.append(f"namespace {interface}")
+        out.append("{")
+        for message, binding in file_entries:
+            app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}U>"
             out.append(
                 f"using {pascal(message.name)} = "
                 f"Message<{data_name(message.name)}, {app_id}, {message.code}U, MessageType::{message.kind}>;"
             )
             out.append("")
-        out.extend(["}", "", "#endif", ""])
+        out.extend(["}", "", "}", "", "#endif", ""])
         outputs[target] = out
 
     return {relative: "\n".join(lines) for relative, lines in outputs.items()}
