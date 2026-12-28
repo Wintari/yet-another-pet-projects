@@ -202,22 +202,6 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 - **WHEN** decode создаёт ошибку в переданной арене
 - **THEN** ошибка и сообщение разделяют арену, а `Error::as<ExactErrorT>()` возвращает корректный тип.
 
-### Requirement: Structural validation preserves first-error order
-
-Перенос проверок из горячего пути decode SHALL сохранять прежний порядок first-error. Для каждого AVP в wire-порядке: границы/длина → flags известного поля → дубликат non-repeated → значение; unknown поле проверяется на Mandatory-bit. Missing required и repeated min — после успешного сканирования всех AVP. Возвращается первая ошибка; разбор не продолжается после неё.
-
-#### Scenario: Duplicate before invalid value
-- **WHEN** второй non-repeated AVP с тем же ключом имеет некорректное значение
-- **THEN** результат — AvpOccursTooManyTimesError, а не InvalidAvpValueError.
-
-#### Scenario: Invalid value before later duplicate
-- **WHEN** первый AVP имеет некорректное значение, а позже встречается дубликат
-- **THEN** результат — InvalidAvpValueError из первого AVP.
-
-#### Scenario: Repeated field occurrences
-- **WHEN** поле Repeated встречается несколько раз (и не превышает конечный max, если он задан)
-- **THEN** это не считается дубликатом, и все элементы декодируются.
-
 ### Requirement: Public decode result survives hot-path result internalization
 
 Внутренняя замена Expected на ErrorPtr/out-параметр SHALL NOT менять публичный результат decodeAvpFrameMeta и decodeAvpValue: при успехе SHALL возвращаться то же значение, при ошибке — тот же конкретный Error и контекст. Публичные сигнатуры SHALL оставаться Expected-возвращающими.
@@ -229,3 +213,15 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 #### Scenario: Public wrapper error
 - **WHEN** внутренний decoder возвращает ErrorPtr
 - **THEN** публичная Expected-обёртка возвращает unexpected с тем же Error.
+
+### Requirement: Decode reports the first error detected by its implementation
+
+При наличии нескольких ошибок decode SHALL возвращать только одну — первую ошибку, обнаруженную реализацией. Порядок обнаружения ошибок MAY зависеть от реализации, в том числе между ошибками внутри grouped-поля и ошибками в другом AVP (RFC 6733 §7). После обнаружения ошибки разбор прекращается.
+
+#### Scenario: Error inside an earlier grouped AVP need not win
+- **WHEN** grouped AVP с ошибкой встречается в wire раньше другого ошибочного AVP
+- **THEN** decode MAY вернуть ошибку любого из этих AVP, если именно её реализация обнаружила первой.
+
+#### Scenario: Exactly one error is returned
+- **WHEN** сообщение содержит несколько независимых ошибок
+- **THEN** результат содержит один ErrorPtr, а не набор ошибок.
