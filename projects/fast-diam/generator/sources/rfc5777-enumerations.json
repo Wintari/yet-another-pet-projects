@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "enums": {
+    "Protocol": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "Direction": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "In",
+          "value": 0,
+          "label": "IN"
+        },
+        {
+          "name": "Out",
+          "value": 1,
+          "label": "OUT"
+        },
+        {
+          "name": "Both",
+          "value": 2,
+          "label": "BOTH"
+        }
+      ]
+    },
+    "Negated": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "False",
+          "value": 0,
+          "label": "False"
+        },
+        {
+          "name": "True",
+          "value": 1,
+          "label": "True"
+        }
+      ]
+    },
+    "Use-Assigned-Address": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "False",
+          "value": 0,
+          "label": "False"
+        },
+        {
+          "name": "True",
+          "value": 1,
+          "label": "True"
+        }
+      ]
+    },
+    "Diffserv-Code-Point": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "Fragmentation-Flag": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "DontFragment",
+          "value": 0,
+          "label": "Don't Fragment (DF)"
+        },
+        {
+          "name": "MoreFragments",
+          "value": 1,
+          "label": "More Fragments (MF)"
+        }
+      ]
+    },
+    "IP-Option-Type": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "TCP-Option-Type": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "ICMP-Type-Number": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "ICMP-Code": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": []
+    },
+    "Timezone-Flag": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "Utc",
+          "value": 0,
+          "label": "UTC"
+        },
+        {
+          "name": "Local",
+          "value": 1,
+          "label": "LOCAL"
+        },
+        {
+          "name": "Offset",
+          "value": 2,
+          "label": "OFFSET"
+        }
+      ]
+    },
+    "Treatment-Action": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "Drop",
+          "value": 0,
+          "label": "drop"
+        },
+        {
+          "name": "Shape",
+          "value": 1,
+          "label": "shape"
+        },
+        {
+          "name": "Mark",
+          "value": 2,
+          "label": "mark"
+        },
+        {
+          "name": "Permit",
+          "value": 3,
+          "label": "permit"
+        }
+      ]
+    },
+    "QoS-Semantics": {
+      "source": "IETF RFC 5777 §4-5",
+      "members": [
+        {
+          "name": "QosDesired",
+          "value": 0,
+          "label": "QoS-Desired"
+        },
+        {
+          "name": "QosAvailable",
+          "value": 1,
+          "label": "QoS-Available"
+        },
+        {
+          "name": "QosDelivered",
+          "value": 2,
+          "label": "QoS-Delivered"
+        },
+        {
+          "name": "MinimumQos",
+          "value": 3,
+          "label": "Minimum-QoS"
+        },
+        {
+          "name": "QosAuthorized",
+          "value": 4,
+          "label": "QoS-Authorized"
+        }
+      ]
+    }
+  }
+}

@@ -285,8 +285,8 @@ def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
             raise GrammarError(f"{path}: enum {avp_name} has no source")
         _check_source(source, f"{path}: enum {avp_name}")
         raw_members = entry.get("members")
-        if not isinstance(raw_members, list) or not raw_members:
-            raise GrammarError(f"{path}: enum {avp_name} must list at least one member")
+        if not isinstance(raw_members, list):
+            raise GrammarError(f"{path}: enum {avp_name} must list members")
         members: list[EnumMemberSpec] = []
         for raw in raw_members:
             if not isinstance(raw, dict):
@@ -433,8 +433,6 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         if avp.wire_type != "Enumerated":
             raise GrammarError(f"{source_label}: enum catalog entry {enumeration.name} is not an Enumerated AVP")
         _check_source(enumeration.source, f"{source_label}: enum {enumeration.name}")
-        if not enumeration.members:
-            raise GrammarError(f"{source_label}: enum {enumeration.name} has no values")
         member_names: set[str] = set()
         member_values: set[int] = set()
         for member in enumeration.members:
@@ -542,6 +540,8 @@ def _source_slug(source: str, where: str) -> str:
         return "rfc4004"
     if source.startswith("RFC 5778 "):
         return "rfc5778"
+    if source.startswith("RFC 5777 "):
+        return "rfc5777"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
     raise GrammarError(f"{where}: unsupported source for generated layout: {source}")
