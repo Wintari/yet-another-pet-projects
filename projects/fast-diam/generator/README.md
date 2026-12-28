@@ -19,7 +19,7 @@ typed grammar.
 From `projects/fast-diam/`:
 
 ```powershell
-python generator/generate.py          # write fast-diam/messages/include/fastdiam/messages/...
+python generator/generate.py          # write fast-diam/{avps,messages}/include/fastdiam/...
 python generator/generate.py --check  # fail on drift without writing
 python -m unittest discover -s generator -p "test_*.py"
 ```
@@ -32,18 +32,19 @@ complete, unique enum-value entries before writing anything.
 
 ## Output
 
-`--out` is the include root (default `fast-diam/messages/include`). Generation writes a deterministic,
-sorted set of headers:
+`--out` is the messages include root (default `fast-diam/messages/include`); `--avps-out` is the
+AVP include root (default `fast-diam/avps/include`). Generation writes a deterministic, sorted
+set of headers:
 
 ```text
-fastdiam/messages/rfc6733/avps.hpp             # RFC 6733 AVP vocabulary
-fastdiam/messages/ts29272/avps.hpp             # TS 29.272 AVP vocabulary, enums with values
+fastdiam/avps/rfc6733/avps.hpp             # RFC 6733 AVP vocabulary
+fastdiam/avps/ts29272/avps.hpp             # TS 29.272 AVP vocabulary, enums with values
 fastdiam/messages/ts29272/ulr.hpp              # UlrData, Ulr
 fastdiam/messages/ts29272/ula.hpp              # UlaData, Ula
 ```
 
-AVP and message directories are named by source (`rfc6733`, `ts29272`) and contain one
-`avps.hpp` per source plus message files. All generated types live in the flat
+The `avps` module contains one `avps.hpp` per source; the `messages` module contains message
+headers per source. All generated types live in the flat
 `namespace fastdiam`; directories are file layout only. The generator does not emit a
 registry alias: user code composes it, e.g. `using S6aRegistry =
 fastdiam::MessageRegistry<fastdiam::Ula, fastdiam::Ulr>;`. Message headers include only the
