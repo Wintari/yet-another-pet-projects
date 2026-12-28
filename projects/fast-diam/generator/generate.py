@@ -276,6 +276,46 @@ def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
     return tuple(result)
 
 
+def combine_grammars(grammars: list[Grammar]) -> Grammar:
+    return Grammar(
+        tuple(avp for grammar in grammars for avp in grammar.avps),
+        tuple(group for grammar in grammars for group in grammar.groups),
+        tuple(message for grammar in grammars for message in grammar.messages),
+    )
+
+
+def load_registries(paths: list[pathlib.Path]) -> list[dict]:
+    registries: list[dict] = []
+    for path in paths:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise GrammarError(f"{path}: cannot read registry: {error}") from error
+        if not isinstance(payload, dict) or payload.get("schema") != 1:
+            raise GrammarError(f"{path}: registry must have schema 1")
+        registries.append(payload)
+    return registries
+
+
+def registry_issues(grammar: Grammar, registries: list[dict]) -> list[str]:
+    avps = {(entry["vendor"], entry["code"]): entry for registry in registries for entry in registry.get("avpCodes", [])}
+    apps = {entry["value"] for registry in registries for entry in registry.get("applicationIds", [])}
+    commands = {entry["value"] for registry in registries for entry in registry.get("commandCodes", [])}
+    issues: list[str] = []
+    for avp in grammar.avps:
+        entry = avps.get((avp.vendor, avp.code))
+        if entry is None:
+            issues.append(f"{avp.name}: ({avp.vendor}, {avp.code}) is not in a registry")
+        elif entry.get("name") != avp.name or entry.get("dataType") != avp.wire_type:
+            issues.append(f"{avp.name}: registry says {entry.get('name')} / {entry.get('dataType')}")
+    for message in grammar.messages:
+        if message.application_id is not None and message.application_id not in apps:
+            issues.append(f"{message.name}: application id {message.application_id} is not in a registry")
+        if message.code not in commands:
+            issues.append(f"{message.name}: command code {message.code} is not in a registry")
+    return issues
+
+
 def _rule_letters(value: str, where: str) -> set[str]:
     letters = set(value.replace(",", " ").split())
     expanded = {char for token in letters for char in token}
@@ -635,7 +675,7 @@ def _format_cpp(text: str, output_path: pathlib.Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     here = pathlib.Path(__file__).resolve().parent
-    parser.add_argument("--source", type=pathlib.Path, default=here / "sources" / "s6a-ulr-ula.md")
+    parser.add_argument("--source", type=pathlib.Path, action="append", help="grammar source; repeatable (default: all sources/*.md)")
     parser.add_argument(
         "--out",
         type=pathlib.Path,
@@ -645,17 +685,30 @@ def main() -> int:
     parser.add_argument(
         "--enumerations",
         type=pathlib.Path,
-        default=here / "sources" / "s6a-enumerations.json",
-        help="reviewed catalog of Enumerated AVP values",
+        action="append",
+        help="reviewed enum catalog; repeatable (default: all sources/*-enumerations.json)",
     )
+    parser.add_argument("--registry", type=pathlib.Path, action="append", help="JSON registry for reference validation")
+    parser.add_argument("--strict-registry", action="store_true", help="fail on registry mismatches")
     parser.add_argument("--check", action="store_true", help="compare generated output with committed headers")
     args = parser.parse_args()
     try:
-        grammar = dataclasses.replace(parse_source(args.source), enumerations=load_enumerations(args.enumerations))
+        source_paths = args.source or sorted((here / "sources").glob("*.md"))
+        enum_paths = args.enumerations or sorted((here / "sources").glob("*-enumerations.json"))
+        registry_paths = args.registry or sorted((here / "sources").glob("*-registry.json"))
+        grammar = combine_grammars([parse_source(path) for path in source_paths])
+        grammar = dataclasses.replace(
+            grammar, enumerations=tuple(enum for path in enum_paths for enum in load_enumerations(path))
+        )
+        issues = registry_issues(grammar, load_registries(registry_paths))
+        for issue in issues:
+            print(f"registry warning: {issue}", file=sys.stderr)
+        if issues and args.strict_registry:
+            raise GrammarError(f"registry validation failed with {len(issues)} issue(s)")
         try:
-            label = args.source.resolve().relative_to(here.parent).as_posix()
+            label = "generator/sources/*.md"
         except ValueError:
-            label = args.source.name
+            label = "sources/*.md"
         generated = {
             relative: _format_cpp(text, _output_path(relative, args.out))
             for relative, text in generate_files(grammar, label).items()

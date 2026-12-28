@@ -1,0 +1,649 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "RFC 6733",
+  "title": "Diameter Base Protocol",
+  "version": "October 2012",
+  "vendorId": 0,
+  "applicationIds": [
+    {
+      "value": 0,
+      "name": "Diameter Common Messages",
+      "source": "RFC 6733 §2.4"
+    },
+    {
+      "value": 3,
+      "name": "Diameter Base Accounting",
+      "source": "RFC 6733 §2.4"
+    },
+    {
+      "value": 4294967295,
+      "name": "Relay",
+      "source": "RFC 6733 §2.4"
+    }
+  ],
+  "commandCodes": [
+    {
+      "value": 257,
+      "name": "Capabilities-Exchange",
+      "abbreviation": "CER/CEA",
+      "messages": [
+        "Cer",
+        "Cea"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": 0
+    },
+    {
+      "value": 282,
+      "name": "Disconnect-Peer",
+      "abbreviation": "DPR/DPA",
+      "messages": [
+        "Dpr",
+        "Dpa"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": 0
+    },
+    {
+      "value": 280,
+      "name": "Device-Watchdog",
+      "abbreviation": "DWR/DWA",
+      "messages": [
+        "Dwr",
+        "Dwa"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": 0
+    },
+    {
+      "value": 258,
+      "name": "Re-Auth",
+      "abbreviation": "RAR/RAA",
+      "messages": [
+        "Rar",
+        "Raa"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": null
+    },
+    {
+      "value": 275,
+      "name": "Session-Termination",
+      "abbreviation": "STR/STA",
+      "messages": [
+        "Str",
+        "Sta"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": null
+    },
+    {
+      "value": 274,
+      "name": "Abort-Session",
+      "abbreviation": "ASR/ASA",
+      "messages": [
+        "Asr",
+        "Asa"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": null
+    },
+    {
+      "value": 271,
+      "name": "Accounting",
+      "abbreviation": "ACR/ACA",
+      "messages": [
+        "Acr",
+        "Aca"
+      ],
+      "source": "RFC 6733 §5.3/§8/§9",
+      "applicationId": null
+    }
+  ],
+  "avpCodes": [
+    {
+      "code": 263,
+      "name": "Session-Id",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 260,
+      "name": "Vendor-Specific-Application-Id",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 277,
+      "name": "Auth-Session-State",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 264,
+      "name": "Origin-Host",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 296,
+      "name": "Origin-Realm",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 293,
+      "name": "Destination-Host",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 283,
+      "name": "Destination-Realm",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 1,
+      "name": "User-Name",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 284,
+      "name": "Proxy-Info",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 282,
+      "name": "Route-Record",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 268,
+      "name": "Result-Code",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 297,
+      "name": "Experimental-Result",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 266,
+      "name": "Vendor-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 258,
+      "name": "Auth-Application-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 259,
+      "name": "Acct-Application-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 298,
+      "name": "Experimental-Result-Code",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 280,
+      "name": "Proxy-Host",
+      "dataType": "DiamIdent",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 33,
+      "name": "Proxy-State",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 6733 §4.2"
+    },
+    {
+      "code": 267,
+      "name": "Firmware-Revision",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §5.3.4"
+    },
+    {
+      "code": 257,
+      "name": "Host-IP-Address",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 6733 §5.3.5"
+    },
+    {
+      "code": 265,
+      "name": "Supported-Vendor-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §5.3.6"
+    },
+    {
+      "code": 269,
+      "name": "Product-Name",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 6733 §5.3.7"
+    },
+    {
+      "code": 273,
+      "name": "Disconnect-Cause",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §5.4.3"
+    },
+    {
+      "code": 299,
+      "name": "Inband-Security-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §6.10"
+    },
+    {
+      "code": 292,
+      "name": "Redirect-Host",
+      "dataType": "DiameterURI",
+      "vendor": 0,
+      "source": "RFC 6733 §6.12"
+    },
+    {
+      "code": 261,
+      "name": "Redirect-Host-Usage",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §6.13"
+    },
+    {
+      "code": 262,
+      "name": "Redirect-Max-Cache-Time",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §6.14"
+    },
+    {
+      "code": 281,
+      "name": "Error-Message",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 6733 §7.3"
+    },
+    {
+      "code": 294,
+      "name": "Error-Reporting-Host",
+      "dataType": "DiameterIdentity",
+      "vendor": 0,
+      "source": "RFC 6733 §7.4"
+    },
+    {
+      "code": 279,
+      "name": "Failed-AVP",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6733 §7.5"
+    },
+    {
+      "code": 274,
+      "name": "Auth-Request-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §8.7"
+    },
+    {
+      "code": 291,
+      "name": "Authorization-Lifetime",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.9"
+    },
+    {
+      "code": 276,
+      "name": "Auth-Grace-Period",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.10"
+    },
+    {
+      "code": 285,
+      "name": "Re-Auth-Request-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §8.12"
+    },
+    {
+      "code": 27,
+      "name": "Session-Timeout",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.13"
+    },
+    {
+      "code": 295,
+      "name": "Termination-Cause",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §8.15"
+    },
+    {
+      "code": 278,
+      "name": "Origin-State-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.16"
+    },
+    {
+      "code": 270,
+      "name": "Session-Binding",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.17"
+    },
+    {
+      "code": 271,
+      "name": "Session-Server-Failover",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §8.18"
+    },
+    {
+      "code": 272,
+      "name": "Multi-Round-Time-Out",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §8.19"
+    },
+    {
+      "code": 25,
+      "name": "Class",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 6733 §8.20"
+    },
+    {
+      "code": 55,
+      "name": "Event-Timestamp",
+      "dataType": "Time",
+      "vendor": 0,
+      "source": "RFC 6733 §8.21"
+    },
+    {
+      "code": 480,
+      "name": "Accounting-Record-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.1"
+    },
+    {
+      "code": 85,
+      "name": "Acct-Interim-Interval",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.2"
+    },
+    {
+      "code": 485,
+      "name": "Accounting-Record-Number",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.3"
+    },
+    {
+      "code": 44,
+      "name": "Acct-Session-Id",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.4"
+    },
+    {
+      "code": 50,
+      "name": "Acct-Multi-Session-Id",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.5"
+    },
+    {
+      "code": 287,
+      "name": "Accounting-Sub-Session-Id",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.6"
+    },
+    {
+      "code": 483,
+      "name": "Accounting-Realtime-Required",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6733 §9.8.7"
+    }
+  ],
+  "resultCodes": [
+    {
+      "value": 1001,
+      "name": "DIAMETER_MULTI_ROUND_AUTH",
+      "category": "Informational",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 2001,
+      "name": "DIAMETER_SUCCESS",
+      "category": "Success",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 2002,
+      "name": "DIAMETER_LIMITED_SUCCESS",
+      "category": "Success",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3001,
+      "name": "DIAMETER_COMMAND_UNSUPPORTED",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3002,
+      "name": "DIAMETER_UNABLE_TO_DELIVER",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3003,
+      "name": "DIAMETER_REALM_NOT_SERVED",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3004,
+      "name": "DIAMETER_TOO_BUSY",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3005,
+      "name": "DIAMETER_LOOP_DETECTED",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3006,
+      "name": "DIAMETER_REDIRECT_INDICATION",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3007,
+      "name": "DIAMETER_APPLICATION_UNSUPPORTED",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3008,
+      "name": "DIAMETER_INVALID_HDR_BITS",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3009,
+      "name": "DIAMETER_INVALID_AVP_BITS",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 3010,
+      "name": "DIAMETER_UNKNOWN_PEER",
+      "category": "Protocol Error",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 4001,
+      "name": "DIAMETER_AUTHENTICATION_REJECTED",
+      "category": "Transient Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 4002,
+      "name": "DIAMETER_OUT_OF_SPACE",
+      "category": "Transient Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 4003,
+      "name": "ELECTION_LOST",
+      "category": "Transient Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5001,
+      "name": "DIAMETER_AVP_UNSUPPORTED",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5002,
+      "name": "DIAMETER_UNKNOWN_SESSION_ID",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5003,
+      "name": "DIAMETER_AUTHORIZATION_REJECTED",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5004,
+      "name": "DIAMETER_INVALID_AVP_VALUE",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5005,
+      "name": "DIAMETER_MISSING_AVP",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5006,
+      "name": "DIAMETER_RESOURCES_EXCEEDED",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5007,
+      "name": "DIAMETER_CONTRADICTING_AVPS",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5008,
+      "name": "DIAMETER_AVP_NOT_ALLOWED",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5009,
+      "name": "DIAMETER_AVP_OCCURS_TOO_MANY_TIMES",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5010,
+      "name": "DIAMETER_NO_COMMON_APPLICATION",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5011,
+      "name": "DIAMETER_UNSUPPORTED_VERSION",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5012,
+      "name": "DIAMETER_UNABLE_TO_COMPLY",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5013,
+      "name": "DIAMETER_INVALID_BIT_IN_HEADER",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5014,
+      "name": "DIAMETER_INVALID_AVP_LENGTH",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5015,
+      "name": "DIAMETER_INVALID_MESSAGE_LENGTH",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5016,
+      "name": "DIAMETER_INVALID_AVP_BIT_COMBO",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    },
+    {
+      "value": 5017,
+      "name": "DIAMETER_NO_COMMON_SECURITY",
+      "category": "Permanent Failure",
+      "source": "RFC 6733 §7.1"
+    }
+  ]
+}

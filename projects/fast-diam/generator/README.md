@@ -5,19 +5,18 @@ extract and the deterministic offline generator for the RFC 6733 Diameter Base P
 
 ## Sources
 
-`sources/s6a-ulr-ula.md` is the reviewed grammar input: all RFC 6733 AVPs (49), all 14 base message types, and the official CCF blocks from 3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 with their transitive AVP/group closure (including Must/May/Should not/Must not flag rules). The enum value catalogue lives in
-`sources/s6a-enumerations.json`: source reference, C++ member name, numeric value and
-original label for every Enumerated AVP. `Day-Of-Week-Mask` is RFC 5777 Unsigned32, not
-an enum. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`.
-Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+`sources/*.md` are the reviewed grammar inputs, split by owning specification: `rfc6733.md` (49 AVPs, 14 messages), `ts29272.md` (S6a ULR/ULA plus its TS 29.272 closure), and dependency sources `rfc7683.md`, `rfc8583.md`, `rfc5777.md`, `ts29229.md`. `sources/s6a-enumerations.json` is the reviewed enum-value catalog (source reference, C++ member, numeric value, original label). Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+
+`sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types. They check application IDs, command codes and AVP code/name/type references.
 
 ## Run
 
 From `projects/fast-diam/`:
 
 ```powershell
-python generator/generate.py          # write fast-diam/{avps,messages}/include/fastdiam/...
+python generator/generate.py          # write fast-diam/fastdiam/...
 python generator/generate.py --check  # fail on drift without writing
+python generator/generate.py --check --strict-registry  # also fail on registry mismatches
 python -m unittest discover -s generator -p "test_*.py"
 ```
 
