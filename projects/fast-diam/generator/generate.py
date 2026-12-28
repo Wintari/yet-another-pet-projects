@@ -538,12 +538,36 @@ def _source_slug(source: str, where: str) -> str:
         return "rfc8583"
     if source.startswith("RFC 5447 "):
         return "rfc5447"
+    if source.startswith("RFC 5777 "):
+        return "rfc5777"
     if source.startswith("RFC 4004 "):
         return "rfc4004"
     if source.startswith("RFC 5778 "):
         return "rfc5778"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
+    if source.startswith("3GPP TS 29.061 "):
+        return "ts29061"
+    if source.startswith("3GPP TS 29.128 "):
+        return "ts29128"
+    if source.startswith("3GPP TS 29.336 "):
+        return "ts29336"
+    if source.startswith("3GPP TS 29.273 "):
+        return "ts29273"
+    if source.startswith("3GPP TS 29.214 "):
+        return "ts29214"
+    if source.startswith("3GPP TS 29.329 "):
+        return "ts29329"
+    if source.startswith("3GPP TS 29.338 "):
+        return "ts29338"
+    if source.startswith("3GPP TS 32.299 "):
+        return "ts32299"
+    if source.startswith("3GPP TS 29.212 "):
+        return "ts29212"
+    if source.startswith("3GPP TS 29.229 "):
+        return "ts29229"
+    if source.startswith("3GPP TS 29.344 "):
+        return "ts29344"
     raise GrammarError(f"{where}: unsupported source for generated layout: {source}")
 
 
