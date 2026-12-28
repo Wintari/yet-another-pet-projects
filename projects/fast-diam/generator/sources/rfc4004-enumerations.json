@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "enums": {
+    "MIP-Algorithm-Type": {
+      "source": "IETF RFC 4004 §9.8",
+      "members": [
+        {
+          "name": "HmacSha1",
+          "value": 2,
+          "label": "HMAC-SHA-1"
+        }
+      ]
+    },
+    "MIP-Replay-Mode": {
+      "source": "IETF RFC 4004 §9.9",
+      "members": [
+        {
+          "name": "None",
+          "value": 1,
+          "label": "None"
+        },
+        {
+          "name": "Timestamps",
+          "value": 2,
+          "label": "Timestamps"
+        },
+        {
+          "name": "Nonces",
+          "value": 3,
+          "label": "Nonces"
+        }
+      ]
+    }
+  }
+}
