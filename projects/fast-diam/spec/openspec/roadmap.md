@@ -81,11 +81,11 @@ TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 
 ## Формат сгенерированных заголовков
 
-Физический include-корень code-репозитория — `include/`; публичный include-путь — `fastdiam/messages/...`.
+Физический include-корень модуля `messages` — `messages/include/`; публичный include-путь — `fastdiam/messages/...`.
 Каталога `generated/include` и отдельного `fastdiam/avps/` больше нет.
 
 ```text
-include/fastdiam/messages/
+messages/include/fastdiam/messages/
   rfc6733/avps.hpp             # RFC 6733 AVP vocabulary; имя источника rfc6733, не base
   ts29272/avps.hpp             # TS 29.272 AVP vocabulary (значения enum уже внутри)
   ts29272/ulr.hpp              # UlrData, Ulr

@@ -596,7 +596,7 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=pathlib.Path,
-        default=here.parent / "fast-diam" / "include",
+        default=here.parent / "fast-diam" / "messages" / "include",
         help="include root for fastdiam/messages/... outputs",
     )
     parser.add_argument(

@@ -19,7 +19,7 @@ typed grammar.
 From `projects/fast-diam/`:
 
 ```powershell
-python generator/generate.py          # write fast-diam/include/fastdiam/messages/...
+python generator/generate.py          # write fast-diam/messages/include/fastdiam/messages/...
 python generator/generate.py --check  # fail on drift without writing
 python -m unittest discover -s generator -p "test_*.py"
 ```
@@ -32,7 +32,7 @@ complete, unique enum-value entries before writing anything.
 
 ## Output
 
-`--out` is the include root (default `fast-diam/include`). Generation writes a deterministic,
+`--out` is the include root (default `fast-diam/messages/include`). Generation writes a deterministic,
 sorted set of headers:
 
 ```text
