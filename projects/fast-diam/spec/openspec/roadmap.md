@@ -81,33 +81,36 @@ TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 
 ## Формат сгенерированных заголовков
 
-Публичный include-корень: `fastdiam/`. Сегмента `generated` в include-пути нет.
+Физический include-корень code-репозитория — `include/`; публичный include-путь — `fastdiam/messages/...`.
+Каталога `generated/include` и отдельного `fastdiam/avps/` больше нет.
 
 ```text
-include/fastdiam/
-  avps/
-    ietf/base.hpp              # RFC 6733 AVP vocabulary
-    3gpp/ts29272.hpp           # TS 29.272 AVP vocabulary
-  messages/
-    3gpp/
-      ts29272/
-        ulr.hpp                # UlrData, Ulr
-        ula.hpp                # UlaData, Ula
+include/fastdiam/messages/
+  rfc6733/avps.hpp             # RFC 6733 AVP vocabulary; имя источника rfc6733, не base
+  ts29272/avps.hpp             # TS 29.272 AVP vocabulary (значения enum уже внутри)
+  ts29272/ulr.hpp              # UlrData, Ulr
+  ts29272/ula.hpp              # UlaData, Ula
 ```
 
-Для следующих TS действует тот же принцип: AVP-словарь — в `fastdiam/avps/<org>/<ts>.hpp`,
-а сообщения — в `fastdiam/messages/<org>/<ts>/<message>.hpp`, по одному command-файлу
-на request/answer. Папка называется по номеру TS/приложению, а не по имени интерфейса:
-S6a и S6d — одно приложение (App-ID 16777251).
+Для следующих TS действует тот же принцип: `messages/<source>/avps.hpp` — AVP-словарь источника,
+`messages/<source>/<message>.hpp` — сообщения, по одному command-файлу на request/answer.
+`<source>` — имя TC/RFC источника: `ts29272`, `rfc6733` и т.п.; для TS-папки имя по номеру TS,
+а не по интерфейсу: S6a и S6d — одно приложение (App-ID 16777251).
 
 - Все сгенерированные типы живут в плоском `namespace fastdiam`; папки не превращаются
   в namespace.
-- AVP (включая enum и Grouped Data) принадлежат общему AVP-словарю и переиспользуются
-  всеми интерфейсами; сообщения принадлежат конкретному приложению.
+- AVP (включая enum и Grouped Data) принадлежат словарю источника и переиспользуются
+  всеми интерфейсами; сообщения принадлежат конкретному приложению/TS.
+- Значения enum берутся из reviewed `generator/sources/s6a-enumerations.json` (source,
+  member name, uint32 value, label); генератор проверяет полноту и уникальность; пустых
+  enum быть не должно.
 - `MessageRegistry` / alias вида `S6aRegistry` не генерируются: registry собирает пользователь.
 - Message-заголовок не включает `core/decode.hpp` и `core/encode.hpp`; только нужные AVP
   и `core/message.hpp`.
-- Generator `--out` задаёт include-корень; `--check` проверяет все ожидаемые файлы и
-  сообщает missing/changed/stale. Вывод детерминирован, один и тот же source даёт
-  один и тот же набор файлов.
+- Generator `--out` задаёт include-корень (по умолчанию `include/`); `--check` проверяет все
+  ожидаемые файлы и сообщает missing/changed/stale. Вывод детерминирован.
 - Имена файлов/папок читаемые, нижним camelCase; без склеенных сокращений вроде `ulrUla`.
+
+Примечание: `Report-Interval` из TS 32.422 зависит от RAT (одно число — разные интервалы).
+Поэтому его члены — нейтральные `Value0`…`Value14`, а комментарий перечисляет значения
+UMTS/LTE/NR. `Day-Of-Week-Mask` — не enum, а Unsigned32 bitmask по RFC 5777 §4.2.4.

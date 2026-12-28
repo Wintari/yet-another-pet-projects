@@ -46,17 +46,63 @@ def make_cross_file_grammar() -> generate.Grammar:
     return generate.Grammar(avps=(leaf, grouped), groups=(grouped_data,), messages=())
 
 
+def _cross_file_parts() -> tuple[generate.AvpSpec, generate.AvpSpec, generate.GroupSpec]:
+    grammar = make_cross_file_grammar()
+    return grammar.avps[0], grammar.avps[1], grammar.groups[0]
+
+
 class GenerateFilesTests(unittest.TestCase):
     def test_cross_file_grouped_dependency_is_included(self) -> None:
         outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        grouped_header = outputs[pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")]
-        self.assertIn("#include <fastdiam/avps/ietf/base.hpp>", grouped_header)
-        self.assertNotIn("#include <fastdiam/avps/3gpp/ts29272.hpp>", grouped_header)
+        grouped_header = outputs[pathlib.Path("fastdiam/messages/ts29272/avps.hpp")]
+        self.assertIn("#include <fastdiam/messages/rfc6733/avps.hpp>", grouped_header)
+        self.assertNotIn("#include <fastdiam/messages/ts29272/avps.hpp>", grouped_header)
 
     def test_same_file_grouped_dependency_is_not_self_included(self) -> None:
         outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        leaf_header = outputs[pathlib.Path("fastdiam/avps/ietf/base.hpp")]
-        self.assertNotIn("#include <fastdiam/avps/ietf/base.hpp>", leaf_header)
+        leaf_header = outputs[pathlib.Path("fastdiam/messages/rfc6733/avps.hpp")]
+        self.assertNotIn("#include <fastdiam/messages/rfc6733/avps.hpp>", leaf_header)
+
+    def test_enumerated_values_are_emitted(self) -> None:
+        leaf, grouped, grouped_data = _cross_file_parts()
+        enum_avp = generate.AvpSpec(
+            name="Test-Enum",
+            code=102,
+            vendor=0,
+            wire_type="Enumerated",
+            must="M",
+            may="",
+            should_not="",
+            must_not="",
+            source="3GPP TS 29.272 V18.6.0 §7.3.1",
+            line=4,
+        )
+        enum = generate.EnumSpec(
+            name="Test-Enum",
+            source="3GPP TS 29.272 V18.6.0 §7.3.1",
+            members=(generate.EnumMemberSpec("One", 1, "ONE"), generate.EnumMemberSpec("Two", 2, "TWO")),
+        )
+        grammar = generate.Grammar(
+            avps=(leaf, grouped, enum_avp),
+            groups=(grouped_data,),
+            messages=(),
+            enumerations=(enum,),
+        )
+        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/messages/ts29272/avps.hpp")]
+        self.assertIn("enum class TestEnumEnum : std::uint32_t", output)
+        self.assertIn("One = 1U, // ONE", output)
+        self.assertIn("Two = 2U, // TWO", output)
+
+    def test_missing_enum_catalog_entry_is_rejected(self) -> None:
+        leaf, grouped, grouped_data = _cross_file_parts()
+        enum_avp = generate.AvpSpec(
+            name="Test-Enum", code=102, vendor=0, wire_type="Enumerated",
+            must="M", may="", should_not="", must_not="",
+            source="3GPP TS 29.272 V18.6.0 §7.3.1", line=4,
+        )
+        grammar = generate.Grammar(avps=(leaf, grouped, enum_avp), groups=(grouped_data,), messages=())
+        with self.assertRaises(generate.GrammarError):
+            generate.generate_files(grammar, "test")
 
 
 if __name__ == "__main__":
