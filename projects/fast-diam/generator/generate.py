@@ -542,6 +542,8 @@ def _source_slug(source: str, where: str) -> str:
         return "rfc5778"
     if source.startswith("RFC 5777 "):
         return "rfc5777"
+    if source.startswith("RFC 4005 "):
+        return "rfc4005"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
     raise GrammarError(f"{where}: unsupported source for generated layout: {source}")
