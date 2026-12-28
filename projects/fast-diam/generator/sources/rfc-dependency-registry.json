@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "IETF RFCs used by TS 29.272",
+  "title": "Diameter dependency codes for TS 29.272",
+  "version": "2026-12-29",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 125,
+      "name": "MIP6-Home-Link-Prefix",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5447 §4.2.4"
+    },
+    {
+      "code": 301,
+      "name": "DRMP",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 7944 §9.1"
+    },
+    {
+      "code": 334,
+      "name": "MIP-Home-Agent-Address",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 4004 §7.4"
+    },
+    {
+      "code": 348,
+      "name": "MIP-Home-Agent-Host",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 4004 §7.11"
+    },
+    {
+      "code": 486,
+      "name": "MIP6-Agent-Info",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5447 §4.2.1"
+    },
+    {
+      "code": 493,
+      "name": "Service-Selection",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 5778 §6.2"
+    },
+    {
+      "code": 561,
+      "name": "Time-Of-Day-Start",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4.2.2"
+    },
+    {
+      "code": 562,
+      "name": "Time-Of-Day-End",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4.2.3"
+    },
+    {
+      "code": 563,
+      "name": "Day-Of-Week-Mask",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4.2.4"
+    },
+    {
+      "code": 621,
+      "name": "OC-Supported-Features",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 7683 §7.1"
+    },
+    {
+      "code": 622,
+      "name": "OC-Feature-Vector",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 7683 §7.2"
+    },
+    {
+      "code": 623,
+      "name": "OC-OLR",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 7683 §7.3"
+    },
+    {
+      "code": 624,
+      "name": "OC-Sequence-Number",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 7683 §7.4"
+    },
+    {
+      "code": 625,
+      "name": "OC-Validity-Duration",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 7683 §7.5"
+    },
+    {
+      "code": 626,
+      "name": "OC-Report-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 7683 §7.6"
+    },
+    {
+      "code": 627,
+      "name": "OC-Reduction-Percentage",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 7683 §7.7"
+    },
+    {
+      "code": 648,
+      "name": "OC-Peer-Algo",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 8581 §7.1.2"
+    },
+    {
+      "code": 649,
+      "name": "SourceID",
+      "dataType": "DiameterIdentity",
+      "vendor": 0,
+      "source": "RFC 8581 §7.3"
+    },
+    {
+      "code": 650,
+      "name": "Load",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 8583 §7.1"
+    },
+    {
+      "code": 651,
+      "name": "Load-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 8583 §7.2"
+    },
+    {
+      "code": 652,
+      "name": "Load-Value",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 8583 §7.3"
+    }
+  ],
+  "resultCodes": []
+}

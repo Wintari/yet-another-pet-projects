@@ -32,8 +32,8 @@ complete, unique enum-value entries before writing anything.
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/rfc6733/avps.hpp              # RFC 6733 AVP vocabulary
-fastdiam/messages/rfc6733/*.hpp             # 14 RFC 6733 messages
+fastdiam/avps/rfc6733.hpp                   # RFC 6733 AVP vocabulary + CerData..AcaData
+fastdiam/messages/base/*.hpp                # fastdiam::base message aliases
 ```
 
 The `avps` module contains one `avps.hpp` per source; the `messages` module contains message

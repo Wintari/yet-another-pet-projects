@@ -72,7 +72,7 @@
 
 #### Scenario: RFC 6733 messages and shared AVPs
 - **WHEN** генератор обрабатывает source RFC 6733
-- **THEN** 14 message-заголовков находятся в `fastdiam/messages/rfc6733/`, AVP — в `fastdiam/avps/rfc6733/avps.hpp`, а типы доступны как `fastdiam::Cer`, `fastdiam::Rar`, `fastdiam::SessionId`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
+- **THEN** 14 message-заголовков находятся в `fastdiam/messages/base/` (namespace `fastdiam::base`), AVP и Data — в `fastdiam/avps/rfc6733.hpp`; типы доступны как `fastdiam::base::Cer`, `fastdiam::base::Rar`, `fastdiam::SessionId`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
 
 #### Scenario: Messages module includes
 - **WHEN** code repository is configured after generation
@@ -107,8 +107,8 @@
 Сгенерированный AVP-заголовок SHALL включать заголовки других сгенерированных файлов, которые определяют AVP, используемые в его `Grouped`-полях (включая транзитивно вложенные `Grouped`). Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
 
 #### Scenario: Grouped AVP references an AVP from another generated header
-- **WHEN** `Grouped` AVP из `fastdiam/avps/ts29272/avps.hpp` содержит поле AVP из `fastdiam/avps/rfc6733/avps.hpp`
-- **THEN** сгенерированный `ts29272/avps.hpp` содержит `#include <fastdiam/avps/rfc6733/avps.hpp>` и не содержит собственный include.
+- **WHEN** `Grouped` AVP из `fastdiam/avps/ts29272.hpp` содержит поле AVP из `fastdiam/avps/rfc6733.hpp`
+- **THEN** сгенерированный `ts29272.hpp` содержит `#include <fastdiam/avps/rfc6733.hpp>` и не содержит собственный include.
 
 #### Scenario: Nested cross-file dependency is included
 - **WHEN** Grouped-поле ссылается на Grouped из другого файла, который ссылается на AVP из третьего файла
