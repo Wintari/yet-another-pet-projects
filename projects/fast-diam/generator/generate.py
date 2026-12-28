@@ -120,8 +120,6 @@ def _parse_field(line: str, line_no: int) -> FieldSpec:
     if {("[", "]"): 1, ("{", "}"): 1, ("<", ">"): 1}.get((opening, closing)) is None:
         raise GrammarError(f"line {line_no}: mismatched CCF brackets: {line.strip()}")
     name = match.group(5)
-    if name == "AVP":
-        raise GrammarError(f"line {line_no}: wildcard AVP rows must not be listed as fields")
     repeated = match.group(1) is not None or match.group(2) is not None
     if repeated:
         low_text = match.group(2) or "0"
@@ -315,7 +313,11 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         if avp.wire_type == "Grouped" and avp.name not in groups:
             raise GrammarError(f"{source_label}:{avp.line}: Grouped AVP has no member definition: {avp.name}")
     for group in grammar.groups:
-        for field in group.fields:
+        for index, field in enumerate(group.fields):
+            if field.name == "AVP":
+                if field.qualifier != "repeated" or index != len(group.fields) - 1:
+                    raise GrammarError(f"{source_label}:{field.line}: wildcard AVP must be the last repeated field")
+                continue
             if field.name not in by_name:
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in group {group.name}")
     seen_keys: dict[tuple[int, int, str], MessageSpec] = {}
@@ -324,7 +326,11 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         if key in seen_keys:
             raise GrammarError(f"{source_label}:{message.line}: duplicate message key {key} (also line {seen_keys[key].line})")
         seen_keys[key] = message
-        for field in message.fields:
+        for index, field in enumerate(message.fields):
+            if field.name == "AVP":
+                if field.qualifier != "repeated" or index != len(message.fields) - 1:
+                    raise GrammarError(f"{source_label}:{field.line}: wildcard AVP must be the last repeated field")
+                continue
             if field.name not in by_name:
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in message {message.name}")
     enumerated_names = {avp.name for avp in avps if avp.wire_type == "Enumerated"}
@@ -402,7 +408,10 @@ def data_name(name: str) -> str:
     return pascal(name) + "Data"
 
 
-def _field_declaration(field: FieldSpec) -> str:
+def _field_declaration(field: FieldSpec, wildcard_name: str = "extraAvps") -> str:
+    if field.name == "AVP":
+        maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
+        return f"Repeated<RawAvp, {field.min_count}U, {maximum}> {wildcard_name};"
     argument = pascal(field.name)
     if field.qualifier == "required":
         return f"Required<{argument}> {camel(field.name)};"
@@ -440,7 +449,7 @@ def _avp_dependencies(field_names: list[str],
                       avps_by_name: dict[str, AvpSpec],
                       groups_by_name: dict[str, GroupSpec],
                       avp_target: dict[str, pathlib.Path]) -> set[pathlib.Path]:
-    pending = list(field_names)
+    pending = [name for name in field_names if name != "AVP"]
     visited: set[str] = set()
     targets: set[pathlib.Path] = set()
     while pending:
@@ -532,7 +541,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 continue
             group = groups[group_name]
             out.extend([f"struct {pascal(group_name)}Data", "{"])
-            out.extend("    " + _field_declaration(field) for field in group.fields)
+            out.extend("    " + _field_declaration(field, "avps") for field in group.fields)
             out.extend(["};", ""])
             must, mask = _flag_arguments(avps[group_name], group_name)
             out.append(
@@ -569,7 +578,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         for message in file_messages:
             out.append(
                 f"using {pascal(message.name)} = "
-                f"Message<{data_name(message.name)}, {message.application_id}U, {message.code}U, MessageType::{message.kind}>;"
+                f"Message<{data_name(message.name)}, ApplicationId<{message.application_id}U>, {message.code}U, MessageType::{message.kind}>;"
             )
             out.append("")
         out.extend(["}", "", "#endif", ""])
