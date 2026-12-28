@@ -639,7 +639,11 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             (avp for avp in file_avps if avp.wire_type not in ("Grouped", "Enumerated")),
             key=lambda a: pascal(a.name),
         )
-        dependencies = _avp_dependencies([avp.name for avp in file_avps], avps, groups, avp_target)
+        data_messages = [m for m in grammar.messages if _message_data_output_path(m) == target]
+        dependency_fields = [avp.name for avp in file_avps]
+        for message in data_messages:
+            dependency_fields.extend(field.name for field in message.fields if field.name != "AVP")
+        dependencies = _avp_dependencies(dependency_fields, avps, groups, avp_target)
         dependencies.discard(target)
         includes = [
             "#include <cstddef>",
@@ -709,18 +713,14 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
         file_entries = sorted(messages_by_target[target], key=lambda entry: pascal(entry[0].name))
         interface = file_entries[0][1].interface
-        dependencies: set[pathlib.Path] = set()
-        for message, _binding in file_entries:
-            dependencies.update(
-                _avp_dependencies([field.name for field in message.fields], avps, groups, avp_target)
-            )
+        data_targets = {_message_data_output_path(message) for message, _binding in file_entries}
         includes = [
             "#include <cstddef>",
             "#include <limits>",
             "",
             "#include <fastdiam/core/message.hpp>",
         ]
-        includes.extend(f"#include <{dependency.as_posix()}>" for dependency in sorted(dependencies, key=lambda value: value.as_posix()))
+        includes.extend(f"#include <{target.as_posix()}>" for target in sorted(data_targets, key=lambda value: value.as_posix()))
         out = _open_generated_file(target, source_label, includes)
         out.append(f"namespace {interface}")
         out.append("{")
