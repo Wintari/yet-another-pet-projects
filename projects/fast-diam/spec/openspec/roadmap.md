@@ -81,14 +81,13 @@ TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 
 ## Формат сгенерированных заголовков
 
-В корне code-репозитория три модуля: `core/`, `avps/`, `messages/` — у каждого свой `include/`.
-Модуль `messages` — сообщения, модуль `avps` — общий AVP-словарь источников.
+В корне code-репозитория одна папка `fastdiam/` — она же build include root; внутри `core/`, `avps/`, `messages/`. Модуль `messages` — сообщения, модуль `avps` — общий AVP-словарь источников; `include/` появляется только в install.
 
 ```text
-avps/include/fastdiam/avps/
+fastdiam/avps/
   rfc6733/avps.hpp             # RFC 6733 AVP vocabulary; имя источника rfc6733, не base
   ts29272/avps.hpp             # TS 29.272 AVP vocabulary (значения enum уже внутри)
-messages/include/fastdiam/messages/
+fastdiam/messages/
   ts29272/ulr.hpp              # UlrData, Ulr
   ts29272/ula.hpp              # UlaData, Ula
 ```
@@ -105,9 +104,8 @@ messages/include/fastdiam/messages/
 - `MessageRegistry` / alias вида `S6aRegistry` не генерируются: registry собирает пользователь.
 - Message-заголовок включает нужные AVP и `core/message.hpp`, не включает `core/decode.hpp` и
   `core/encode.hpp`.
-- Generator: `--out` — messages include root (по умолчанию `messages/include/`),
-  `--avps-out` — AVP include root (по умолчанию `avps/include/`); `--check` проверяет оба
-  корня и сообщает missing/changed/stale. Вывод детерминирован.
+- Generator: `--out` — корень репозитория (по умолчанию `fast-diam`, содержит `fastdiam/`);
+  `--check` проверяет `fastdiam/avps` и `fastdiam/messages` и сообщает missing/changed/stale. Вывод детерминирован.
 - Имена файлов/папок читаемые, нижним camelCase; без склеенных сокращений вроде `ulrUla`.
 
 Примечание: `Report-Interval` из TS 32.422 зависит от RAT (одно число — разные интервалы).

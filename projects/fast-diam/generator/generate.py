@@ -469,9 +469,8 @@ def _message_output_path(message: MessageSpec) -> pathlib.Path:
     raise GrammarError(f"{message.name}: unsupported message source for generated layout: {message.source}")
 
 
-def _output_path(relative: pathlib.Path, out: pathlib.Path, avps_out: pathlib.Path) -> pathlib.Path:
-    root = avps_out if relative.parts[:2] == ("fastdiam", "avps") else out
-    return root / relative
+def _output_path(relative: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
+    return out / relative
 
 
 def _avp_dependencies(field_names: list[str],
@@ -640,14 +639,8 @@ def main() -> int:
     parser.add_argument(
         "--out",
         type=pathlib.Path,
-        default=here.parent / "fast-diam" / "messages" / "include",
-        help="include root for fastdiam/messages/... outputs",
-    )
-    parser.add_argument(
-        "--avps-out",
-        type=pathlib.Path,
-        default=here.parent / "fast-diam" / "avps" / "include",
-        help="include root for fastdiam/avps/... outputs",
+        default=here.parent / "fast-diam",
+        help="repository root for fastdiam/... outputs",
     )
     parser.add_argument(
         "--enumerations",
@@ -664,7 +657,7 @@ def main() -> int:
         except ValueError:
             label = args.source.name
         generated = {
-            relative: _format_cpp(text, _output_path(relative, args.out, args.avps_out))
+            relative: _format_cpp(text, _output_path(relative, args.out))
             for relative, text in generate_files(grammar, label).items()
         }
     except GrammarError as error:
@@ -673,7 +666,7 @@ def main() -> int:
     if args.check:
         differences = 0
         for relative, text in generated.items():
-            path = _output_path(relative, args.out, args.avps_out)
+            path = _output_path(relative, args.out)
             try:
                 current = path.read_text(encoding="utf-8")
             except FileNotFoundError:
@@ -690,10 +683,11 @@ def main() -> int:
                     )
                 )
                 differences += 1
-        expected = {_output_path(relative, args.out, args.avps_out).resolve() for relative in generated}
+        expected = {_output_path(relative, args.out).resolve() for relative in generated}
         actual = {
             path.resolve()
-            for root in (args.out, args.avps_out)
+            for root in (args.out / "fastdiam" / "avps", args.out / "fastdiam" / "messages")
+            if root.exists()
             for path in root.rglob("*.hpp")
             if path.is_file()
         }
@@ -702,13 +696,13 @@ def main() -> int:
             differences += 1
         if differences:
             return 1
-        print(f"up to date: {len(generated)} generated files under {args.avps_out} and {args.out}")
+        print(f"up to date: {len(generated)} generated files under {args.out}")
         return 0
     for relative, text in generated.items():
-        path = _output_path(relative, args.out, args.avps_out)
+        path = _output_path(relative, args.out)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
-    print(f"wrote {len(generated)} generated files under {args.avps_out} and {args.out}")
+    print(f"wrote {len(generated)} generated files under {args.out}")
     return 0
 
 
