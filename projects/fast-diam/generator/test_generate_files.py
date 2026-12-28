@@ -117,5 +117,16 @@ class GenerateFilesTests(unittest.TestCase):
         )
 
 
+    def test_real_source_covers_rfc6733(self) -> None:
+        source = pathlib.Path(__file__).resolve().parent / "sources" / "s6a-ulr-ula.md"
+        grammar = generate.parse_source(source)
+        rfc_avps = [avp for avp in grammar.avps if avp.source.startswith("RFC 6733 ")]
+        rfc_messages = [message for message in grammar.messages if message.source.startswith("RFC 6733 ")]
+        self.assertEqual(len(rfc_avps), 49)
+        self.assertEqual(len(rfc_messages), 14)
+        self.assertEqual(sum(message.application_id is None for message in rfc_messages), 8)
+        self.assertIn("Failed-AVP", {group.name for group in grammar.groups})
+
+
 if __name__ == "__main__":
     unittest.main()
