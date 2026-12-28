@@ -102,9 +102,9 @@
 - **WHEN** один и тот же флаг не встречается в двух колонках
 - **THEN** валидатор грамматики принимает AVP и генерация продолжается.
 
-### Requirement: Generated AVP headers include cross-file Grouped dependencies
+### Requirement: Generated AVP aggregate includes all cross-file dependencies
 
-Сгенерированный AVP-заголовок SHALL включать заголовки других сгенерированных файлов, которые определяют AVP, используемые в его `Grouped`-полях (включая транзитивно вложенные `Grouped`). Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
+Сгенерированный AVP-заголовок SHALL включать заголовки других сгенерированных файлов, которые определяют AVP, используемые в его `Grouped`-полях или в полях message-Data, владельцем которого является этот файл (включая транзитивно вложенные `Grouped`). Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
 
 #### Scenario: Grouped AVP references an AVP from another generated header
 - **WHEN** `Grouped` AVP из `fastdiam/avps/ts29272.hpp` содержит поле AVP из `fastdiam/avps/rfc6733.hpp`
@@ -117,6 +117,10 @@
 #### Scenario: Same-file dependency is not self-included
 - **WHEN** все AVP Grouped-поля определены в том же файле
 - **THEN** собственный заголовок не включается, а остальные include-директивы детерминированно отсортированы.
+
+#### Scenario: Message header includes only its aggregate AVP header
+- **WHEN** message из `fastdiam/messages/s6/idr.hpp` использует AVP из нескольких файлов
+- **THEN** message-заголовок включает только `fastdiam/avps/ts29272.hpp` и `fastdiam/core/message.hpp`, а индивидуальные AVP-заголовки подключаются из aggregate.
 
 ### Requirement: Enumerated AVP values are generated from a reviewed catalog
 
