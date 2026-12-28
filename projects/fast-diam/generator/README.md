@@ -1,15 +1,15 @@
 # fastDiam grammar generator
 
 This directory is outside the fastDiam code repository. It contains the reviewed source
-extract and the deterministic offline generator for the first S6a ULR/ULA slice.
+extract and the deterministic offline generator for the S6a ULR/ULA grammar.
 
 ## Sources
 
 `sources/s6a-ulr-ula.md` is the reviewed grammar input: official CCF blocks from
-3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 and the AVP catalogue from RFC 6733 and the cited 
-TS 29.272 clauses (including AVP Flag rules columns Must/May/Should not/Must not). It is intentionally a narrow first slice: it includes the minimal
-ULR/ULA fields exercised by the first round-trip and their grouped closure. Remaining
-optional fields of the full TS command definition are outside this iteration.
+3GPP TS 29.272 V18.6.0 §7.2.3/§7.2.4 and the full named AVP catalogue from RFC 6733 and
+the cited TS clauses (including AVP Flag rules columns Must/May/Should not/Must not), with
+their transitive grouped closure. The generic `*[AVP]`
+extension and wildcard-only `Failed-AVP` remain outside the typed grammar.
 
 ## Run
 
