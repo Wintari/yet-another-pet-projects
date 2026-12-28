@@ -1,0 +1,609 @@
+{
+  "schema": 1,
+  "enums": {
+    "NAS-Port-Type": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Async",
+          "value": 0,
+          "label": "Async"
+        },
+        {
+          "name": "Sync",
+          "value": 1,
+          "label": "Sync"
+        },
+        {
+          "name": "IsdnSync",
+          "value": 2,
+          "label": "ISDN Sync"
+        },
+        {
+          "name": "IsdnAsyncV120",
+          "value": 3,
+          "label": "ISDN Async V.120"
+        },
+        {
+          "name": "IsdnAsyncV110",
+          "value": 4,
+          "label": "ISDN Async V.110"
+        },
+        {
+          "name": "Virtual",
+          "value": 5,
+          "label": "Virtual"
+        },
+        {
+          "name": "Piafs",
+          "value": 6,
+          "label": "PIAFS"
+        },
+        {
+          "name": "HdlcClearChannel",
+          "value": 7,
+          "label": "HDLC Clear Channel"
+        },
+        {
+          "name": "X25",
+          "value": 8,
+          "label": "X.25"
+        },
+        {
+          "name": "X75",
+          "value": 9,
+          "label": "X.75"
+        },
+        {
+          "name": "G3Fax",
+          "value": 10,
+          "label": "G.3 Fax"
+        },
+        {
+          "name": "Sdsl",
+          "value": 11,
+          "label": "SDSL"
+        },
+        {
+          "name": "AdslCap",
+          "value": 12,
+          "label": "ADSL-CAP"
+        },
+        {
+          "name": "AdslDmt",
+          "value": 13,
+          "label": "ADSL-DMT"
+        },
+        {
+          "name": "Idsl",
+          "value": 14,
+          "label": "IDSL"
+        },
+        {
+          "name": "Ethernet",
+          "value": 15,
+          "label": "Ethernet"
+        },
+        {
+          "name": "Xdsl",
+          "value": 16,
+          "label": "xDSL"
+        },
+        {
+          "name": "Cable",
+          "value": 17,
+          "label": "Cable"
+        },
+        {
+          "name": "WirelessOther",
+          "value": 18,
+          "label": "Wireless - Other"
+        },
+        {
+          "name": "WirelessIeee80211",
+          "value": 19,
+          "label": "Wireless - IEEE 802.11"
+        },
+        {
+          "name": "TokenRing",
+          "value": 20,
+          "label": "Token-Ring"
+        },
+        {
+          "name": "Fddi",
+          "value": 21,
+          "label": "FDDI"
+        },
+        {
+          "name": "WirelessCdma2000",
+          "value": 22,
+          "label": "Wireless - CDMA2000"
+        },
+        {
+          "name": "WirelessUmts",
+          "value": 23,
+          "label": "Wireless - UMTS"
+        },
+        {
+          "name": "Wireless1xEv",
+          "value": 24,
+          "label": "Wireless - 1X-EV"
+        },
+        {
+          "name": "Iapp",
+          "value": 25,
+          "label": "IAPP"
+        }
+      ]
+    },
+    "Prompt": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "NoEcho",
+          "value": 0,
+          "label": "No Echo"
+        },
+        {
+          "name": "Echo",
+          "value": 1,
+          "label": "Echo"
+        }
+      ]
+    },
+    "CHAP-Algorithm": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "ChapWithMd5",
+          "value": 5,
+          "label": "CHAP with MD5"
+        }
+      ]
+    },
+    "Service-Type": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Login",
+          "value": 1,
+          "label": "Login"
+        },
+        {
+          "name": "Framed",
+          "value": 2,
+          "label": "Framed"
+        },
+        {
+          "name": "CallbackLogin",
+          "value": 3,
+          "label": "Callback Login"
+        },
+        {
+          "name": "CallbackFramed",
+          "value": 4,
+          "label": "Callback Framed"
+        },
+        {
+          "name": "Outbound",
+          "value": 5,
+          "label": "Outbound"
+        },
+        {
+          "name": "Administrative",
+          "value": 6,
+          "label": "Administrative"
+        },
+        {
+          "name": "NasPrompt",
+          "value": 7,
+          "label": "NAS Prompt"
+        },
+        {
+          "name": "AuthenticateOnly",
+          "value": 8,
+          "label": "Authenticate Only"
+        },
+        {
+          "name": "CallbackNasPrompt",
+          "value": 9,
+          "label": "Callback NAS Prompt"
+        },
+        {
+          "name": "CallCheck",
+          "value": 10,
+          "label": "Call Check"
+        },
+        {
+          "name": "CallbackAdministrative",
+          "value": 11,
+          "label": "Callback Administrative"
+        },
+        {
+          "name": "Voice",
+          "value": 12,
+          "label": "Voice"
+        },
+        {
+          "name": "Fax",
+          "value": 13,
+          "label": "Fax"
+        },
+        {
+          "name": "ModemRelay",
+          "value": 14,
+          "label": "Modem Relay"
+        },
+        {
+          "name": "IappRegister",
+          "value": 15,
+          "label": "IAPP-Register"
+        },
+        {
+          "name": "IappApCheck",
+          "value": 16,
+          "label": "IAPP-AP-Check"
+        },
+        {
+          "name": "AuthorizeOnly",
+          "value": 17,
+          "label": "Authorize Only"
+        }
+      ]
+    },
+    "Framed-Protocol": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Ppp",
+          "value": 1,
+          "label": "PPP"
+        },
+        {
+          "name": "Slip",
+          "value": 2,
+          "label": "SLIP"
+        },
+        {
+          "name": "Arap",
+          "value": 3,
+          "label": "ARAP"
+        },
+        {
+          "name": "Gandalf",
+          "value": 4,
+          "label": "Gandalf"
+        },
+        {
+          "name": "Xylogics",
+          "value": 5,
+          "label": "Xylogics"
+        },
+        {
+          "name": "X75Synchronous",
+          "value": 6,
+          "label": "X.75 Synchronous"
+        }
+      ]
+    },
+    "Framed-Routing": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "None",
+          "value": 0,
+          "label": "None"
+        },
+        {
+          "name": "SendRoutingPackets",
+          "value": 1,
+          "label": "Send routing packets"
+        },
+        {
+          "name": "ListenForRoutingPackets",
+          "value": 2,
+          "label": "Listen for routing packets"
+        },
+        {
+          "name": "SendAndListen",
+          "value": 3,
+          "label": "Send and Listen"
+        }
+      ]
+    },
+    "Framed-Compression": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "None",
+          "value": 0,
+          "label": "None"
+        },
+        {
+          "name": "VjTcpIpHeaderCompression",
+          "value": 1,
+          "label": "VJ TCP/IP header compression"
+        },
+        {
+          "name": "IpxHeaderCompression",
+          "value": 2,
+          "label": "IPX header compression"
+        },
+        {
+          "name": "StacLzsCompression",
+          "value": 3,
+          "label": "Stac-LZS compression"
+        }
+      ]
+    },
+    "ARAP-Zone-Access": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": []
+    },
+    "Login-Service": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Telnet",
+          "value": 0,
+          "label": "Telnet"
+        },
+        {
+          "name": "Rlogin",
+          "value": 1,
+          "label": "Rlogin"
+        },
+        {
+          "name": "TcpClear",
+          "value": 2,
+          "label": "TCP Clear"
+        },
+        {
+          "name": "Portmaster",
+          "value": 3,
+          "label": "PortMaster"
+        },
+        {
+          "name": "Lat",
+          "value": 4,
+          "label": "LAT"
+        },
+        {
+          "name": "X25Pad",
+          "value": 5,
+          "label": "X25-PAD"
+        },
+        {
+          "name": "X25T3pos",
+          "value": 6,
+          "label": "X25-T3POS"
+        },
+        {
+          "name": "TcpClearQuiet",
+          "value": 8,
+          "label": "TCP Clear Quiet"
+        }
+      ]
+    },
+    "Tunnel-Type": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Pptp",
+          "value": 1,
+          "label": "PPTP"
+        },
+        {
+          "name": "L2f",
+          "value": 2,
+          "label": "L2F"
+        },
+        {
+          "name": "L2tp",
+          "value": 3,
+          "label": "L2TP"
+        },
+        {
+          "name": "Atmp",
+          "value": 4,
+          "label": "ATMP"
+        },
+        {
+          "name": "Vtp",
+          "value": 5,
+          "label": "VTP"
+        },
+        {
+          "name": "IpAuthHeaderTunnelMode",
+          "value": 6,
+          "label": "AH tunnel mode"
+        },
+        {
+          "name": "IpInIpEncapsulation",
+          "value": 7,
+          "label": "IP-in-IP"
+        },
+        {
+          "name": "MinimalIpInIpEncapsulation",
+          "value": 8,
+          "label": "MIN-IP-IP"
+        },
+        {
+          "name": "IpEspTunnelMode",
+          "value": 9,
+          "label": "ESP tunnel mode"
+        },
+        {
+          "name": "Gre",
+          "value": 10,
+          "label": "GRE"
+        },
+        {
+          "name": "Dvs",
+          "value": 11,
+          "label": "DVS"
+        },
+        {
+          "name": "IpInIp",
+          "value": 12,
+          "label": "IP-in-IP Tunneling"
+        },
+        {
+          "name": "Vlan",
+          "value": 13,
+          "label": "VLAN"
+        }
+      ]
+    },
+    "Tunnel-Medium-Type": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Ipv4",
+          "value": 1,
+          "label": "IPv4"
+        },
+        {
+          "name": "Ipv6",
+          "value": 2,
+          "label": "IPv6"
+        },
+        {
+          "name": "Nsap",
+          "value": 3,
+          "label": "NSAP"
+        },
+        {
+          "name": "Hdlc",
+          "value": 4,
+          "label": "HDLC"
+        },
+        {
+          "name": "Bbn1822",
+          "value": 5,
+          "label": "BBN 1822"
+        },
+        {
+          "name": "Ieee802",
+          "value": 6,
+          "label": "802"
+        },
+        {
+          "name": "E163",
+          "value": 7,
+          "label": "E.163"
+        },
+        {
+          "name": "E164",
+          "value": 8,
+          "label": "E.164"
+        },
+        {
+          "name": "F69",
+          "value": 9,
+          "label": "F.69"
+        },
+        {
+          "name": "X121",
+          "value": 10,
+          "label": "X.121"
+        },
+        {
+          "name": "Ipx",
+          "value": 11,
+          "label": "IPX"
+        },
+        {
+          "name": "Appletalk",
+          "value": 12,
+          "label": "Appletalk"
+        },
+        {
+          "name": "DecnetIv",
+          "value": 13,
+          "label": "Decnet IV"
+        },
+        {
+          "name": "BanyanVines",
+          "value": 14,
+          "label": "Banyan Vines"
+        },
+        {
+          "name": "E164NsapSubaddress",
+          "value": 15,
+          "label": "E.164 with NSAP format subaddress"
+        }
+      ]
+    },
+    "Acct-Authentic": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Radius",
+          "value": 1,
+          "label": "RADIUS"
+        },
+        {
+          "name": "Local",
+          "value": 2,
+          "label": "Local"
+        },
+        {
+          "name": "Remote",
+          "value": 3,
+          "label": "Remote"
+        },
+        {
+          "name": "Diameter",
+          "value": 4,
+          "label": "Diameter"
+        }
+      ]
+    },
+    "Accounting-Auth-Method": {
+      "source": "IETF RFC 4005 §4-8",
+      "members": [
+        {
+          "name": "Pap",
+          "value": 1,
+          "label": "PAP"
+        },
+        {
+          "name": "Chap",
+          "value": 2,
+          "label": "CHAP"
+        },
+        {
+          "name": "MsChap1",
+          "value": 3,
+          "label": "MS-CHAP-1"
+        },
+        {
+          "name": "MsChap2",
+          "value": 4,
+          "label": "MS-CHAP-2"
+        },
+        {
+          "name": "Eap",
+          "value": 5,
+          "label": "EAP"
+        },
+        {
+          "name": "None",
+          "value": 7,
+          "label": "None"
+        }
+      ]
+    },
+    "Origin-AAA-Protocol": {
+      "source": "IETF RFC 4005 §9.3.6",
+      "members": [
+        {
+          "name": "Radius",
+          "value": 1,
+          "label": "RADIUS"
+        }
+      ]
+    }
+  }
+}

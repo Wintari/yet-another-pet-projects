@@ -101,6 +101,7 @@ PRIMITIVE_TYPES = {
     "DiameterIdentity": "DiameterIdentity",
     "DiameterURI": "DiameterURI",
     "IPFilterRule": "IPFilterRule",
+    "QoSFilterRule": "QoSFilterRule",
     "Address": "Address",
     "Time": "Time",
 }
