@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "enums": {
+    "OC-Report-Type": {
+      "source": "IETF RFC 7683 §7.6; IETF RFC 8581 §7.2.1",
+      "members": [
+        {
+          "name": "HostReport",
+          "value": 0,
+          "label": "HOST_REPORT"
+        },
+        {
+          "name": "RealmReport",
+          "value": 1,
+          "label": "REALM_REPORT"
+        },
+        {
+          "name": "PeerReport",
+          "value": 2,
+          "label": "PEER_REPORT"
+        }
+      ]
+    },
+    "Load-Type": {
+      "source": "IETF RFC 8583 §7.2",
+      "members": [
+        {
+          "name": "Host",
+          "value": 0,
+          "label": "HOST"
+        },
+        {
+          "name": "Peer",
+          "value": 1,
+          "label": "PEER"
+        }
+      ]
+    }
+  }
+}
