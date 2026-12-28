@@ -29,9 +29,8 @@ complete, unique enum-value entries before writing anything.
 
 ## Output
 
-`--out` is the messages include root (default `fast-diam/messages/include`); `--avps-out` is the
-AVP include root (default `fast-diam/avps/include`). Generation writes a deterministic, sorted
-set of headers:
+`--out` is the repository root that contains `fastdiam/` (default `fast-diam`). Generation
+writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
 fastdiam/avps/rfc6733/avps.hpp             # RFC 6733 AVP vocabulary
