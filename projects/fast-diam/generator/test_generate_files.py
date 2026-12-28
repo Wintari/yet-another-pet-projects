@@ -118,14 +118,30 @@ class GenerateFilesTests(unittest.TestCase):
 
 
     def test_real_source_covers_rfc6733(self) -> None:
-        source = pathlib.Path(__file__).resolve().parent / "sources" / "s6a-ulr-ula.md"
-        grammar = generate.parse_source(source)
+        sources = sorted((pathlib.Path(__file__).resolve().parent / "sources").glob("*.md"))
+        grammar = generate.combine_grammars([generate.parse_source(path) for path in sources])
         rfc_avps = [avp for avp in grammar.avps if avp.source.startswith("RFC 6733 ")]
         rfc_messages = [message for message in grammar.messages if message.source.startswith("RFC 6733 ")]
         self.assertEqual(len(rfc_avps), 49)
         self.assertEqual(len(rfc_messages), 14)
         self.assertEqual(sum(message.application_id is None for message in rfc_messages), 8)
         self.assertIn("Failed-AVP", {group.name for group in grammar.groups})
+
+
+    def test_rfc6733_registry_fully_covers_grammar(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.parse_source(base / "rfc6733.md")
+        registries = generate.load_registries([base / "rfc6733-registry.json"])
+        self.assertEqual(generate.registry_issues(grammar, registries), [])
+
+    def test_registry_detects_mismatched_name(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.parse_source(base / "rfc6733.md")
+        registries = generate.load_registries([base / "rfc6733-registry.json"])
+        broken = generate.dataclasses.replace(grammar.avps[0], name="Wrong-Name")
+        grammar = generate.dataclasses.replace(grammar, avps=(broken, *grammar.avps[1:]))
+        issues = generate.registry_issues(grammar, registries)
+        self.assertTrue(any(issue.startswith("Wrong-Name: registry says ") for issue in issues))
 
 
 if __name__ == "__main__":

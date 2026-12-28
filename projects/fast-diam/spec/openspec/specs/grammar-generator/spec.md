@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Описывает вход генератора из официальных грамматик Diameter, проверку словаря, детерминированную генерацию C++-типов и фиксацию первого среза S6a ULR/ULA.
+Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. В Phase 0 покрыт RFC 6733; TS 29.272 и остальные TS запланированы на Phase 1.
 
 ## Requirements
 
@@ -66,29 +66,13 @@
 - **WHEN** генерация выполнена успешно
 - **THEN** исходные данные остаются в контейнере, а C++-результат лежит в fastDiam и участвует в сборке
 
-### Requirement: First vertical slice is S6a ULR/ULA
-
-Грамматика S6a Update-Location SHALL покрывать полный именованный набор ULR/ULA из TS 29.272 V18.6.0 и транзитивное замыкание AVP Grouped, необходимых для этих полей. Legacy-поля старых версий спецификации SHALL NOT входить в strict-схему. Принятие SHALL включать типизированный round-trip новых top-level и вложенных полей и реалистичные ~900-байтные ULR/ULA fixtures.
-
-#### Scenario: ULR/ULA round-trip
-- **WHEN** референсный ULR или ULA декодирован и закодирован обратно
-- **THEN** повторный decode даёт эквивалентные значения полей
-
-#### Scenario: Full named field closure
-- **WHEN** сгенерированы UlrData, UlaData и SubscriptionDataData
-- **THEN** новые top-level и вложенные Subscription-Data поля доступны в round-trip test, а полный именованный набор содержит 29/18/49 полей соответственно
-
-#### Scenario: Slice acceptance checks
-- **WHEN** срез заявлен готовым
-- **THEN** ctest, clang-format, clang-tidy и cppcheck зелёные, а локальный benchmark выполнен вне репозитория на ~900-байтных ULR/ULA fixtures без legacy-полей
-
 ### Requirement: Generated header layout and flat namespace
 
 Генератор SHALL писать AVP-заголовки в `fastdiam/avps/<source>/avps.hpp`, message-заголовки — в `fastdiam/messages/<source>/<message>.hpp`; ядро уже лежит в `fastdiam/core/`. `fastdiam/` в корне репозитория — единственный build include root, без модульных `*/include`. Публичные include-пути — `<fastdiam/avps/...>` и `<fastdiam/messages/...>`. CMake SHALL иметь BUILD_INTERFACE = корень репозитория, INSTALL_INTERFACE = ${CMAKE_INSTALL_INCLUDEDIR} и install SHALL раскладывать заголовки в `include/fastdiam/`. Все типы SHALL оставаться в плоском `namespace fastdiam`.
 
-#### Scenario: S6a/S6d messages and shared AVPs
-- **WHEN** генератор обрабатывает текущий срез TS 29.272
-- **THEN** ULR и ULA находятся в `fastdiam/messages/ts29272/ulr.hpp` и `.../ula.hpp`, RFC-AVP — в `fastdiam/avps/rfc6733/avps.hpp`, TS-AVP — в `fastdiam/avps/ts29272/avps.hpp`, а типы доступны как `fastdiam::Ulr`, `fastdiam::Ula`, `fastdiam::SessionId`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
+#### Scenario: RFC 6733 messages and shared AVPs
+- **WHEN** генератор обрабатывает source RFC 6733
+- **THEN** 14 message-заголовков находятся в `fastdiam/messages/rfc6733/`, AVP — в `fastdiam/avps/rfc6733/avps.hpp`, а типы доступны как `fastdiam::Cer`, `fastdiam::Rar`, `fastdiam::SessionId`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
 
 #### Scenario: Messages module includes
 - **WHEN** code repository is configured after generation
@@ -96,7 +80,7 @@
 
 #### Scenario: Registry is user-composed
 - **WHEN** сгенерированные сообщения используются с `decode`
-- **THEN** генератор не выпускает `S6aRegistry`, а пользователь собирает `MessageRegistry<Ula, Ulr>` сам.
+- **THEN** генератор не выпускает registry alias, а пользователь собирает `MessageRegistry<Cer, Cea, ...>` сам.
 
 #### Scenario: Deterministic multi-file check
 - **WHEN** запущен `--check` и хотя бы один ожидаемый файл отсутствует, отличается или появился лишний сгенерированный заголовок
@@ -136,19 +120,11 @@
 
 ### Requirement: Enumerated AVP values are generated from a reviewed catalog
 
-Каждый Enumerated AVP SHALL получать все значения из `generator/sources/s6a-enumerations.json`; пустой `enum class` SHALL NOT генерироваться. Каталог SHALL задавать source, имя, uint32-value и label каждого члена; генератор SHALL проверять полноту AVP, уникальность имён и значений до записи.
+Каждый Enumerated AVP SHALL получать все значения из reviewed enum-каталога `generator/sources/*-enumerations.json` (в Phase 0 — `rfc6733-enumerations.json`); пустой `enum class` SHALL NOT генерироваться. Каталог SHALL задавать source, имя, uint32-value и label каждого члена; генератор SHALL проверять полноту AVP, уникальность имён и значений до записи.
 
 #### Scenario: Auth-Session-State values
 - **WHEN** сгенерирован `AuthSessionStateEnum`
 - **THEN** он содержит `StateMaintained = 0` и `NoStateMaintained = 1`.
-
-#### Scenario: Delegated RAT-Type values
-- **WHEN** сгенерирован `RatTypeEnum` по TS 29.212
-- **THEN** он содержит все 37 значения, включая `Eutran = 1004`, `EutranNbIot = 1005`, `Nr = 1006` и `Ehrpd = 2003`.
-
-#### Scenario: Context-dependent Report-Interval
-- **WHEN** сгенерирован `ReportIntervalEnum`
-- **THEN** он содержит `Value0 = 0`…`Value14 = 14`, а комментарий `Value0` указывает `UMTS 250 ms; LTE/NR 120 ms`.
 
 #### Scenario: Missing catalog entry blocks generation
 - **WHEN** Enumerated AVP отсутствует в каталоге или каталог содержит лишний/некорректный AVP
@@ -201,3 +177,43 @@ Message с CCF-заголовком без числового Application-ID SHA
 #### Scenario: Class keyword becomes classAvp
 - **WHEN** сообщение содержит AVP Class
 - **THEN** сгенерированное поле называется classAvp и компилируется как C++20
+
+### Requirement: Reference code registries
+
+Генератор SHALL читать `sources/*-registry.json` как отдельный validation-layer: schema 1, `applicationIds`, `commandCodes`, `avpCodes` (`code`, `vendor`, `name`, `dataType`) и result codes. Реестр SHALL NOT добавлять AVP/message в grammar и SHALL NOT генерировать C++ типы.
+
+#### Scenario: Registry entries do not become generated types
+- **WHEN** в TS 29.230 registry есть AVP, не используемый ни одной grammar
+- **THEN** генератор не создаёт для него C++ тип
+
+#### Scenario: Registry lookup is keyed by vendor and code
+- **WHEN** AVP имеет vendor 0 и code 263
+- **THEN** validator ищет запись по паре (0, 263), не смешивая vendor-0 и vendor-10415 namespace
+
+### Requirement: Registry validation severity
+
+`registry_issues` SHALL сообщать о неизвестном (vendor, code), name/dataType-mismatch, неизвестном Application-ID или command code. По умолчанию это warnings; `--strict-registry` SHALL завершать генератор `GrammarError` до записи файлов. Неиспользуемые записи реестра SHALL быть допустимы.
+
+#### Scenario: Missing or mismatched registry row is a warning
+- **WHEN** grammar содержит AVP, отсутствующий в реестре или с другим name/type
+- **THEN** обычный запуск печатает `registry warning` и продолжает генерацию
+
+#### Scenario: Strict registry mode blocks generation
+- **WHEN** при `--strict-registry` найдено хотя бы одно расхождение
+- **THEN** генератор не пишет headers и завершается ошибкой
+
+#### Scenario: RFC 6733 registry is clean
+- **WHEN** проверяется RFC 6733 grammar против `rfc6733-registry.json`
+- **THEN** `registry_issues` возвращает пустой список
+
+### Requirement: Multi-source grammar loading
+
+Генератор SHALL по умолчанию загружать все `sources/*.md` и объединять их в одну `Grammar`. `--source` SHALL быть repeatable; структурные duplicate checks SHALL быть глобальными. Enum-каталоги и registry-файлы SHALL также загружаться по glob `*-enumerations.json`/`*-registry.json`.
+
+#### Scenario: Default load uses all reviewed source files
+- **WHEN** запущен генератор без `--source`
+- **THEN** он читает все `sources/*.md` и склеивает AVP, groups и messages
+
+#### Scenario: Duplicate across source files is rejected
+- **WHEN** два source-файла объявляют один AVP code/vendor или имя
+- **THEN** структурная validation сообщает GrammarError до записи

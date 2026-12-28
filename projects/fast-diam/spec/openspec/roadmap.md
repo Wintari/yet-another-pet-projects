@@ -76,8 +76,7 @@ Sc (TS 29.330); Sh (TS 29.328/29.329) после Cx; TS 29.344 до TS 29.345/29
 TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 реализуются вместе.
 
-Текущее состояние: реализован только узкий срез TS 29.272 — ULR/ULA (команда 316);
-полное покрытие TS 29.272 начинается с этого плана.
+Текущее состояние: Phase 0 — RFC 6733 (49 AVP, 14 сообщений) и реестры RFC 6733/TS 29.230 разнесены по source-файлам. TS 29.272 (S6a) и его зависимости удалены из Phase 0 и возвращаются в Phase 1.
 
 ## Формат сгенерированных заголовков
 
@@ -86,22 +85,18 @@ TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
 ```text
 fastdiam/avps/
   rfc6733/avps.hpp             # RFC 6733 AVP vocabulary; имя источника rfc6733, не base
-  ts29272/avps.hpp             # TS 29.272 AVP vocabulary (значения enum уже внутри)
 fastdiam/messages/
-  ts29272/ulr.hpp              # UlrData, Ulr
-  ts29272/ula.hpp              # UlaData, Ula
+  rfc6733/*.hpp                # 14 RFC 6733 сообщений
 ```
 
 Публичные include-пути: `fastdiam/avps/<source>/avps.hpp` и `fastdiam/messages/<source>/<message>.hpp`.
-Для следующих TS действует тот же принцип; source — имя TS/RFC источника (`ts29272`, `rfc6733`).
-Для TS-папки имя по номеру TS, а не по интерфейсу: S6a и S6d — одно приложение (App-ID 16777251).
+Для следующих TS действует тот же принцип; source — имя TS/RFC источника (например, `rfc6733`). В Phase 1 папка TS будет именоваться по номеру TS, а не по интерфейсу.
 
 - Все сгенерированные типы живут в плоском `namespace fastdiam`; папки не превращаются в namespace.
 - AVP (включая enum и Grouped Data) принадлежат словарю источника в `avps/` и
   переиспользуются всеми интерфейсами; сообщения принадлежат приложению/TS в `messages/`.
-- Значения enum берутся из reviewed `generator/sources/s6a-enumerations.json` (source,
-  member name, uint32 value, label); генератор проверяет полноту и уникальность; пустых enum нет.
-- `MessageRegistry` / alias вида `S6aRegistry` не генерируются: registry собирает пользователь.
+- Значения enum берутся из reviewed `generator/sources/*-enumerations.json` (в Phase 0 — `rfc6733-enumerations.json`); генератор проверяет полноту и уникальность; пустых enum нет.
+- Registry alias не генерируется: `MessageRegistry<...>` собирает пользователь.
 - Message-заголовок включает нужные AVP и `core/message.hpp`, не включает `core/decode.hpp` и
   `core/encode.hpp`.
 - Generator: `--out` — корень репозитория (по умолчанию `fast-diam`, содержит `fastdiam/`);
