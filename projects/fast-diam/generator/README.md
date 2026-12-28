@@ -1,13 +1,13 @@
 # fastDiam grammar generator
 
 This directory is outside the fastDiam code repository. It contains the reviewed source
-extract and the deterministic offline generator for the RFC 6733 Diameter Base Protocol and S6a ULR/ULA grammar.
+extract and the deterministic offline generator for the RFC 6733 Diameter Base Protocol grammar.
 
 ## Sources
 
-`sources/*.md` are the reviewed grammar inputs, split by owning specification: `rfc6733.md` (49 AVPs, 14 messages), `ts29272.md` (S6a ULR/ULA plus its TS 29.272 closure), and dependency sources `rfc7683.md`, `rfc8583.md`, `rfc5777.md`, `ts29229.md`. `sources/s6a-enumerations.json` is the reviewed enum-value catalog (source reference, C++ member, numeric value, original label). Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+`sources/*.md` a`sources/rfc6733.md` is the reviewed grammar input: all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags. `sources/rfc6733-enumerations.json` is the reviewed enum catalog for those AVPs. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
 
-`sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types. They check application IDs, command codes and AVP code/name/type references.
+`sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types.
 
 ## Run
 
@@ -32,17 +32,14 @@ complete, unique enum-value entries before writing anything.
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/rfc6733/avps.hpp             # RFC 6733 AVP vocabulary
-fastdiam/avps/ts29272/avps.hpp             # TS 29.272 AVP vocabulary, enums with values
-fastdiam/messages/ts29272/ulr.hpp              # UlrData, Ulr
-fastdiam/messages/ts29272/ula.hpp              # UlaData, Ula
+fastdiam/avps/rfc6733/avps.hpp              # RFC 6733 AVP vocabulary
+fastdiam/messages/rfc6733/*.hpp             # 14 RFC 6733 messages
 ```
 
 The `avps` module contains one `avps.hpp` per source; the `messages` module contains message
 headers per source. All generated types live in the flat
 `namespace fastdiam`; directories are file layout only. The generator does not emit a
-registry alias: user code composes it, e.g. `using S6aRegistry =
-fastdiam::MessageRegistry<fastdiam::Ula, fastdiam::Ulr>;`. Message headers include only the
+registry alias: user code composes it. Message headers include only the
 AVP vocabulary they need and `fastdiam/core/message.hpp`; they do not include `decode.hpp`
 or `encode.hpp`.
 

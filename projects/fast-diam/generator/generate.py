@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the narrow S6a ULR/ULA C++ model from reviewed CCF/AVP sources."""
+"""Generate the RFC 6733 Diameter Base Protocol C++ model from reviewed CCF/AVP sources."""
 
 from __future__ import annotations
 
