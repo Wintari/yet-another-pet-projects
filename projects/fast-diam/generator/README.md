@@ -40,8 +40,8 @@ The `avps` module contains one `avps.hpp` per source; the `messages` module cont
 headers per source. All generated types live in the flat
 `namespace fastdiam`; directories are file layout only. The generator does not emit a
 registry alias: user code composes it. Message headers include the source TS aggregate AVP header (`fastdiam/avps/<source>.hpp`)
-and `fastdiam/core/message.hpp`; the aggregate carries dependencies used by its
-message fields. Message headers do not include `decode.hpp` or `encode.hpp`.
+and `fastdiam/core/message.hpp`; the aggregate carries the direct dependencies
+used by its message fields. Nested dependencies come through their own includes. Message headers do not include `decode.hpp` or `encode.hpp`.
 
 Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) become `Repeated<RawAvp>`: `extraAvps` in messages, `avps` in groups. `RawAvp` stores code/vendor/flags/value without interpreting the value.
 
