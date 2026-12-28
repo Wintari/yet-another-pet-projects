@@ -528,6 +528,8 @@ def _header_guard(relative: pathlib.Path) -> str:
 def _source_slug(source: str, where: str) -> str:
     if source.startswith("RFC 6733 "):
         return "rfc6733"
+    if source.startswith("RFC 7944 "):
+        return "rfc7944"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
     raise GrammarError(f"{where}: unsupported source for generated layout: {source}")

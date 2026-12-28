@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "enums": {
+    "DRMP": {
+      "source": "IETF RFC 7944 §9.1",
+      "members": [
+        {
+          "name": "Priority15",
+          "value": 15,
+          "label": "PRIORITY_15"
+        },
+        {
+          "name": "Priority14",
+          "value": 14,
+          "label": "PRIORITY_14"
+        },
+        {
+          "name": "Priority13",
+          "value": 13,
+          "label": "PRIORITY_13"
+        },
+        {
+          "name": "Priority12",
+          "value": 12,
+          "label": "PRIORITY_12"
+        },
+        {
+          "name": "Priority11",
+          "value": 11,
+          "label": "PRIORITY_11"
+        },
+        {
+          "name": "Priority10",
+          "value": 10,
+          "label": "PRIORITY_10"
+        },
+        {
+          "name": "Priority9",
+          "value": 9,
+          "label": "PRIORITY_9"
+        },
+        {
+          "name": "Priority8",
+          "value": 8,
+          "label": "PRIORITY_8"
+        },
+        {
+          "name": "Priority7",
+          "value": 7,
+          "label": "PRIORITY_7"
+        },
+        {
+          "name": "Priority6",
+          "value": 6,
+          "label": "PRIORITY_6"
+        },
+        {
+          "name": "Priority5",
+          "value": 5,
+          "label": "PRIORITY_5"
+        },
+        {
+          "name": "Priority4",
+          "value": 4,
+          "label": "PRIORITY_4"
+        },
+        {
+          "name": "Priority3",
+          "value": 3,
+          "label": "PRIORITY_3"
+        },
+        {
+          "name": "Priority2",
+          "value": 2,
+          "label": "PRIORITY_2"
+        },
+        {
+          "name": "Priority1",
+          "value": 1,
+          "label": "PRIORITY_1"
+        },
+        {
+          "name": "Priority0",
+          "value": 0,
+          "label": "PRIORITY_0"
+        }
+      ]
+    }
+  }
+}
