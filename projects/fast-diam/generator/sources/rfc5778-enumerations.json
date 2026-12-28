@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "enums": {
+    "MIP6-Auth-Mode": {
+      "source": "IETF RFC 5778 §6.20",
+      "members": [
+        {
+          "name": "Mip6AuthMnAaa",
+          "value": 1,
+          "label": "MIP6_AUTH_MN_AAA"
+        }
+      ]
+    }
+  }
+}
