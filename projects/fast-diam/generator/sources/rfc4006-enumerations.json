@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "enums": {
+    "Subscription-Id-Type": {
+      "source": "IETF RFC 4006 §8.47",
+      "members": [
+        {
+          "name": "EndUserE164",
+          "value": 0,
+          "label": "END_USER_E164"
+        },
+        {
+          "name": "EndUserImsi",
+          "value": 1,
+          "label": "END_USER_IMSI"
+        },
+        {
+          "name": "EndUserSipUri",
+          "value": 2,
+          "label": "END_USER_SIP_URI"
+        },
+        {
+          "name": "EndUserNai",
+          "value": 3,
+          "label": "END_USER_NAI"
+        },
+        {
+          "name": "EndUserPrivate",
+          "value": 4,
+          "label": "END_USER_PRIVATE"
+        }
+      ]
+    }
+  }
+}

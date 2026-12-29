@@ -7087,7 +7087,7 @@
     {
       "code": 2812,
       "name": "User-Location-Info-Time",
-      "dataType": "Grouped",
+      "dataType": "Time",
       "vendor": 10415
     },
     {
