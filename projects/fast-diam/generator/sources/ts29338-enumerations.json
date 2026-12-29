@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "enums": {
+    "SM-Enumerated-Delivery-Failure-Cause": {
+      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.6",
+      "members": [
+        {
+          "name": "MemoryCapacityExceeded",
+          "value": 0,
+          "label": "MEMORY_CAPACITY_EXCEEDED"
+        },
+        {
+          "name": "EquipmentProtocolError",
+          "value": 1,
+          "label": "EQUIPMENT_PROTOCOL_ERROR"
+        },
+        {
+          "name": "EquipmentNotSmEquipped",
+          "value": 2,
+          "label": "EQUIPMENT_NOT_SM-EQUIPPED"
+        },
+        {
+          "name": "UnknownServiceCentre",
+          "value": 3,
+          "label": "UNKNOWN_SERVICE_CENTRE"
+        },
+        {
+          "name": "ScCongestion",
+          "value": 4,
+          "label": "SC-CONGESTION"
+        },
+        {
+          "name": "InvalidSmeAddress",
+          "value": 5,
+          "label": "INVALID_SME-ADDRESS"
+        },
+        {
+          "name": "UserNotScUser",
+          "value": 6,
+          "label": "USER_NOT_SC-USER"
+        }
+      ]
+    },
+    "SM-RP-MTI": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.2",
+      "members": [
+        {
+          "name": "SmDeliver",
+          "value": 0,
+          "label": "SM_DELIVER"
+        },
+        {
+          "name": "SmStatusReport",
+          "value": 1,
+          "label": "SM_STATUS_REPORT"
+        }
+      ]
+    },
+    "SM-Delivery-Not-Intended": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.5",
+      "members": [
+        {
+          "name": "OnlyImsiRequested",
+          "value": 0,
+          "label": "ONLY_IMSI_REQUESTED"
+        },
+        {
+          "name": "OnlyMccMncRequested",
+          "value": 1,
+          "label": "ONLY_MCC_MNC_REQUESTED"
+        }
+      ]
+    },
+    "SM-Delivery-Cause": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.19",
+      "members": [
+        {
+          "name": "UeMemoryCapacityExceeded",
+          "value": 0,
+          "label": "UE_MEMORY_CAPACITY_EXCEEDED"
+        },
+        {
+          "name": "AbsentUser",
+          "value": 1,
+          "label": "ABSENT_USER"
+        },
+        {
+          "name": "SuccessfulTransfer",
+          "value": 2,
+          "label": "SUCCESSFUL_TRANSFER"
+        }
+      ]
+    },
+    "SMSF-3GPP-SBI-Support-Indicator": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.37",
+      "members": [
+        {
+          "name": "NotSupportSbi",
+          "value": 0,
+          "label": "NOT_SUPPORT_SBI"
+        },
+        {
+          "name": "SupportSbi",
+          "value": 1,
+          "label": "SUPPORT_SBI"
+        }
+      ]
+    },
+    "SMSF-Non-3GPP-SBI-Support-Indicator": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.38",
+      "members": [
+        {
+          "name": "NotSupportSbi",
+          "value": 0,
+          "label": "NOT_SUPPORT_SBI"
+        },
+        {
+          "name": "SupportSbi",
+          "value": 1,
+          "label": "SUPPORT_SBI"
+        }
+      ]
+    },
+    "IP-SM-GW-SBI-Support-Indicator": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.39",
+      "members": [
+        {
+          "name": "NotSupportSbi",
+          "value": 0,
+          "label": "NOT_SUPPORT_SBI"
+        },
+        {
+          "name": "SupportSbi",
+          "value": 1,
+          "label": "SUPPORT_SBI"
+        }
+      ]
+    }
+  }
+}

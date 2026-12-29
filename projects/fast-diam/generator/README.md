@@ -44,6 +44,8 @@ fastdiam/messages/3gpp/cx/*.hpp          # TS 29.229 Cx/Px message aliases
 fastdiam/messages/3gpp/sh/*.hpp          # TS 29.329 Sh message aliases
 fastdiam/messages/3gpp/s6m/*.hpp         # TS 29.336 S6m/S6n message aliases
 fastdiam/messages/3gpp/s6t/*.hpp         # TS 29.336 S6t message aliases
+fastdiam/messages/3gpp/s6c/*.hpp         # TS 29.338 S6c message aliases
+fastdiam/messages/3gpp/sgd/*.hpp         # TS 29.338 SGd/Gdd message aliases
 ```
 
 The `avps` module contains one `<source>.hpp` per source; the `messages` module contains message
