@@ -47,7 +47,7 @@ multiple families -> `avps/common.hpp` (base). AVPs outside any message are repo
 remains provenance metadata only.
 
 A per-message AVP header is generated for every message header, even when the message has no
-local AVPs: it then only composes the app-common header. Includes go from message header to
+local AVPs: it then only composes the app-common header without a namespace block or core/standard includes.
 its per-message AVP header to app common to domain common to base common. A message header is thin: it
 defines only message Data and the message alias, and includes `fastdiam/core/message.hpp` plus
 its per-message AVP header.
