@@ -2060,7 +2060,8 @@
       "code": 702,
       "name": "User-Data",
       "dataType": "OctetString",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": ["Sh-User-Data"]
     },
     {
       "code": 703,

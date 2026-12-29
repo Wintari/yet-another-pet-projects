@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "enums": {
+    "Data-Reference": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.4",
+      "members": [
+        {
+          "name": "RepositoryData",
+          "value": 0,
+          "label": "RepositoryData"
+        },
+        {
+          "name": "ImsPublicIdentity",
+          "value": 10,
+          "label": "IMSPublicIdentity"
+        },
+        {
+          "name": "ImsUserState",
+          "value": 11,
+          "label": "IMSUserState"
+        },
+        {
+          "name": "SCscfName",
+          "value": 12,
+          "label": "S-CSCFName"
+        },
+        {
+          "name": "InitialFilterCriteria",
+          "value": 13,
+          "label": "InitialFilterCriteria"
+        },
+        {
+          "name": "LocationInformation",
+          "value": 14,
+          "label": "LocationInformation"
+        },
+        {
+          "name": "UserState",
+          "value": 15,
+          "label": "UserState"
+        },
+        {
+          "name": "ChargingInformation",
+          "value": 16,
+          "label": "ChargingInformation"
+        },
+        {
+          "name": "Msisdn",
+          "value": 17,
+          "label": "MSISDN"
+        },
+        {
+          "name": "PsiActivation",
+          "value": 18,
+          "label": "PSIActivation"
+        },
+        {
+          "name": "Dsai",
+          "value": 19,
+          "label": "DSAI"
+        },
+        {
+          "name": "ServiceLevelTraceInfo",
+          "value": 21,
+          "label": "ServiceLevelTraceInfo"
+        },
+        {
+          "name": "IpAddressSecureBindingInformation",
+          "value": 22,
+          "label": "IPAddressSecureBindingInformation"
+        },
+        {
+          "name": "ServicePriorityLevel",
+          "value": 23,
+          "label": "ServicePriorityLevel"
+        },
+        {
+          "name": "SmsRegistrationInfo",
+          "value": 24,
+          "label": "SMSRegistrationInfo"
+        },
+        {
+          "name": "UeReachabilityForIp",
+          "value": 25,
+          "label": "UEReachabilityForIP"
+        },
+        {
+          "name": "TadsInformation",
+          "value": 26,
+          "label": "TADSinformation"
+        },
+        {
+          "name": "StnSr",
+          "value": 27,
+          "label": "STN-SR"
+        },
+        {
+          "name": "UeSrvccCapability",
+          "value": 28,
+          "label": "UE-SRVCC-Capability"
+        },
+        {
+          "name": "ExtendedPriority",
+          "value": 29,
+          "label": "ExtendedPriority"
+        },
+        {
+          "name": "Csrn",
+          "value": 30,
+          "label": "CSRN"
+        },
+        {
+          "name": "ReferenceLocationInformation",
+          "value": 31,
+          "label": "ReferenceLocationInformation"
+        },
+        {
+          "name": "Imsi",
+          "value": 32,
+          "label": "IMSI"
+        },
+        {
+          "name": "ImsPrivateUserIdentity",
+          "value": 33,
+          "label": "IMSPrivateUserIdentity"
+        },
+        {
+          "name": "Imeisv",
+          "value": 34,
+          "label": "IMEISV"
+        },
+        {
+          "name": "Ue5gSrvccCapability",
+          "value": 35,
+          "label": "UE-5G-SRVCC-Capability"
+        }
+      ]
+    },
+    "Subs-Req-Type": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.6",
+      "members": [
+        {
+          "name": "Subscribe",
+          "value": 0,
+          "label": "Subscribe"
+        },
+        {
+          "name": "Unsubscribe",
+          "value": 1,
+          "label": "Unsubscribe"
+        }
+      ]
+    },
+    "Requested-Domain": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.7",
+      "members": [
+        {
+          "name": "CsDomain",
+          "value": 0,
+          "label": "CS-Domain"
+        },
+        {
+          "name": "PsDomain",
+          "value": 1,
+          "label": "PS-Domain"
+        }
+      ]
+    },
+    "Current-Location": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.8",
+      "members": [
+        {
+          "name": "DoNotNeedInitiateActiveLocationRetrieval",
+          "value": 0,
+          "label": "DoNotNeedInitiateActiveLocationRetrieval"
+        },
+        {
+          "name": "InitiateActiveLocationRetrieval",
+          "value": 1,
+          "label": "InitiateActiveLocationRetrieval"
+        }
+      ]
+    },
+    "Identity-Set": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.10",
+      "members": [
+        {
+          "name": "AllIdentities",
+          "value": 0,
+          "label": "ALL_IDENTITIES"
+        },
+        {
+          "name": "RegisteredIdentities",
+          "value": 1,
+          "label": "REGISTERED_IDENTITIES"
+        },
+        {
+          "name": "ImplicitIdentities",
+          "value": 2,
+          "label": "IMPLICIT_IDENTITIES"
+        },
+        {
+          "name": "AliasIdentities",
+          "value": 3,
+          "label": "ALIAS_IDENTITIES"
+        }
+      ]
+    },
+    "Send-Data-Indication": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.17",
+      "members": [
+        {
+          "name": "UserDataNotRequested",
+          "value": 0,
+          "label": "USER_DATA_NOT_REQUESTED"
+        },
+        {
+          "name": "UserDataRequested",
+          "value": 1,
+          "label": "USER_DATA_REQUESTED"
+        }
+      ]
+    },
+    "One-Time-Notification": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.22",
+      "members": [
+        {
+          "name": "OneTimeNotificationRequested",
+          "value": 0,
+          "label": "ONE_TIME_NOTIFICATION_REQUESTED"
+        }
+      ]
+    },
+    "Serving-Node-Indication": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.23",
+      "members": [
+        {
+          "name": "OnlyServingNodesRequired",
+          "value": 0,
+          "label": "ONLY_SERVING_NODES_REQUIRED"
+        }
+      ]
+    },
+    "Pre-paging-Supported": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.26",
+      "members": [
+        {
+          "name": "PrepagingNotSupported",
+          "value": 0,
+          "label": "PREPAGING_NOT_SUPPORTED"
+        },
+        {
+          "name": "PrepagingSupported",
+          "value": 1,
+          "label": "PREPAGING_SUPPORTED"
+        }
+      ]
+    },
+    "Local-Time-Zone-Indication": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.27",
+      "members": [
+        {
+          "name": "OnlyLocalTimeZoneRequested",
+          "value": 0,
+          "label": "ONLY_LOCAL_TIME_ZONE_REQUESTED"
+        },
+        {
+          "name": "LocalTimeZoneWithLocationInfoRequested",
+          "value": 1,
+          "label": "LOCAL_TIME_ZONE_WITH_LOCATION_INFO_REQUESTED"
+        }
+      ]
+    }
+  }
+}
