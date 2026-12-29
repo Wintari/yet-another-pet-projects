@@ -35,6 +35,7 @@ writes a deterministic, sorted set of headers directly at their final include-re
 fastdiam/avps/ietf/rfc6733.hpp              # RFC 6733 AVP vocabulary
 fastdiam/messages/ietf/common/*.hpp         # Application-ID 0 message aliases
 fastdiam/messages/ietf/any/*.hpp            # AnyApplicationId message aliases
+fastdiam/messages/ietf/accounting/*.hpp     # Application-ID 3 (Accounting) aliases
 fastdiam/avps/3gpp/ts29272.hpp              # TS 29.272 AVP vocabulary
 fastdiam/messages/3gpp/s6a/*.hpp            # fastdiam::s6a message aliases
 fastdiam/avps/etsi/es283034.hpp             # ETSI ES 283 034 dependency

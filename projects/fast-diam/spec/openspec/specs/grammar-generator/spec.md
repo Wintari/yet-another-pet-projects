@@ -72,7 +72,7 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 
 #### Scenario: RFC 6733 messages and shared AVPs
 - **WHEN** генератор обрабатывает source RFC 6733
-- **THEN** 14 message-заголовков разделены по Application-ID: шесть App-ID 0 (CER/CEA, DPR/DPA, DWR/DWA) находятся в `fastdiam/messages/ietf/common/` (namespace `fastdiam::common`), восемь AnyApplicationId (ACR/ACA, RAR/RAA, STR/STA, ASR/ASA) — в `fastdiam/messages/ietf/any/` (namespace `fastdiam::any`); AVP и Data — в `fastdiam/avps/ietf/rfc6733.hpp`; типы доступны как `fastdiam::common::CapabilitiesExchangeRequest`, `fastdiam::any::ReAuthRequest`, `fastdiam::SessionIdAvp`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
+- **THEN** 14 message-определений дают 16 RFC-файлов: шесть App-ID 0 (CER/CEA, DPR/DPA, DWR/DWA) находятся в `fastdiam/messages/ietf/common/` (namespace `fastdiam::common`), восемь AnyApplicationId (ACR/ACA, RAR/RAA, STR/STA, ASR/ASA) — в `fastdiam/messages/ietf/any/` (namespace `fastdiam::any`), а ACR/ACA дополнительно имеют aliases в `fastdiam/messages/ietf/accounting/` с `ApplicationId<3>` для split accounting. AVP и Data — в `fastdiam/avps/ietf/rfc6733.hpp`; типы доступны как `fastdiam::common::CapabilitiesExchangeRequest`, `fastdiam::any::ReAuthRequest`, `fastdiam::accounting::AccountingRequest`, `fastdiam::SessionIdAvp`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
 
 #### Scenario: Messages module includes
 - **WHEN** code repository is configured after generation
