@@ -117,6 +117,39 @@ class GenerateFilesTests(unittest.TestCase):
         )
 
 
+    def test_message_header_uses_cpp20_nested_namespace(self) -> None:
+        avp = generate.AvpSpec(
+            name="Test-Avp",
+            code=100,
+            vendor=0,
+            wire_type="Unsigned32",
+            must="M",
+            may="",
+            should_not="",
+            must_not="",
+            source="RFC 6733 §4.2",
+            line=1,
+        )
+        message = generate.MessageSpec(
+            name="test-message",
+            code=999,
+            application_id=1,
+            kind="Request",
+            fields=(generate.FieldSpec("Test-Avp", "required", 1, 1, 2),),
+            source="RFC 6733 §4.2",
+            line=2,
+            full_name="Test-Request",
+            bindings=(generate.MessageBinding("example", 1),),
+        )
+        grammar = generate.Grammar(avps=(avp,), groups=(), messages=(message,))
+        outputs = generate.generate_files(grammar, "test")
+        message_text = next(text for path, text in outputs.items() if path.parts[1] == "messages")
+        avp_text = next(text for path, text in outputs.items() if path.parts[1] == "avps")
+        self.assertIn("namespace fastdiam::example\n{", message_text)
+        self.assertNotIn("namespace fastdiam\n{", message_text)
+        self.assertNotIn("namespace example\n{", message_text)
+        self.assertIn("namespace fastdiam\n{", avp_text)
+
     def test_real_source_covers_rfc6733(self) -> None:
         sources = sorted((pathlib.Path(__file__).resolve().parent / "sources").glob("*.md"))
         grammar = generate.combine_grammars([generate.parse_source(path) for path in sources])

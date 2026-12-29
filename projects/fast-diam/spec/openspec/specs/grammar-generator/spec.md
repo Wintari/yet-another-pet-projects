@@ -221,3 +221,11 @@ Message с CCF-заголовком без числового Application-ID SHA
 #### Scenario: Duplicate across source files is rejected
 - **WHEN** два source-файла объявляют один AVP code/vendor или имя
 - **THEN** структурная validation сообщает GrammarError до записи
+
+### Requirement: C++20 namespace syntax in message headers
+
+Сгенерированный message-заголовок SHALL открывать namespace одной декларацией `namespace fastdiam::<interface>` и закрывать одним `}`. Вложенная форма с отдельными блоками `namespace fastdiam` и `namespace <interface>` SHALL NOT генерироваться. AVP-заголовки SHALL продолжать использовать `namespace fastdiam`.
+
+#### Scenario: Message header uses a nested-namespace definition
+- **WHEN** генерируется message-заголовок с interface `swx`
+- **THEN** он содержит `namespace fastdiam::swx` и не содержит раздельных блоков `namespace fastdiam` и `namespace swx`
