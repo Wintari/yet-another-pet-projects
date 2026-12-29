@@ -345,7 +345,7 @@ def registry_issues(grammar: Grammar, registries: list[dict]) -> list[str]:
         entry = avps.get((avp.vendor, avp.code))
         if entry is None:
             issues.append(f"{avp.name}: ({avp.vendor}, {avp.code}) is not in a registry")
-        elif entry.get("name") != avp.name or entry.get("dataType") != avp.wire_type:
+        elif (entry.get("name") != avp.name and avp.name not in entry.get("aliases", [])) or entry.get("dataType") != avp.wire_type:
             issues.append(f"{avp.name}: registry says {entry.get('name')} / {entry.get('dataType')}")
     for message in grammar.messages:
         for binding in message.bindings:

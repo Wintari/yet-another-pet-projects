@@ -134,6 +134,21 @@ class GenerateFilesTests(unittest.TestCase):
         registries = generate.load_registries([base / "rfc6733-registry.json"])
         self.assertEqual(generate.registry_issues(grammar, registries), [])
 
+    def test_registry_accepts_explicit_alias(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.parse_source(base / "rfc6733.md")
+        registries = generate.load_registries([base / "rfc6733-registry.json"])
+        original = grammar.avps[0]
+        entry = next(
+            item for item in registries[0]["avpCodes"]
+            if (item["code"], item["vendor"]) == (original.code, original.vendor)
+        )
+        entry["aliases"] = ["Aliased-" + original.name]
+        grammar = generate.dataclasses.replace(
+            grammar, avps=(generate.dataclasses.replace(original, name=entry["aliases"][0]), *grammar.avps[1:])
+        )
+        self.assertEqual(generate.registry_issues(grammar, registries), [])
+
     def test_registry_detects_mismatched_name(self) -> None:
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.parse_source(base / "rfc6733.md")

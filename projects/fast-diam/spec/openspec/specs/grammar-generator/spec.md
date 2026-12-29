@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273 и TS 29.228/29.229 (Cx/Dx); TS 29.228 — flow/IE-content зависимость без собственных Diameter grammar definitions; остальные TS запланированы.
+Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273, TS 29.228/29.229 (Cx/Dx) и TS 29.328/29.329 (Sh); TS 29.228 и TS 29.328 — flow/IE-content зависимости без собственных Diameter grammar definitions; остальные TS запланированы.
 
 ## Requirements
 
@@ -184,7 +184,7 @@ Message с CCF-заголовком без числового Application-ID SHA
 
 ### Requirement: Reference code registries
 
-Генератор SHALL читать `sources/*-registry.json` как отдельный validation-layer: schema 1, `applicationIds`, `commandCodes`, `avpCodes` (`code`, `vendor`, `name`, `dataType`) и result codes. Реестр SHALL NOT добавлять AVP/message в grammar и SHALL NOT генерировать C++ типы.
+Генератор SHALL читать `sources/*-registry.json` как отдельный validation-layer: schema 1, `applicationIds`, `commandCodes`, `avpCodes` (`code`, `vendor`, `name`, `dataType`, optional `aliases`) и result codes. Имя AVP SHALL приниматься, если оно равно `name` или одному из явно перечисленных `aliases` (для документированного разрешения коллизий имён, например Sh `User-Data` 702 → `Sh-User-Data`). Реестр SHALL NOT добавлять AVP/message в grammar и SHALL NOT генерировать C++ типы.
 
 #### Scenario: Registry entries do not become generated types
 - **WHEN** в TS 29.230 registry есть AVP, не используемый ни одной grammar

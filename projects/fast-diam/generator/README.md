@@ -41,6 +41,7 @@ fastdiam/messages/3gpp/s6a/*.hpp            # fastdiam::s6a message aliases
 fastdiam/avps/etsi/es283034.hpp             # ETSI ES 283 034 dependency
 fastdiam/messages/3gpp/{sta,swm,swx,s6b}/*.hpp # TS 29.273 message aliases
 fastdiam/messages/3gpp/cx/*.hpp          # TS 29.229 Cx/Px message aliases
+fastdiam/messages/3gpp/sh/*.hpp          # TS 29.329 Sh message aliases
 ```
 
 The `avps` module contains one `<source>.hpp` per source; the `messages` module contains message
