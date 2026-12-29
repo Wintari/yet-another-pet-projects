@@ -24,7 +24,7 @@ The generator uses only the Python standard library; formatting the generated he
 uses the repository `clang-format` (available through the same toolchain as the project checks).
 It validates source references, duplicate AVP names/code+vendor pairs, unknown references,
 grouped cycles, min/max, message-key uniqueness, mutually exclusive AVP flag columns and
-complete, unique enum-value entries before writing anything.
+complete, unique enum-value entries, and complete, unique bitmask-flag catalogs (`*-flags.json`) before writing anything.
 
 ## Output
 
@@ -55,7 +55,7 @@ registry alias: user code composes it. Message headers include the source TS agg
 and `fastdiam/core/message.hpp`; the aggregate carries the direct dependencies
 used by its message fields. Nested dependencies come through their own includes. Message headers do not include `decode.hpp` or `encode.hpp`.
 
-Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) become `Repeated<RawAvp>`: `extraAvps` in messages, `avps` in groups. `RawAvp` stores code/vendor/flags/value without interpreting the value.
+Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) are accepted as grammar markers but are not emitted into generated Data; strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional ones. Message bitmasks use reviewed `*-flags.json` catalogs: each listed bit generates an enumerator in an `enum class`, and the AVP value type becomes `Flags<Enum>` with get/set by named bit and raw value access.
 
 The generated headers are committed in the code repository; do not edit them by hand.
 `--check` compares all expected files and fails on missing, changed or stale generated

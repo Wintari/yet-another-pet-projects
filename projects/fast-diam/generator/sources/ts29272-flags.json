@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "flags": {
+    "ULR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.7",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SingleRegistrationIndication",
+          "label": "Single-Registration-Indication"
+        },
+        {
+          "bit": 1,
+          "name": "S6aS6dIndicator",
+          "label": "S6a/S6d-Indicator"
+        },
+        {
+          "bit": 2,
+          "name": "SkipSubscriberData",
+          "label": "Skip Subscriber Data"
+        },
+        {
+          "bit": 3,
+          "name": "GprsSubscriptionDataIndicator",
+          "label": "GPRS-Subscription-Data-Indicator"
+        },
+        {
+          "bit": 4,
+          "name": "NodeTypeIndicator",
+          "label": "Node-Type-Indicator"
+        },
+        {
+          "bit": 5,
+          "name": "InitialAttachIndicator",
+          "label": "Initial-Attach-Indicator"
+        },
+        {
+          "bit": 6,
+          "name": "PsLcsNotSupportedByUe",
+          "label": "PS-LCS-Not-Supported-By-UE"
+        },
+        {
+          "bit": 7,
+          "name": "SmsOnlyIndication",
+          "label": "SMS-Only-Indication"
+        },
+        {
+          "bit": 8,
+          "name": "DualRegistration5gIndicator",
+          "label": "Dual-Registration-5G-Indicator"
+        },
+        {
+          "bit": 9,
+          "name": "InterPlmnInterMmeHandover",
+          "label": "Inter-PLMN-inter-MME handover"
+        },
+        {
+          "bit": 10,
+          "name": "IntraPlmnInterMmeHandover",
+          "label": "Intra-PLMN-inter-MME handover"
+        },
+        {
+          "bit": 11,
+          "name": "PdnContextSyncUpWithUdmNotRequested",
+          "label": "PDN Context Sync Up With UDM not requested"
+        }
+      ]
+    },
+    "ULA-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.8",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SeparationIndication",
+          "label": "Separation Indication"
+        },
+        {
+          "bit": 1,
+          "name": "MmeRegisteredForSms",
+          "label": "MME Registered for SMS"
+        }
+      ]
+    },
+    "DSR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.25",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "RegionalSubscriptionWithdrawal",
+          "label": "Regional Subscription Withdrawal"
+        },
+        {
+          "bit": 1,
+          "name": "CompleteApnConfigurationProfileWithdrawal",
+          "label": "Complete APN Configuration Profile Withdrawal"
+        },
+        {
+          "bit": 2,
+          "name": "SubscribedChargingCharacteristicsWithdrawal",
+          "label": "Subscribed Charging Characteristics Withdrawal"
+        },
+        {
+          "bit": 3,
+          "name": "PdnSubscriptionContextsWithdrawal",
+          "label": "PDN subscription contexts Withdrawal"
+        },
+        {
+          "bit": 4,
+          "name": "StnSr",
+          "label": "STN-SR"
+        },
+        {
+          "bit": 5,
+          "name": "CompletePdpContextListWithdrawal",
+          "label": "Complete PDP context list Withdrawal"
+        },
+        {
+          "bit": 6,
+          "name": "PdpContextsWithdrawal",
+          "label": "PDP contexts Withdrawal"
+        },
+        {
+          "bit": 7,
+          "name": "RoamingRestrictedDueToUnsupportedFeature",
+          "label": "Roaming Restricted due to unsupported feature"
+        },
+        {
+          "bit": 8,
+          "name": "TraceDataWithdrawal",
+          "label": "Trace Data Withdrawal"
+        },
+        {
+          "bit": 9,
+          "name": "CsgDeleted",
+          "label": "CSG Deleted"
+        },
+        {
+          "bit": 10,
+          "name": "ApnOiReplacement",
+          "label": "APN-OI-Replacement"
+        },
+        {
+          "bit": 11,
+          "name": "GmlcListWithdrawal",
+          "label": "GMLC List Withdrawal"
+        },
+        {
+          "bit": 12,
+          "name": "LcsWithdrawal",
+          "label": "LCS Withdrawal"
+        },
+        {
+          "bit": 13,
+          "name": "SmsWithdrawal",
+          "label": "SMS Withdrawal"
+        },
+        {
+          "bit": 14,
+          "name": "SubscribedPeriodicRauTauTimerWithdrawal",
+          "label": "Subscribed periodic RAU-TAU Timer Withdrawal"
+        },
+        {
+          "bit": 15,
+          "name": "SubscribedVsrvccWithdrawal",
+          "label": "Subscribed VSRVCC Withdrawal"
+        },
+        {
+          "bit": 16,
+          "name": "AMsisdnWithdrawal",
+          "label": "A-MSISDN Withdrawal"
+        },
+        {
+          "bit": 17,
+          "name": "ProseWithdrawal",
+          "label": "ProSe Withdrawal"
+        },
+        {
+          "bit": 18,
+          "name": "ResetIds",
+          "label": "Reset-IDs"
+        },
+        {
+          "bit": 19,
+          "name": "DlBufferingSuggestedPacketCountWithdrawal",
+          "label": "DL-Buffering-Suggested-Packet-Count Withdrawal"
+        },
+        {
+          "bit": 20,
+          "name": "SubscribedImsiGroupIdWithdrawal",
+          "label": "Subscribed IMSI-Group-Id Withdrawal"
+        },
+        {
+          "bit": 21,
+          "name": "DeleteMonitoringEvents",
+          "label": "Delete monitoring events"
+        },
+        {
+          "bit": 22,
+          "name": "UserPlaneIntegrityProtectionWithdrawal",
+          "label": "User Plane Integrity Protection Withdrawal"
+        },
+        {
+          "bit": 23,
+          "name": "MsisdnWithdrawal",
+          "label": "MSISDN Withdrawal"
+        },
+        {
+          "bit": 24,
+          "name": "UeUsageTypeWithdrawal",
+          "label": "UE Usage Type Withdrawal"
+        },
+        {
+          "bit": 25,
+          "name": "V2xWithdrawal",
+          "label": "V2X Withdrawal"
+        },
+        {
+          "bit": 26,
+          "name": "ExternalIdentifierWithdrawal",
+          "label": "External-Identifier-Withdrawal"
+        },
+        {
+          "bit": 27,
+          "name": "AerialUeSubscriptionWithdrawal",
+          "label": "Aerial-UE-Subscription Withdrawal"
+        },
+        {
+          "bit": 28,
+          "name": "PagingTimeWindowSubscriptionWithdrawal",
+          "label": "Paging Time Window Subscription Withdrawal"
+        },
+        {
+          "bit": 29,
+          "name": "ActiveTimeWithdrawal",
+          "label": "Active-Time-Withdrawal"
+        },
+        {
+          "bit": 30,
+          "name": "EdrxCycleLengthWithdrawal",
+          "label": "eDRX-Cycle-Length-Withdrawal"
+        },
+        {
+          "bit": 31,
+          "name": "ServiceGapTimeWithdrawal",
+          "label": "Service-Gap-Time-Withdrawal"
+        }
+      ]
+    },
+    "DSA-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.26",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NetworkNodeAreaRestricted",
+          "label": "Network Node area restricted"
+        }
+      ]
+    },
+    "IDA-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.47",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NetworkNodeAreaRestricted",
+          "label": "Network Node area restricted"
+        }
+      ]
+    },
+    "PUA-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.48",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "FreezeMTmsi",
+          "label": "Freeze M-TMSI"
+        },
+        {
+          "bit": 1,
+          "name": "FreezePTmsi",
+          "label": "Freeze P-TMSI"
+        }
+      ]
+    },
+    "NOR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.49",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SingleRegistrationIndication",
+          "label": "Single-Registration-Indication"
+        },
+        {
+          "bit": 1,
+          "name": "SgsnAreaRestricted",
+          "label": "SGSN area restricted"
+        },
+        {
+          "bit": 2,
+          "name": "ReadyForSmFromSgsn",
+          "label": "Ready for SM from SGSN"
+        },
+        {
+          "bit": 3,
+          "name": "UeReachableFromMme",
+          "label": "UE Reachable from MME"
+        },
+        {
+          "bit": 5,
+          "name": "UeReachableFromSgsn",
+          "label": "UE Reachable from SGSN"
+        },
+        {
+          "bit": 6,
+          "name": "ReadyForSmFromMme",
+          "label": "Ready for SM from MME"
+        },
+        {
+          "bit": 7,
+          "name": "HomogeneousSupportOfImsVoiceOverPsSessions",
+          "label": "Homogeneous Support of IMS Voice Over PS Sessions"
+        },
+        {
+          "bit": 8,
+          "name": "S6aS6dIndicator",
+          "label": "S6a/S6d-Indicator"
+        },
+        {
+          "bit": 9,
+          "name": "RemovalOfMmeRegistrationForSms",
+          "label": "Removal of MME Registration for SMS"
+        }
+      ]
+    },
+    "IDR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.103",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeReachabilityRequest",
+          "label": "UE Reachability Request"
+        },
+        {
+          "bit": 1,
+          "name": "TAdsDataRequest",
+          "label": "T-ADS Data Request"
+        },
+        {
+          "bit": 2,
+          "name": "EpsUserStateRequest",
+          "label": "EPS User State Request"
+        },
+        {
+          "bit": 3,
+          "name": "EpsLocationInformationRequest",
+          "label": "EPS Location Information Request"
+        },
+        {
+          "bit": 4,
+          "name": "CurrentLocationRequest",
+          "label": "Current Location Request"
+        },
+        {
+          "bit": 5,
+          "name": "LocalTimeZoneRequest",
+          "label": "Local Time Zone Request"
+        },
+        {
+          "bit": 6,
+          "name": "RemoveSmsRegistration",
+          "label": "Remove SMS Registration"
+        },
+        {
+          "bit": 7,
+          "name": "RatTypeRequested",
+          "label": "RAT-Type Requested"
+        },
+        {
+          "bit": 8,
+          "name": "PCscfRestorationRequest",
+          "label": "P-CSCF Restoration Request"
+        }
+      ]
+    },
+    "PUR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.149",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UePurgedInMme",
+          "label": "UE Purged in MME"
+        },
+        {
+          "bit": 1,
+          "name": "UePurgedInSgsn",
+          "label": "UE Purged in SGSN"
+        }
+      ]
+    },
+    "CLR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.152",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "S6aS6dIndicator",
+          "label": "S6a/S6d-Indicator"
+        },
+        {
+          "bit": 1,
+          "name": "ReattachRequired",
+          "label": "Reattach-Required"
+        }
+      ]
+    },
+    "UVR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.153",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SkipSubscriberData",
+          "label": "Skip Subscriber Data"
+        }
+      ]
+    },
+    "UVA-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.154",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "TemporaryEmptyVplmnCsgSubscriptionData",
+          "label": "Temporary Empty VPLMN CSG Subscription Data"
+        }
+      ]
+    },
+    "Subscription-Data-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.165",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "PsAndSmsOnlyServiceProvisionIndication",
+          "label": "PS-And-SMS-Only-Service-Provision-Indication"
+        },
+        {
+          "bit": 1,
+          "name": "SmsInSgsnAllowedIndication",
+          "label": "SMS-In-SGSN-Allowed-Indication"
+        },
+        {
+          "bit": 2,
+          "name": "UserPlaneIntegrityProtection",
+          "label": "User Plane Integrity Protection"
+        },
+        {
+          "bit": 3,
+          "name": "PdnConnectionRestricted",
+          "label": "PDN-Connection-Restricted"
+        },
+        {
+          "bit": 4,
+          "name": "AcknowledgementOfDownlinkNasDataPdusDisabled",
+          "label": "Acknowledgement-Of-Downlink-NAS-Data PDUs disabled"
+        }
+      ]
+    },
+    "AIR-Flags": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.201",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SendUeUsageType",
+          "label": "Send UE Usage Type"
+        }
+      ]
+    }
+  }
+}
