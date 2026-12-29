@@ -48,7 +48,7 @@ Message-Length SHALL использоваться только локально 
 
 #### Scenario: Command-specific flags are AVPs
 - **WHEN** разбирается ULR с AVP ULR-Flags
-- **THEN** ULR-Flags находится в UlrData как AVP, а commandFlags содержит только флаги заголовка
+- **THEN** ULR-Flags находится в UpdateLocationRequestData как AVP, а commandFlags содержит только флаги заголовка
 
 ### Requirement: Schema chosen by full header key
 

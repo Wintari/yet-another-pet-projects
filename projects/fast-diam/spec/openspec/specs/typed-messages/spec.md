@@ -11,11 +11,11 @@
 `Message<DataT, ApplicationIdT, commandCodeValue, MessageType>` SHALL наследовать `BaseMessage` и `DataT`. `ApplicationIdT` SHALL быть либо `ApplicationId<Id>` с фиксированным 32-битным id, либо `AnyApplicationId`. `MessageInfo` SHALL предоставлять `hasFixedApplicationId`, commandCode, kind и matches(header). `MessageType` SHALL различать Request (R=1,E=0), Answer (0,0), Error (0,1). Для AnyApplicationId matches SHALL игнорировать applicationId заголовка.
 
 #### Scenario: Type parameters define the message key
-- **WHEN** объявлен `using Ulr = Message<UlrData, ApplicationId<16777251>, 316, MessageType::Request>`
+- **WHEN** объявлен `using UpdateLocationRequest = Message<UpdateLocationRequestData, ApplicationId<16777251>, 316, MessageType::Request>`
 - **THEN** `MessageInfo<Ulr>` содержит applicationId=16777251, commandCode=316 и kind=Request
 
 #### Scenario: AnyApplicationId matches any application
-- **WHEN** объявлен `Message<RarData, AnyApplicationId, 258, MessageType::Request>` и заголовок имеет commandCode=258, R=1
+- **WHEN** объявлен `Message<ReAuthRequestData, AnyApplicationId, 258, MessageType::Request>` и заголовок имеет commandCode=258, R=1
 - **THEN** `MessageInfo` имеет hasFixedApplicationId=false и matches принимает любой applicationId заголовка
 
 ### Requirement: as<TypedMessage> checks full key

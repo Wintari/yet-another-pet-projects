@@ -64,6 +64,7 @@ class MessageSpec:
     fields: tuple[FieldSpec, ...]
     source: str
     line: int
+    full_name: str | None = None
     bindings: tuple[MessageBinding, ...] = ()
 
 @dataclasses.dataclass(frozen=True)
@@ -172,7 +173,9 @@ def _parse_message(name: str, block: list[str], source: str, line: int) -> Messa
     kind = "Request" if "REQ" in tokens else "Error" if "ERR" in tokens else "Answer"
     application_ids = [int(token) for token in tokens if token.isdigit()]
     application_id = application_ids[-1] if application_ids else None
-    return MessageSpec(name, code, application_id, kind, _parse_ccf_fields(block[1:], line + 1), source, line)
+    name_match = re.match(r"<\s*([^>]+?)\s*>", header)
+    full_name = name_match.group(1).strip() if name_match is not None else None
+    return MessageSpec(name, code, application_id, kind, _parse_ccf_fields(block[1:], line + 1), source, line, full_name=full_name)
 
 
 def parse_source(path: pathlib.Path) -> Grammar:
@@ -194,6 +197,7 @@ def parse_source(path: pathlib.Path) -> Grammar:
             index += 1
             has_application_override = False
             application_override: int | None = None
+            full_name: str | None = None
             interface_specs: list[str] = []
             while index < len(lines) and not lines[index].strip().startswith("\x60\x60\x60"):
                 metadata = lines[index].strip()
@@ -203,11 +207,15 @@ def parse_source(path: pathlib.Path) -> Grammar:
                     application_override = None if value.lower() == "any" else int(value)
                 elif metadata.startswith("Interface:"):
                     interface_specs.append(metadata.split(":", 1)[1].strip())
+                elif metadata.startswith("Full-Name:"):
+                    full_name = metadata.split(":", 1)[1].strip()
                 elif metadata:
                     raise GrammarError(f"{path}:{index + 1}: unknown message metadata {metadata}")
                 index += 1
             block, index = _read_fenced_block(lines, index)
             message = _parse_message(name, block, source, line)
+            if full_name is not None:
+                message = dataclasses.replace(message, full_name=full_name)
             if has_application_override:
                 if message.application_id is not None and message.application_id != application_override:
                     raise GrammarError(f"{path}:{line}: Application-Id metadata conflicts with CCF")
@@ -405,13 +413,20 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in group {group.name}")
     seen_keys: dict[tuple[int | None, int, str], MessageSpec] = {}
     seen_names: dict[tuple[str, str], MessageSpec] = {}
+    seen_data_names: dict[str, MessageSpec] = {}
     for message in grammar.messages:
+        if not message.full_name or not message.full_name.strip():
+            raise GrammarError(f"{source_label}:{message.line}: message {message.name} has no full name")
+        data_type = data_name(message.full_name)
+        if data_type in seen_data_names:
+            raise GrammarError(f"{source_label}:{message.line}: duplicate message Data type {data_type} (also line {seen_data_names[data_type].line})")
+        seen_data_names[data_type] = message
         for binding in message.bindings:
             key = (binding.application_id, message.code, message.kind)
             if key in seen_keys:
                 raise GrammarError(f"{source_label}:{message.line}: duplicate message key {key} (also line {seen_keys[key].line})")
             seen_keys[key] = message
-            name_key = (binding.interface, message.name)
+            name_key = (binding.interface, pascal(message.full_name))
             if name_key in seen_names:
                 raise GrammarError(f"{source_label}:{message.line}: duplicate interface message {name_key}")
             seen_names[name_key] = message
@@ -454,6 +469,11 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
     missing_enums = sorted(enumerated_names - set(enums_by_name))
     if missing_enums:
         raise GrammarError(f"{source_label}: Enumerated AVPs missing from enum catalog: {', '.join(missing_enums)}")
+    generated_other_names = {pascal(avp.name) for avp in avps if avp.wire_type == "Enumerated"}
+    generated_other_names.update(pascal(group.name) for group in grammar.groups)
+    collisions = sorted(set(seen_data_names) & generated_other_names)
+    if collisions:
+        raise GrammarError(f"{source_label}: message Data collides with enum/Grouped Data: {', '.join(collisions)}")
     state: dict[str, int] = {}
     stack: list[str] = []
     order: list[str] = []
@@ -495,6 +515,10 @@ def camel(name: str) -> str:
     return value[:1].lower() + value[1:]
 
 
+def avp_name(name: str) -> str:
+    return pascal(name) + "Avp"
+
+
 def data_name(name: str) -> str:
     return pascal(name) + "Data"
 
@@ -509,15 +533,15 @@ def field_identifier(name: str) -> str:
 
 def _field_declaration(field: FieldSpec, wildcard_name: str = "extraAvps") -> str:
     if field.name == "AVP":
-        maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
-        return f"Repeated<RawAvp, {field.min_count}U, {maximum}> {wildcard_name};"
-    argument = pascal(field.name)
+        maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}"
+        return f"Repeated<RawAvp, {field.min_count}, {maximum}> {wildcard_name};"
+    argument = avp_name(field.name)
     if field.qualifier == "required":
         return f"Required<{argument}> {field_identifier(field.name)};"
     if field.qualifier == "optional":
         return f"Optional<{argument}> {field_identifier(field.name)};"
-    maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}U"
-    return f"Repeated<{argument}, {field.min_count}U, {maximum}> {field_identifier(field.name)};"
+    maximum = "std::numeric_limits<std::size_t>::max()" if field.max_count is None else f"{field.max_count}"
+    return f"Repeated<{argument}, {field.min_count}, {maximum}> {field_identifier(field.name)};"
 
 
 def _header_guard(relative: pathlib.Path) -> str:
@@ -571,16 +595,24 @@ def _source_slug(source: str, where: str) -> str:
     raise GrammarError(f"{where}: unsupported source for generated layout: {source}")
 
 
+def _source_family(source: str, where: str) -> str:
+    if source.startswith("RFC "):
+        return "ietf"
+    if source.startswith("3GPP TS "):
+        return "3gpp"
+    raise GrammarError(f"{where}: unsupported source family for generated layout: {source}")
+
+
 def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
-    return pathlib.Path("fastdiam/avps") / (_source_slug(avp.source, avp.name) + ".hpp")
+    return pathlib.Path("fastdiam/avps") / _source_family(avp.source, avp.name) / (_source_slug(avp.source, avp.name) + ".hpp")
 
 
 def _message_data_output_path(message: MessageSpec) -> pathlib.Path:
-    return pathlib.Path("fastdiam/avps") / (_source_slug(message.source, message.name) + ".hpp")
+    return pathlib.Path("fastdiam/avps") / _source_family(message.source, message.name) / (_source_slug(message.source, message.name) + ".hpp")
 
 
 def _message_output_path(message: MessageSpec, interface: str) -> pathlib.Path:
-    return pathlib.Path("fastdiam/messages") / interface / (camel(message.name) + ".hpp")
+    return pathlib.Path("fastdiam/messages") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
 
 
 def _output_path(relative: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
@@ -662,37 +694,38 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         for avp in enums:
             out.extend([
                 "// NOLINTNEXTLINE(performance-enum-size): matches the 32-bit wire enum",
-                f"enum class {pascal(avp.name)}Enum : std::uint32_t",
+                f"enum class {pascal(avp.name)} : std::uint32_t",
                 "{",
             ])
             for member in enum_values[avp.name]:
                 label = " ".join(member.label.split())
-                out.append(f"    {member.name} = {member.value}U, // {label}")
+                out.append(f"    {member.name} = {member.value}, // {label}")
             out.extend(["};", ""])
+        out.append("")
         for avp in primitives:
             must, mask = _flag_arguments(avp, avp.name)
             out.append(
-                f"using {pascal(avp.name)} = "
-                f"Avp<{avp.code}U, {avp.vendor}U, {PRIMITIVE_TYPES[avp.wire_type]}, {must}, {mask}>;"
+                f"using {avp_name(avp.name)} = "
+                f"Avp<{avp.code}, {avp.vendor}, {PRIMITIVE_TYPES[avp.wire_type]}, {must}, {mask}>;"
             )
         for avp in enums:
             must, mask = _flag_arguments(avp, avp.name)
             out.append(
                 f"using {pascal(avp.name)} = "
-                f"Avp<{avp.code}U, {avp.vendor}U, {pascal(avp.name)}Enum, {must}, {mask}>;"
+                f"Avp<{avp.code}, {avp.vendor}, {pascal(avp.name)}, {must}, {mask}>;"
             )
         out.append("")
         for group_name in group_order:
             if avp_target[group_name] != target:
                 continue
             group = groups[group_name]
-            out.extend([f"struct {pascal(group_name)}Data", "{"])
+            out.extend([f"struct {pascal(group_name)}", "{"])
             out.extend("    " + _field_declaration(field, "avps") for field in group.fields)
             out.extend(["};", ""])
             must, mask = _flag_arguments(avps[group_name], group_name)
             out.append(
-                f"using {pascal(group_name)} = "
-                f"Avp<{avps[group_name].code}U, {avps[group_name].vendor}U, {pascal(group_name)}Data, {must}, {mask}>;"
+                f"using {avp_name(group_name)} = "
+                f"Avp<{avps[group_name].code}, {avps[group_name].vendor}, {pascal(group_name)}, {must}, {mask}>;"
             )
             out.append("")
         file_messages = sorted(
@@ -700,7 +733,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             key=lambda message: pascal(message.name),
         )
         for message in file_messages:
-            out.extend([f"struct {data_name(message.name)}", "{"])
+            out.extend([f"struct {data_name(message.full_name)}", "{"])
             out.extend("    " + _field_declaration(field) for field in message.fields)
             out.extend(["};", ""])
         out.extend(["}", "", "#endif", ""])
@@ -726,10 +759,10 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         out.append(f"namespace {interface}")
         out.append("{")
         for message, binding in file_entries:
-            app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}U>"
+            app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}>"
             out.append(
-                f"using {pascal(message.name)} = "
-                f"Message<{data_name(message.name)}, {app_id}, {message.code}U, MessageType::{message.kind}>;"
+                f"using {pascal(message.full_name)} = "
+                f"Message<{data_name(message.full_name)}, {app_id}, {message.code}, MessageType::{message.kind}>;"
             )
             out.append("")
         out.extend(["}", "", "}", "", "#endif", ""])
