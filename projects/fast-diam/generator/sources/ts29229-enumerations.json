@@ -105,6 +105,126 @@
           "label": "REMOVE_S-CSCF"
         }
       ]
+    },
+    "User-Authorization-Type": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.24",
+      "members": [
+        {
+          "name": "Registration",
+          "value": 0,
+          "label": "REGISTRATION"
+        },
+        {
+          "name": "DeRegistration",
+          "value": 1,
+          "label": "DE_REGISTRATION"
+        },
+        {
+          "name": "RegistrationAndCapabilities",
+          "value": 2,
+          "label": "REGISTRATION_AND_CAPABILITIES"
+        }
+      ]
+    },
+    "User-Data-Already-Available": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.26",
+      "members": [
+        {
+          "name": "UserDataNotAvailable",
+          "value": 0,
+          "label": "USER_DATA_NOT_AVAILABLE"
+        },
+        {
+          "name": "UserDataAlreadyAvailable",
+          "value": 1,
+          "label": "USER_DATA_ALREADY_AVAILABLE"
+        }
+      ]
+    },
+    "Originating-Request": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.34",
+      "members": [
+        {
+          "name": "Originating",
+          "value": 0,
+          "label": "ORIGINATING"
+        }
+      ]
+    },
+    "Loose-Route-Indication": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.45",
+      "members": [
+        {
+          "name": "LooseRouteNotRequired",
+          "value": 0,
+          "label": "LOOSE_ROUTE_NOT_REQUIRED"
+        },
+        {
+          "name": "LooseRouteRequired",
+          "value": 1,
+          "label": "LOOSE_ROUTE_REQUIRED"
+        }
+      ]
+    },
+    "Multiple-Registration-Indication": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.51",
+      "members": [
+        {
+          "name": "NotMultipleRegistration",
+          "value": 0,
+          "label": "NOT_MULTIPLE_REGISTRATION"
+        },
+        {
+          "name": "MultipleRegistration",
+          "value": 1,
+          "label": "MULTIPLE_REGISTRATION"
+        }
+      ]
+    },
+    "Session-Priority": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.56",
+      "members": [
+        {
+          "name": "Priority0",
+          "value": 0,
+          "label": "PRIORITY-0"
+        },
+        {
+          "name": "Priority1",
+          "value": 1,
+          "label": "PRIORITY-1"
+        },
+        {
+          "name": "Priority2",
+          "value": 2,
+          "label": "PRIORITY-2"
+        },
+        {
+          "name": "Priority3",
+          "value": 3,
+          "label": "PRIORITY-3"
+        },
+        {
+          "name": "Priority4",
+          "value": 4,
+          "label": "PRIORITY-4"
+        }
+      ]
+    },
+    "Priviledged-Sender-Indication": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.58",
+      "members": [
+        {
+          "name": "NotPriviledgedSender",
+          "value": 0,
+          "label": "NOT_PRIVILEDGED_SENDER"
+        },
+        {
+          "name": "PriviledgedSender",
+          "value": 1,
+          "label": "PRIVILEDGED_SENDER"
+        }
+      ]
     }
   }
 }

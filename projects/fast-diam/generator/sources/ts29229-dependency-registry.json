@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "External dependencies for TS 29.229",
+  "title": "TS 29.229 external AVP codes",
+  "version": "2026-12-29",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 8,
+      "name": "Framed-IP-Address",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 4005 §6.11.1"
+    },
+    {
+      "code": 96,
+      "name": "Framed-Interface-Id",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 4005 §6.11.5"
+    },
+    {
+      "code": 97,
+      "name": "Framed-IPv6-Prefix",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 4005 §6.11.6"
+    },
+    {
+      "code": 104,
+      "name": "Digest-Realm",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.37"
+    },
+    {
+      "code": 110,
+      "name": "Digest-QoP",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.40"
+    },
+    {
+      "code": 111,
+      "name": "Digest-Algorithm",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.39"
+    },
+    {
+      "code": 121,
+      "name": "Digest-HA1",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.41"
+    },
+    {
+      "code": 500,
+      "name": "Line-Identifier",
+      "dataType": "OctetString",
+      "vendor": 13019,
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.42"
+    }
+  ],
+  "resultCodes": []
+}
