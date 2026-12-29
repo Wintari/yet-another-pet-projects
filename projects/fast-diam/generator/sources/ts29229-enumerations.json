@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "enums": {
+    "Server-Assignment-Type": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.15; 3GPP TS 29.273 V18.6.0 §8.2.3.12",
+      "members": [
+        {
+          "name": "NoAssignment",
+          "value": 0,
+          "label": "NO_ASSIGNMENT"
+        },
+        {
+          "name": "Registration",
+          "value": 1,
+          "label": "REGISTRATION"
+        },
+        {
+          "name": "ReRegistration",
+          "value": 2,
+          "label": "RE_REGISTRATION"
+        },
+        {
+          "name": "UnregisteredUser",
+          "value": 3,
+          "label": "UNREGISTERED_USER"
+        },
+        {
+          "name": "TimeoutDeregistration",
+          "value": 4,
+          "label": "TIMEOUT_DEREGISTRATION"
+        },
+        {
+          "name": "UserDeregistration",
+          "value": 5,
+          "label": "USER_DEREGISTRATION"
+        },
+        {
+          "name": "TimeoutDeregistrationStoreServerName",
+          "value": 6,
+          "label": "TIMEOUT_DEREGISTRATION_STORE_SERVER_NAME"
+        },
+        {
+          "name": "UserDeregistrationStoreServerName",
+          "value": 7,
+          "label": "USER_DEREGISTRATION_STORE_SERVER_NAME"
+        },
+        {
+          "name": "AdministrativeDeregistration",
+          "value": 8,
+          "label": "ADMINISTRATIVE_DEREGISTRATION"
+        },
+        {
+          "name": "AuthenticationFailure",
+          "value": 9,
+          "label": "AUTHENTICATION_FAILURE"
+        },
+        {
+          "name": "AuthenticationTimeout",
+          "value": 10,
+          "label": "AUTHENTICATION_TIMEOUT"
+        },
+        {
+          "name": "DeregistrationTooMuchData",
+          "value": 11,
+          "label": "DEREGISTRATION_TOO_MUCH_DATA"
+        },
+        {
+          "name": "AaaUserDataRequest",
+          "value": 12,
+          "label": "AAA_USER_DATA_REQUEST"
+        },
+        {
+          "name": "PgwUpdate",
+          "value": 13,
+          "label": "PGW_UPDATE"
+        },
+        {
+          "name": "Restoration",
+          "value": 14,
+          "label": "RESTORATION"
+        }
+      ]
+    },
+    "Reason-Code": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.17",
+      "members": [
+        {
+          "name": "PermanentTermination",
+          "value": 0,
+          "label": "PERMANENT_TERMINATION"
+        },
+        {
+          "name": "NewServerAssigned",
+          "value": 1,
+          "label": "NEW_SERVER_ASSIGNED"
+        },
+        {
+          "name": "ServerChange",
+          "value": 2,
+          "label": "SERVER_CHANGE"
+        },
+        {
+          "name": "RemoveSCscf",
+          "value": 3,
+          "label": "REMOVE_S-CSCF"
+        }
+      ]
+    }
+  }
+}

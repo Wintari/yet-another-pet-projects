@@ -33,17 +33,18 @@ writes a deterministic, sorted set of headers directly at their final include-re
 
 ```text
 fastdiam/avps/ietf/rfc6733.hpp              # RFC 6733 AVP vocabulary
-fastdiam/messages/ietf/base/*.hpp           # fastdiam::base message aliases
+fastdiam/messages/ietf/common/*.hpp         # Application-ID 0 message aliases
+fastdiam/messages/ietf/any/*.hpp            # AnyApplicationId message aliases
 fastdiam/avps/3gpp/ts29272.hpp              # TS 29.272 AVP vocabulary
 fastdiam/messages/3gpp/s6a/*.hpp            # fastdiam::s6a message aliases
+fastdiam/avps/etsi/es283034.hpp             # ETSI ES 283 034 dependency
+fastdiam/messages/3gpp/{sta,swm,swx,s6b}/*.hpp # TS 29.273 message aliases
 ```
 
 The `avps` module contains one `<source>.hpp` per source; the `messages` module contains message
 headers under the interface namespace. AVP aliases use an `Avp` suffix (`SessionIdAvp`)
 and live in the flat `namespace fastdiam`; enums and Grouped Data also live there without
-`Enum`/`Data` suffixes (`AuthSessionState`, `SubscriptionData`). Message aliases use full
-command names (`fastdiam::s6a::UpdateLocationRequest`), and their payloads are
-`UpdateLocationRequestData`; the abbreviated name is only the file name (`ulr.hpp`).
+`Enum`/`Data` suffixes (`AuthSessionState`, `SubscriptionData`). Message aliases use full command names (`fastdiam::s6a::UpdateLocationRequest`), and their payloads are `fastdiam::s6a::UpdateLocationRequestData`, both in the message header and interface namespace; the abbreviated name is only the file name (`ulr.hpp`).
 Directories are file layout only. The generator does not emit a
 registry alias: user code composes it. Message headers include the source TS aggregate AVP header (`fastdiam/avps/<family>/<source>.hpp`)
 and `fastdiam/core/message.hpp`; the aggregate carries the direct dependencies

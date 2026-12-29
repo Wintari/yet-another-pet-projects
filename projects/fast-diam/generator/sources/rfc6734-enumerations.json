@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "enums": {
+    "Key-Type": {
+      "source": "RFC 6734 §3.1.1",
+      "members": [
+        {
+          "name": "Dsrk",
+          "value": 0,
+          "label": "DSRK"
+        },
+        {
+          "name": "Rrk",
+          "value": 1,
+          "label": "rRK"
+        },
+        {
+          "name": "Rmsk",
+          "value": 2,
+          "label": "rMSK"
+        }
+      ],
+      "open": true
+    }
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "External dependencies for TS 29.273",
+  "title": "TS 29.273 external AVP and command codes",
+  "version": "2026-12-29",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [
+    {
+      "value": 265,
+      "name": "AA-Request/Answer",
+      "abbreviation": "AAR/AAA",
+      "source": "3GPP TS 29.273 V18.6.0 / RFC 4005"
+    },
+    {
+      "value": 268,
+      "name": "Diameter-EAP-Request/Answer",
+      "abbreviation": "DER/DEA",
+      "source": "3GPP TS 29.273 V18.6.0 / RFC 4072"
+    }
+  ],
+  "avpCodes": [
+    {
+      "code": 31,
+      "name": "Calling-Station-Id",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 4005 §4.6"
+    },
+    {
+      "code": 124,
+      "name": "MIP6-Feature-Vector",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 5447 §4.2.5"
+    },
+    {
+      "code": 126,
+      "name": "Operator-Name",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5580 §6"
+    },
+    {
+      "code": 127,
+      "name": "Location-Information",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5580 §6"
+    },
+    {
+      "code": 128,
+      "name": "Location-Data",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5580 §6"
+    },
+    {
+      "code": 343,
+      "name": "MIP-Session-Key",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5778 §6.10"
+    },
+    {
+      "code": 443,
+      "name": "Subscription-Id",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 4006 §8.46"
+    },
+    {
+      "code": 444,
+      "name": "Subscription-Id-Data",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 4006 §8.48"
+    },
+    {
+      "code": 450,
+      "name": "Subscription-Id-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 4006 §8.47"
+    },
+    {
+      "code": 462,
+      "name": "EAP-Payload",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 4072 §4.1.1"
+    },
+    {
+      "code": 464,
+      "name": "EAP-Master-Session-Key",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 4072 §4.1.3"
+    },
+    {
+      "code": 487,
+      "name": "MIP-Careof-Address",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 5778 §6.7"
+    },
+    {
+      "code": 491,
+      "name": "MIP-MN-HA-SPI",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5778 §6.4"
+    },
+    {
+      "code": 506,
+      "name": "Mobile-Node-Identifier",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 5779 §5.6"
+    },
+    {
+      "code": 508,
+      "name": "QoS-Resources",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 509,
+      "name": "Filter-Rule",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 510,
+      "name": "Filter-Rule-Precedence",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 511,
+      "name": "Classifier",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4"
+    },
+    {
+      "code": 512,
+      "name": "Classifier-ID",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 513,
+      "name": "Protocol",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 514,
+      "name": "Direction",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 515,
+      "name": "From-Spec",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4"
+    },
+    {
+      "code": 516,
+      "name": "To-Spec",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4"
+    },
+    {
+      "code": 517,
+      "name": "Negated",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 518,
+      "name": "IP-Address",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 519,
+      "name": "IP-Address-Range",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 520,
+      "name": "IP-Address-Start",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 521,
+      "name": "IP-Address-End",
+      "dataType": "Address",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 522,
+      "name": "IP-Address-Mask",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 523,
+      "name": "IP-Bit-Mask-Width",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 524,
+      "name": "MAC-Address",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 525,
+      "name": "MAC-Address-Mask",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 526,
+      "name": "MAC-Address-Mask-Pattern",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 527,
+      "name": "EUI64-Address",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 528,
+      "name": "EUI64-Address-Mask",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 529,
+      "name": "EUI64-Address-Mask-Pattern",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 530,
+      "name": "Port",
+      "dataType": "Integer32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 531,
+      "name": "Port-Range",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 532,
+      "name": "Port-Start",
+      "dataType": "Integer32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 533,
+      "name": "Port-End",
+      "dataType": "Integer32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 534,
+      "name": "Use-Assigned-Address",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 535,
+      "name": "Diffserv-Code-Point",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 536,
+      "name": "Fragmentation-Flag",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 537,
+      "name": "IP-Option",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 538,
+      "name": "IP-Option-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 539,
+      "name": "IP-Option-Value",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 540,
+      "name": "TCP-Option",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 541,
+      "name": "TCP-Option-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 542,
+      "name": "TCP-Option-Value",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 543,
+      "name": "TCP-Flags",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 544,
+      "name": "TCP-Flag-Type",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 545,
+      "name": "ICMP-Type",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 546,
+      "name": "ICMP-Type-Number",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 547,
+      "name": "ICMP-Code",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 548,
+      "name": "ETH-Option",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 549,
+      "name": "ETH-Proto-Type",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4"
+    },
+    {
+      "code": 550,
+      "name": "ETH-Ether-Type",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 551,
+      "name": "ETH-SAP",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 552,
+      "name": "VLAN-ID-Range",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 553,
+      "name": "S-VID-Start",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 554,
+      "name": "S-VID-End",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 555,
+      "name": "C-VID-Start",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 556,
+      "name": "C-VID-End",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 557,
+      "name": "User-Priority-Range",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 558,
+      "name": "Low-User-Priority",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 559,
+      "name": "High-User-Priority",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 560,
+      "name": "Time-Of-Day-Condition",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 564,
+      "name": "Day-Of-Month-Mask",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4.2.5"
+    },
+    {
+      "code": 565,
+      "name": "Month-Of-Year-Mask",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 566,
+      "name": "Absolute-Start-Time",
+      "dataType": "Time",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 567,
+      "name": "Absolute-Start-Fractional-Seconds",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 568,
+      "name": "Absolute-End-Time",
+      "dataType": "Time",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 569,
+      "name": "Absolute-End-Fractional-Seconds",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 570,
+      "name": "Timezone-Flag",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 571,
+      "name": "Timezone-Offset",
+      "dataType": "Integer32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 572,
+      "name": "Treatment-Action",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 573,
+      "name": "QoS-Profile-Id",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 574,
+      "name": "QoS-Profile-Template",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 575,
+      "name": "QoS-Semantics",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 576,
+      "name": "QoS-Parameters",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 577,
+      "name": "Excess-Treatment",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 578,
+      "name": "QoS-Capability",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 5777 §4-5"
+    },
+    {
+      "code": 581,
+      "name": "Key",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1"
+    },
+    {
+      "code": 582,
+      "name": "Key-Type",
+      "dataType": "Enumerated",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1.1"
+    },
+    {
+      "code": 583,
+      "name": "Keying-Material",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1.3"
+    },
+    {
+      "code": 584,
+      "name": "Key-Lifetime",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1.4"
+    },
+    {
+      "code": 585,
+      "name": "Key-SPI",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1.5"
+    },
+    {
+      "code": 586,
+      "name": "Key-Name",
+      "dataType": "OctetString",
+      "vendor": 0,
+      "source": "RFC 6734 §3.1.2"
+    },
+    {
+      "code": 618,
+      "name": "ERP-RK-Request",
+      "dataType": "Grouped",
+      "vendor": 0,
+      "source": "RFC 6942 §8.1"
+    },
+    {
+      "code": 619,
+      "name": "ERP-Realm",
+      "dataType": "DiameterIdentity",
+      "vendor": 0,
+      "source": "RFC 6942 §8.2"
+    },
+    {
+      "code": 1515,
+      "name": "Trust-Relationship-Update",
+      "dataType": "Enumerated",
+      "vendor": 10415,
+      "source": "3GPP TS 29.273 V18.6.0 §9.2.3.1.4"
+    },
+    {
+      "code": 302,
+      "name": "Logical-Access-ID",
+      "dataType": "OctetString",
+      "vendor": 13019,
+      "source": "ETSI ES 283 034 V2.2.0 §7.3.3"
+    }
+  ],
+  "resultCodes": []
+}

@@ -79,6 +79,7 @@ class EnumSpec:
     name: str
     source: str
     members: tuple[EnumMemberSpec, ...]
+    open: bool = False
 
 
 @dataclasses.dataclass(frozen=True)
@@ -114,8 +115,9 @@ def _check_source(source: str, where: str) -> None:
         raise GrammarError(f"{where}: missing source reference with document, version and section")
     has_rfc = re.search(r"RFC\s+\d+", source) is not None
     has_ts = re.search(r"TS\s+\d+\.\d+\s+V\d+\.\d+\.\d+", source) is not None
-    if not (has_rfc or has_ts):
-        raise GrammarError(f"{where}: source must name an RFC or a 3GPP TS with a version and section")
+    has_etsi = re.search(r"ES\s+\d+\s+\d+\s+V\d+\.\d+\.\d+", source) is not None
+    if not (has_rfc or has_ts or has_etsi):
+        raise GrammarError(f"{where}: source must name an RFC, 3GPP TS or ETSI ES with a version and section")
 
 
 def _parse_field(line: str, line_no: int) -> FieldSpec:
@@ -234,7 +236,8 @@ def parse_source(path: pathlib.Path) -> Grammar:
                 bindings.append(MessageBinding(interface, binding_app))
             if not bindings:
                 if source.startswith("RFC 6733 "):
-                    bindings.append(MessageBinding("base", message.application_id))
+                    default_interface = "common" if message.application_id == 0 else "any"
+                    bindings.append(MessageBinding(default_interface, message.application_id))
                 else:
                     raise GrammarError(f"{path}:{line}: message {name} has no Interface metadata")
             message = dataclasses.replace(message, bindings=tuple(bindings))
@@ -293,8 +296,11 @@ def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
             raise GrammarError(f"{path}: enum {avp_name} has no source")
         _check_source(source, f"{path}: enum {avp_name}")
         raw_members = entry.get("members")
-        if not isinstance(raw_members, list) or not raw_members:
-            raise GrammarError(f"{path}: enum {avp_name} must list at least one member")
+        is_open = entry.get("open", False)
+        if not isinstance(is_open, bool):
+            raise GrammarError(f"{path}: enum {avp_name} has non-boolean open flag")
+        if not isinstance(raw_members, list) or (not raw_members and not is_open):
+            raise GrammarError(f"{path}: enum {avp_name} must list at least one member unless open")
         members: list[EnumMemberSpec] = []
         for raw in raw_members:
             if not isinstance(raw, dict):
@@ -305,7 +311,7 @@ def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
             if not isinstance(name, str) or not isinstance(label, str) or type(value) is not int:
                 raise GrammarError(f"{path}: enum {avp_name} member needs name, integer value and label")
             members.append(EnumMemberSpec(name, value, label))
-        result.append(EnumSpec(avp_name, source, tuple(members)))
+        result.append(EnumSpec(avp_name, source, tuple(members), is_open))
     return tuple(result)
 
 
@@ -413,14 +419,9 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
                 raise GrammarError(f"{source_label}:{field.line}: unknown AVP reference {field.name} in group {group.name}")
     seen_keys: dict[tuple[int | None, int, str], MessageSpec] = {}
     seen_names: dict[tuple[str, str], MessageSpec] = {}
-    seen_data_names: dict[str, MessageSpec] = {}
     for message in grammar.messages:
         if not message.full_name or not message.full_name.strip():
             raise GrammarError(f"{source_label}:{message.line}: message {message.name} has no full name")
-        data_type = data_name(message.full_name)
-        if data_type in seen_data_names:
-            raise GrammarError(f"{source_label}:{message.line}: duplicate message Data type {data_type} (also line {seen_data_names[data_type].line})")
-        seen_data_names[data_type] = message
         for binding in message.bindings:
             key = (binding.application_id, message.code, message.kind)
             if key in seen_keys:
@@ -448,7 +449,7 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         if avp.wire_type != "Enumerated":
             raise GrammarError(f"{source_label}: enum catalog entry {enumeration.name} is not an Enumerated AVP")
         _check_source(enumeration.source, f"{source_label}: enum {enumeration.name}")
-        if not enumeration.members:
+        if not enumeration.members and not enumeration.open:
             raise GrammarError(f"{source_label}: enum {enumeration.name} has no values")
         member_names: set[str] = set()
         member_values: set[int] = set()
@@ -469,11 +470,6 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
     missing_enums = sorted(enumerated_names - set(enums_by_name))
     if missing_enums:
         raise GrammarError(f"{source_label}: Enumerated AVPs missing from enum catalog: {', '.join(missing_enums)}")
-    generated_other_names = {pascal(avp.name) for avp in avps if avp.wire_type == "Enumerated"}
-    generated_other_names.update(pascal(group.name) for group in grammar.groups)
-    collisions = sorted(set(seen_data_names) & generated_other_names)
-    if collisions:
-        raise GrammarError(f"{source_label}: message Data collides with enum/Grouped Data: {', '.join(collisions)}")
     state: dict[str, int] = {}
     stack: list[str] = []
     order: list[str] = []
@@ -568,6 +564,22 @@ def _source_slug(source: str, where: str) -> str:
         return "rfc4004"
     if source.startswith("RFC 5778 "):
         return "rfc5778"
+    if source.startswith("RFC 4006 "):
+        return "rfc4006"
+    if source.startswith("RFC 5580 "):
+        return "rfc5580"
+    if source.startswith("RFC 4005 "):
+        return "rfc4005"
+    if source.startswith("RFC 4072 "):
+        return "rfc4072"
+    if source.startswith("RFC 6942 "):
+        return "rfc6942"
+    if source.startswith("RFC 6734 "):
+        return "rfc6734"
+    if source.startswith("RFC 5779 "):
+        return "rfc5779"
+    if source.startswith("ETSI ES 283 034 "):
+        return "es283034"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
     if source.startswith("3GPP TS 29.061 "):
@@ -600,6 +612,8 @@ def _source_family(source: str, where: str) -> str:
         return "ietf"
     if source.startswith("3GPP TS "):
         return "3gpp"
+    if source.startswith("ETSI ES 283 034 "):
+        return "etsi"
     raise GrammarError(f"{where}: unsupported source family for generated layout: {source}")
 
 
@@ -728,14 +742,6 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 f"Avp<{avps[group_name].code}, {avps[group_name].vendor}, {pascal(group_name)}, {must}, {mask}>;"
             )
             out.append("")
-        file_messages = sorted(
-            (message for message in grammar.messages if _message_data_output_path(message) == target),
-            key=lambda message: pascal(message.name),
-        )
-        for message in file_messages:
-            out.extend([f"struct {data_name(message.full_name)}", "{"])
-            out.extend("    " + _field_declaration(field) for field in message.fields)
-            out.extend(["};", ""])
         out.extend(["}", "", "#endif", ""])
         outputs[target] = out
 
@@ -759,10 +765,14 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         out.append(f"namespace {interface}")
         out.append("{")
         for message, binding in file_entries:
+            data_type = data_name(message.full_name)
+            out.extend([f"struct {data_type}", "{"])
+            out.extend("    " + _field_declaration(field) for field in message.fields)
+            out.extend(["};", ""])
             app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}>"
             out.append(
                 f"using {pascal(message.full_name)} = "
-                f"Message<{data_name(message.full_name)}, {app_id}, {message.code}, MessageType::{message.kind}>;"
+                f"Message<{data_type}, {app_id}, {message.code}, MessageType::{message.kind}>;"
             )
             out.append("")
         out.extend(["}", "", "}", "", "#endif", ""])

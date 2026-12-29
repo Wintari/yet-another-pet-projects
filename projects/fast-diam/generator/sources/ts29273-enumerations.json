@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "enums": {
+    "AN-Trusted": {
+      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.9",
+      "members": [
+        {
+          "name": "Trusted",
+          "value": 0,
+          "label": "TRUSTED"
+        },
+        {
+          "name": "Untrusted",
+          "value": 1,
+          "label": "UNTRUSTED"
+        }
+      ]
+    },
+    "Transport-Access-Type": {
+      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.19",
+      "members": [
+        {
+          "name": "Bbf",
+          "value": 0,
+          "label": "BBF"
+        }
+      ]
+    },
+    "Non-3GPP-IP-Access": {
+      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.3",
+      "members": [
+        {
+          "name": "Non3GppSubscriptionAllowed",
+          "value": 0,
+          "label": "NON_3GPP_SUBSCRIPTION_ALLOWED"
+        },
+        {
+          "name": "Non3GppSubscriptionBarred",
+          "value": 1,
+          "label": "NON_3GPP_SUBSCRIPTION_BARRED"
+        }
+      ]
+    },
+    "Non-3GPP-IP-Access-APN": {
+      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.4",
+      "members": [
+        {
+          "name": "Non3GppApnsEnable",
+          "value": 0,
+          "label": "Non_3GPP_APNS_ENABLE"
+        },
+        {
+          "name": "Non3GppApnsDisable",
+          "value": 1,
+          "label": "Non_3GPP_APNS_DISABLE"
+        }
+      ]
+    },
+    "Trust-Relationship-Update": {
+      "source": "3GPP TS 29.273 V11.3.0 §9.2.3.1.4",
+      "members": [
+        {
+          "name": "RequestUpdate",
+          "value": 1,
+          "label": "REQUEST_UPDATE"
+        }
+      ]
+    }
+  }
+}
