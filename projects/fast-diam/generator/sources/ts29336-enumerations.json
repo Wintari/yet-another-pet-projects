@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "enums": {
+    "PLMN-ID-Requested": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.68",
+      "members": [
+        {
+          "name": "True",
+          "value": 0,
+          "label": "TRUE"
+        },
+        {
+          "name": "False",
+          "value": 1,
+          "label": "FALSE"
+        }
+      ]
+    },
+    "Service-ID": {
+      "source": "3GPP TS 29.336 V18.2.0 §6.4.3",
+      "members": [
+        {
+          "name": "DeviceTrigger",
+          "value": 0,
+          "label": "DEVICE_TRIGGER"
+        },
+        {
+          "name": "SmsMo",
+          "value": 1,
+          "label": "SMS_MO"
+        }
+      ]
+    },
+    "Priority-Indication": {
+      "source": "3GPP TS 29.368 V18.0.0 §6.4.7",
+      "members": [
+        {
+          "name": "NonPriority",
+          "value": 0,
+          "label": "Non-Priority"
+        },
+        {
+          "name": "Priority",
+          "value": 1,
+          "label": "Priority"
+        }
+      ]
+    }
+  }
+}
