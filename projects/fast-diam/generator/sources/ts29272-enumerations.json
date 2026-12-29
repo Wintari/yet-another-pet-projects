@@ -1630,6 +1630,106 @@
           "label": "RESERVED"
         }
       ]
+    },
+    "SIPTO-Local-Network-Permission": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.176",
+      "members": [
+        {
+          "name": "SiptoAtLocalNetworkAllowed",
+          "value": 0,
+          "label": "SIPTO at Local Network ALLOWED"
+        },
+        {
+          "name": "SiptoAtLocalNetworkNotallowed",
+          "value": 1,
+          "label": "SIPTO at Local Network NOTALLOWED"
+        }
+      ]
+    },
+    "Group-Service-Id": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.190",
+      "members": [
+        {
+          "name": "GroupSpecificNasLevelCongestionControl",
+          "value": 1,
+          "label": "Group specific NAS level congestion control"
+        },
+        {
+          "name": "GroupSpecificMonitoringOfNumberOfUesPresentInAGeographicalArea",
+          "value": 2,
+          "label": "Group specific Monitoring of Number of UEs present in a geographical area"
+        }
+      ]
+    },
+    "Non-IP-Data-Delivery-Mechanism": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.205",
+      "members": [
+        {
+          "name": "SgiBasedDataDelivery",
+          "value": 0,
+          "label": "SGi-BASED-DATA-DELIVERY"
+        },
+        {
+          "name": "ScefBasedDataDelivery",
+          "value": 1,
+          "label": "SCEF-BASED-DATA-DELIVERY"
+        }
+      ]
+    },
+    "PDN-Connection-Continuity": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.214",
+      "members": [
+        {
+          "name": "MaintainPdnConnection",
+          "value": 0,
+          "label": "MAINTAIN-PDN-CONNECTION"
+        },
+        {
+          "name": "DisconnectPdnConnectionWithReactivationRequest",
+          "value": 1,
+          "label": "DISCONNECT-PDN-CONNECTION-WITH-REACTIVATION-REQUEST"
+        },
+        {
+          "name": "DisconnectPdnConnectionWithoutReactivationRequest",
+          "value": 2,
+          "label": "DISCONNECT-PDN-CONNECTION-WITHOUT-REACTIVATION-REQUEST"
+        }
+      ]
+    },
+    "Aerial-UE-Subscription-Information": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.224",
+      "members": [
+        {
+          "name": "AerialUeAllowed",
+          "value": 0,
+          "label": "AERIAL_UE_ALLOWED"
+        },
+        {
+          "name": "AerialUeNotAllowed",
+          "value": 1,
+          "label": "AERIAL_UE_NOT_ALLOWED"
+        }
+      ]
+    },
+    "Operation-Mode": {
+      "source": "3GPP TS 29.272 V18.6.0 §7.3.227",
+      "members": [
+        {
+          "name": "IuMode",
+          "value": 1,
+          "label": "Iu mode"
+        },
+        {
+          "name": "WbS1Mode",
+          "value": 2,
+          "label": "WB-S1 mode"
+        },
+        {
+          "name": "NbS1Mode",
+          "value": 3,
+          "label": "NB-S1 mode"
+        }
+      ]
     }
   }
 }

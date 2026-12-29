@@ -32,32 +32,36 @@ complete, unique enum-value entries, and complete, unique bitmask-flag catalogs 
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/ietf/rfc6733.hpp              # RFC 6733 AVP vocabulary
-fastdiam/messages/ietf/common/*.hpp         # Application-ID 0 message aliases
-fastdiam/messages/ietf/any/*.hpp            # AnyApplicationId message aliases
-fastdiam/messages/ietf/accounting/*.hpp     # Application-ID 3 (Accounting) aliases
-fastdiam/avps/3gpp/ts29272.hpp              # TS 29.272 AVP vocabulary
-fastdiam/messages/3gpp/s6a/*.hpp            # fastdiam::s6a message aliases
-fastdiam/avps/etsi/es283034.hpp             # ETSI ES 283 034 dependency
-fastdiam/messages/3gpp/{sta,swm,swx,s6b}/*.hpp # TS 29.273 message aliases
-fastdiam/messages/3gpp/cx/*.hpp          # TS 29.229 Cx/Px message aliases
-fastdiam/messages/3gpp/sh/*.hpp          # TS 29.329 Sh message aliases
-fastdiam/messages/3gpp/s6m/*.hpp         # TS 29.336 S6m/S6n message aliases
-fastdiam/messages/3gpp/s6t/*.hpp         # TS 29.336 S6t message aliases
-fastdiam/messages/3gpp/s6c/*.hpp         # TS 29.338 S6c message aliases
-fastdiam/messages/3gpp/sgd/*.hpp         # TS 29.338 SGd/Gdd message aliases
+fastdiam/avps/common.hpp                  # domain common (shared across interfaces)
+fastdiam/avps/3gpp/s6a/common.hpp         # application common
+fastdiam/avps/3gpp/s6a/ulr.hpp            # per-message AVP header / composer
+fastdiam/messages/3gpp/s6a/ulr.hpp       # thin message Data + alias header
 ```
 
-The `avps` module contains one `<source>.hpp` per source; the `messages` module contains message
-headers under the interface namespace. AVP aliases use an `Avp` suffix (`SessionIdAvp`)
-and live in the flat `namespace fastdiam`; enums and Grouped Data also live there without
-`Enum`/`Data` suffixes (`AuthSessionState`, `SubscriptionData`). Message aliases use full command names (`fastdiam::s6a::UpdateLocationRequest`), and their payloads are `fastdiam::s6a::UpdateLocationRequestData`, both in the message header and interface namespace; the abbreviated name is only the file name (`ulr.hpp`).
-Directories are file layout only. The generator does not emit a
-registry alias: user code composes it. Message headers include the source TS aggregate AVP header (`fastdiam/avps/<family>/<source>.hpp`)
-and `fastdiam/core/message.hpp`; the aggregate carries the direct dependencies
-used by its message fields. Nested dependencies come through their own includes. Message headers do not include `decode.hpp` or `encode.hpp`.
+AVP headers are grouped by usage, not by TS source. The generator walks every message binding
+transitively through Grouped fields and assigns each AVP to exactly one layer: one message
+header -> `avps/<family>/<interface>/<message>.hpp`; multiple messages of one interface ->
+`avps/<family>/<interface>/common.hpp`; multiple interfaces -> `avps/common.hpp`. AVPs outside
+any message also live in `avps/common.hpp`. Source TS remains provenance metadata only.
 
-Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) are accepted as grammar markers but are not emitted into generated Data; strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional ones. Message bitmasks use reviewed `*-flags.json` catalogs: each listed bit generates an enumerator in an `enum class`, and the AVP value type becomes `Flags<Enum>` with get/set by named bit and raw value access.
+A per-message AVP header is generated for every message header, even when the message has no
+local AVPs: it then only composes the app-common header. Includes go from message header to
+its per-message AVP header to app common to domain common. A message header is thin: it
+defines only message Data and the message alias, and includes `fastdiam/core/message.hpp` plus
+its per-message AVP header.
+
+AVP aliases use an `Avp` suffix (`SessionIdAvp`) and live in the flat `namespace fastdiam`;
+enums and Grouped Data also live there without `Enum`/`Data` suffixes (`AuthSessionState`,
+`SubscriptionData`). Message aliases use full command names (`fastdiam::s6a::UpdateLocationRequest`),
+and their payloads are `fastdiam::s6a::UpdateLocationRequestData` in the message header and
+interface namespace; the abbreviated name is only the file name (`ulr.hpp`).
+
+Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) are accepted as grammar markers but are not emitted into
+generated Data; strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional
+ones. Message bitmasks use reviewed `*-flags.json` catalogs: each listed bit generates an
+enumerator in an `enum class`, and the AVP value type becomes `BitMask<Enum>` with get/set by
+named bit and raw value access. Named `Unsigned32` values may use `*-enumerations.json` catalogs;
+they generate an `enum class` used as that AVP's value type, preserving unknown numeric values.
 
 The generated headers are committed in the code repository; do not edit them by hand.
 `--check` compares all expected files and fails on missing, changed or stale generated

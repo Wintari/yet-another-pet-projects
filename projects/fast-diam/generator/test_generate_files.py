@@ -52,16 +52,13 @@ def _cross_file_parts() -> tuple[generate.AvpSpec, generate.AvpSpec, generate.Gr
 
 
 class GenerateFilesTests(unittest.TestCase):
-    def test_cross_file_grouped_dependency_is_included(self) -> None:
+    def test_message_unreferenced_avps_land_in_domain_common(self) -> None:
         outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        grouped_header = outputs[pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")]
-        self.assertIn("#include <fastdiam/avps/ietf/rfc6733.hpp>", grouped_header)
-        self.assertNotIn("#include <fastdiam/avps/3gpp/ts29272.hpp>", grouped_header)
-
-    def test_same_file_grouped_dependency_is_not_self_included(self) -> None:
-        outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        leaf_header = outputs[pathlib.Path("fastdiam/avps/ietf/rfc6733.hpp")]
-        self.assertNotIn("#include <fastdiam/avps/ietf/rfc6733.hpp>", leaf_header)
+        self.assertEqual(set(outputs), {pathlib.Path("fastdiam/avps/common.hpp")})
+        common = outputs[pathlib.Path("fastdiam/avps/common.hpp")]
+        self.assertIn("using LeafAvp", common)
+        self.assertIn("using GroupedAvp", common)
+        self.assertNotIn("#include <fastdiam/avps/common.hpp>", common)
 
     def test_enumerated_values_are_emitted(self) -> None:
         leaf, grouped, grouped_data = _cross_file_parts()
@@ -88,7 +85,7 @@ class GenerateFilesTests(unittest.TestCase):
             messages=(),
             enumerations=(enum,),
         )
-        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")]
+        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/avps/common.hpp")]
         self.assertIn("enum class TestEnum : std::uint32_t", output)
         self.assertIn("One = 1, // ONE", output)
         self.assertIn("Two = 2, // TWO", output)
@@ -150,6 +147,25 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertNotIn("namespace example\n{", message_text)
         self.assertIn("namespace fastdiam\n{", avp_text)
 
+    def test_usage_classified_avp_headers_real_grammar(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
+        grammar = generate.dataclasses.replace(
+            grammar,
+            enumerations=tuple(e for p in sorted(base.glob("*-enumerations.json")) for e in generate.load_enumerations(p)),
+            flags=tuple(e for p in sorted(base.glob("*-flags.json")) for e in generate.load_flags(p)),
+        )
+        outputs = generate.generate_files(grammar, "test")
+        self.assertIn(pathlib.Path("fastdiam/avps/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/sir.hpp"), outputs)
+        messages = [path for path in outputs if path.parts[1] == "messages"]
+        self.assertTrue(messages)
+        for message_path in messages:
+            local_avp = pathlib.Path(*("fastdiam", "avps"), *message_path.parts[2:])
+            self.assertIn(local_avp, outputs)
+        self.assertFalse(any(path.name.startswith("ts") for path in outputs))
+
     def test_real_source_covers_rfc6733(self) -> None:
         sources = sorted((pathlib.Path(__file__).resolve().parent / "sources").glob("*.md"))
         grammar = generate.combine_grammars([generate.parse_source(path) for path in sources])
@@ -192,6 +208,34 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertTrue(any(issue.startswith("Wrong-Name: registry says ") for issue in issues))
 
 
+    def test_unsigned32_named_value_enum_is_used_as_value_type(self) -> None:
+        avp = generate.AvpSpec(
+            name="Test-Named-Value",
+            code=9998,
+            vendor=0,
+            wire_type="Unsigned32",
+            must="M",
+            may="",
+            should_not="",
+            must_not="",
+            source="RFC 6733 §4.2",
+            line=1,
+        )
+        enumeration = generate.EnumSpec(
+            "Test-Named-Value",
+            "RFC 6733 §4.2",
+            (
+                generate.EnumMemberSpec("First", 1, "FIRST"),
+                generate.EnumMemberSpec("Third", 3, "THIRD"),
+            ),
+        )
+        grammar = generate.Grammar(avps=(avp,), groups=(), messages=(), enumerations=(enumeration,))
+        output = next(iter(generate.generate_files(grammar, "test").values()))
+        self.assertIn("enum class TestNamedValue : std::uint32_t", output)
+        self.assertIn("First = 1, // FIRST", output)
+        self.assertIn("using TestNamedValueAvp = Avp<9998, 0, TestNamedValue,", output)
+        self.assertNotIn("using TestNamedValue =", output)
+
     def _flag_grammar(self, *, bits=None):
         avp = generate.AvpSpec(
             name="Test-Flags",
@@ -217,8 +261,8 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 39)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 134)
+        self.assertEqual(len(flags), 40)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 135)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 
@@ -227,8 +271,8 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn("enum class TestFlags : std::uint32_t", output)
         self.assertIn("Enabled = 1U << 0, // Enabled", output)
         self.assertIn("Feature = 1U << 2, // Feature", output)
-        self.assertIn("Flags<TestFlags>", output)
-        self.assertIn("#include <fastdiam/core/flags.hpp>", output)
+        self.assertIn("BitMask<TestFlags>", output)
+        self.assertIn("#include <fastdiam/core/bitMask.hpp>", output)
 
     def test_missing_flag_catalog_is_rejected(self) -> None:
         grammar = self._flag_grammar()
