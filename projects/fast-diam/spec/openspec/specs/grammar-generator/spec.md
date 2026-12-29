@@ -32,19 +32,19 @@
 
 ### Requirement: Generated typed model
 
-Генератор SHALL создавать C++20-типы Avp<Code, Vendor, ValueT, Flags, Mask>, Grouped-структуры XxxData и тела сообщений с полями Required/Optional/Repeated согласно CCF. Он SHALL также создавать привязку схемы к полному ключу (applicationId, commandCode, R, E). Результат SHALL компилироваться с C++20 и без исключений/RTTI.
+Генератор SHALL создавать C++20-типы Avp<Code, Vendor, ValueT, Flags, Mask>, Grouped-структуры Xxx и message payload-структуры XxxData с полями Required/Optional/Repeated согласно CCF. Он SHALL также создавать привязку схемы к полному ключу (applicationId, commandCode, R, E). Результат SHALL компилироваться с C++20 и без исключений/RTTI.
 
 #### Scenario: Compiling generated header
 - **WHEN** генератор выдал заголовок выбранного среза
 - **THEN** он компилируется как C++20 с -fno-exceptions -fno-rtti вместе с fastdiam::core
 
-### Requirement: AVP and grouped naming
+### Requirement: AVP, enum, Data and message naming
 
-Сгенерированный тип AVP SHALL называться именем из спецификации; для Grouped payload SHALL использоваться суффикс Data. Суффикс Avp SHALL появляться только при реальном конфликте имён. Для primitive AVP отдельный Data-тип SHALL не создаваться.
+AVP aliases SHALL иметь суффикс `Avp` и находиться в flat `namespace fastdiam` (`SessionIdAvp`, `SupportedFeaturesAvp`). Enum-типы SHALL называться именем AVP без суффикса (`AuthSessionState`), а Data-структуры Grouped AVP — именем AVP без суффикса (`SupportedFeatures`); для primitive AVP отдельный Data-тип SHALL NOT создаваться. Message alias SHALL называться полным именем команды (`fastdiam::s6a::UpdateLocationRequest`), его payload Data — полным именем с суффиксом `Data` (`fastdiam::UpdateLocationRequestData`). Короткое имя сообщения (`Ulr`) SHALL использоваться только для имени файла.
 
 #### Scenario: Generated Grouped and primitive names
-- **WHEN** спецификация содержит Grouped AVP SupportedFeatures и primitive AVP SessionId
-- **THEN** сгенерированы SupportedFeatures, SupportedFeaturesData и SessionId без лишнего Data-типа
+- **WHEN** спецификация содержит Grouped AVP SupportedFeatures, Enumerated AVP Auth-Session-State и primitive AVP SessionId
+- **THEN** сгенерированы `SupportedFeatures` (Data), `SupportedFeaturesAvp` (alias), `AuthSessionState` (enum) и `SessionIdAvp`; отдельных `Data`-типов для primitive AVP нет
 
 ### Requirement: Deterministic generated output
 
@@ -66,13 +66,13 @@
 - **WHEN** генерация выполнена успешно
 - **THEN** исходные данные остаются в контейнере, а C++-результат лежит в fastDiam и участвует в сборке
 
-### Requirement: Generated header layout and flat namespace
+### Requirement: Generated header layout and namespaces
 
-Генератор SHALL писать AVP-заголовки в `fastdiam/avps/<source>/avps.hpp`, message-заголовки — в `fastdiam/messages/<source>/<message>.hpp`; ядро уже лежит в `fastdiam/core/`. `fastdiam/` в корне репозитория — единственный build include root, без модульных `*/include`. Публичные include-пути — `<fastdiam/avps/...>` и `<fastdiam/messages/...>`. CMake SHALL иметь BUILD_INTERFACE = корень репозитория, INSTALL_INTERFACE = ${CMAKE_INSTALL_INCLUDEDIR} и install SHALL раскладывать заголовки в `include/fastdiam/`. Все типы SHALL оставаться в плоском `namespace fastdiam`.
+Генератор SHALL писать AVP-заголовки в `fastdiam/avps/<family>/<source>.hpp`, message-заголовки — в `fastdiam/messages/<family>/<interface>/<message>.hpp`, где family — `ietf` или `3gpp`; ядро уже лежит в `fastdiam/core/`. `fastdiam/` в корне репозитория — единственный build include root, без модульных `*/include`. Публичные include-пути — `<fastdiam/avps/...>` и `<fastdiam/messages/...>`. CMake SHALL иметь BUILD_INTERFACE = корень репозитория, INSTALL_INTERFACE = ${CMAKE_INSTALL_INCLUDEDIR} и install SHALL раскладывать заголовки в `include/fastdiam/`. AVP aliases SHALL иметь суффикс `Avp` и находиться в flat `namespace fastdiam`; enum и message/group Data SHALL также находиться в `fastdiam`, но без суффиксов `Enum`/`Data`. Message aliases SHALL находиться в `namespace fastdiam::<interface>`.
 
 #### Scenario: RFC 6733 messages and shared AVPs
 - **WHEN** генератор обрабатывает source RFC 6733
-- **THEN** 14 message-заголовков находятся в `fastdiam/messages/base/` (namespace `fastdiam::base`), AVP и Data — в `fastdiam/avps/rfc6733.hpp`; типы доступны как `fastdiam::base::Cer`, `fastdiam::base::Rar`, `fastdiam::SessionId`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
+- **THEN** 14 message-заголовков находятся в `fastdiam/messages/ietf/base/` (namespace `fastdiam::base`), AVP и Data — в `fastdiam/avps/ietf/rfc6733.hpp`; типы доступны как `fastdiam::base::CapabilitiesExchangeRequest`, `fastdiam::base::ReAuthRequest`, `fastdiam::SessionIdAvp`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
 
 #### Scenario: Messages module includes
 - **WHEN** code repository is configured after generation
@@ -80,7 +80,7 @@
 
 #### Scenario: Registry is user-composed
 - **WHEN** сгенерированные сообщения используются с `decode`
-- **THEN** генератор не выпускает registry alias, а пользователь собирает `MessageRegistry<Cer, Cea, ...>` сам.
+- **THEN** генератор не выпускает registry alias, а пользователь собирает `MessageRegistry<fastdiam::base::CapabilitiesExchangeRequest, fastdiam::base::CapabilitiesExchangeAnswer, ...>` сам.
 
 #### Scenario: Deterministic multi-file check
 - **WHEN** запущен `--check` и хотя бы один ожидаемый файл отсутствует, отличается или появился лишний сгенерированный заголовок
@@ -107,8 +107,8 @@
 Сгенерированный AVP-заголовок SHALL включать только заголовки других сгенерированных файлов, определяющие непосредственно используемые AVP из его `Grouped`-полей и message-Data этого файла. Для `Grouped` внутри того же файла обход SHALL продолжаться; во внешний `Grouped`-заголовок SHALL добавляться только прямая include-директива, а его собственные зависимости SHALL подключаться его собственными include. Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
 
 #### Scenario: Grouped AVP references an AVP from another generated header
-- **WHEN** `Grouped` AVP из `fastdiam/avps/ts29272.hpp` содержит поле AVP из `fastdiam/avps/rfc6733.hpp`
-- **THEN** сгенерированный `ts29272.hpp` содержит `#include <fastdiam/avps/rfc6733.hpp>` и не содержит собственный include.
+- **WHEN** `Grouped` AVP из `fastdiam/avps/3gpp/ts29272.hpp` содержит поле AVP из `fastdiam/avps/ietf/rfc6733.hpp`
+- **THEN** сгенерированный `ts29272.hpp` содержит `#include <fastdiam/avps/ietf/rfc6733.hpp>` и не содержит собственный include.
 
 #### Scenario: Nested cross-file dependency is indirect
 - **WHEN** Grouped-поле ссылается на Grouped из другого файла, который ссылается на AVP из третьего файла
@@ -119,15 +119,15 @@
 - **THEN** собственный заголовок не включается, а остальные include-директивы детерминированно отсортированы.
 
 #### Scenario: Message header includes only its aggregate AVP header
-- **WHEN** message из `fastdiam/messages/s6/idr.hpp` использует AVP из нескольких файлов
-- **THEN** message-заголовок включает только `fastdiam/avps/ts29272.hpp` и `fastdiam/core/message.hpp`, а индивидуальные AVP-заголовки подключаются из aggregate.
+- **WHEN** message из `fastdiam/messages/3gpp/s6a/idr.hpp` использует AVP из нескольких файлов
+- **THEN** message-заголовок включает только `fastdiam/avps/3gpp/ts29272.hpp` и `fastdiam/core/message.hpp`, а индивидуальные AVP-заголовки подключаются из aggregate.
 
 ### Requirement: Enumerated AVP values are generated from a reviewed catalog
 
 Каждый Enumerated AVP SHALL получать все значения из reviewed enum-каталога `generator/sources/*-enumerations.json` (в Phase 0 — `rfc6733-enumerations.json`); пустой `enum class` SHALL NOT генерироваться. Каталог SHALL задавать source, имя, uint32-value и label каждого члена; генератор SHALL проверять полноту AVP, уникальность имён и значений до записи.
 
 #### Scenario: Auth-Session-State values
-- **WHEN** сгенерирован `AuthSessionStateEnum`
+- **WHEN** сгенерирован `AuthSessionState`
 - **THEN** он содержит `StateMaintained = 0` и `NoStateMaintained = 1`.
 
 #### Scenario: Missing catalog entry blocks generation

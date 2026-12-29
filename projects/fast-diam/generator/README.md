@@ -1,11 +1,11 @@
 # fastDiam grammar generator
 
 This directory is outside the fastDiam code repository. It contains the reviewed source
-extract and the deterministic offline generator for the RFC 6733 Diameter Base Protocol grammar.
+extract and the deterministic offline generator for the reviewed Diameter protocol grammars.
 
 ## Sources
 
-`sources/*.md` a`sources/rfc6733.md` is the reviewed grammar input: all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags. `sources/rfc6733-enumerations.json` is the reviewed enum catalog for those AVPs. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+`sources/*.md` are reviewed grammar inputs; `sources/rfc6733.md` covers all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags, and `sources/rfc6733-enumerations.json` is its reviewed enum catalog. TS sources and their enum catalogs use the same format. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
 
 `sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types.
 
@@ -32,14 +32,20 @@ complete, unique enum-value entries before writing anything.
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/rfc6733.hpp                   # RFC 6733 AVP vocabulary + CerData..AcaData
-fastdiam/messages/base/*.hpp                # fastdiam::base message aliases
+fastdiam/avps/ietf/rfc6733.hpp              # RFC 6733 AVP vocabulary
+fastdiam/messages/ietf/base/*.hpp           # fastdiam::base message aliases
+fastdiam/avps/3gpp/ts29272.hpp              # TS 29.272 AVP vocabulary
+fastdiam/messages/3gpp/s6a/*.hpp            # fastdiam::s6a message aliases
 ```
 
-The `avps` module contains one `avps.hpp` per source; the `messages` module contains message
-headers per source. All generated types live in the flat
-`namespace fastdiam`; directories are file layout only. The generator does not emit a
-registry alias: user code composes it. Message headers include the source TS aggregate AVP header (`fastdiam/avps/<source>.hpp`)
+The `avps` module contains one `<source>.hpp` per source; the `messages` module contains message
+headers under the interface namespace. AVP aliases use an `Avp` suffix (`SessionIdAvp`)
+and live in the flat `namespace fastdiam`; enums and Grouped Data also live there without
+`Enum`/`Data` suffixes (`AuthSessionState`, `SubscriptionData`). Message aliases use full
+command names (`fastdiam::s6a::UpdateLocationRequest`), and their payloads are
+`UpdateLocationRequestData`; the abbreviated name is only the file name (`ulr.hpp`).
+Directories are file layout only. The generator does not emit a
+registry alias: user code composes it. Message headers include the source TS aggregate AVP header (`fastdiam/avps/<family>/<source>.hpp`)
 and `fastdiam/core/message.hpp`; the aggregate carries the direct dependencies
 used by its message fields. Nested dependencies come through their own includes. Message headers do not include `decode.hpp` or `encode.hpp`.
 

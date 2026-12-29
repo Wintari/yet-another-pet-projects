@@ -54,14 +54,14 @@ def _cross_file_parts() -> tuple[generate.AvpSpec, generate.AvpSpec, generate.Gr
 class GenerateFilesTests(unittest.TestCase):
     def test_cross_file_grouped_dependency_is_included(self) -> None:
         outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        grouped_header = outputs[pathlib.Path("fastdiam/avps/ts29272.hpp")]
-        self.assertIn("#include <fastdiam/avps/rfc6733.hpp>", grouped_header)
-        self.assertNotIn("#include <fastdiam/avps/ts29272.hpp>", grouped_header)
+        grouped_header = outputs[pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")]
+        self.assertIn("#include <fastdiam/avps/ietf/rfc6733.hpp>", grouped_header)
+        self.assertNotIn("#include <fastdiam/avps/3gpp/ts29272.hpp>", grouped_header)
 
     def test_same_file_grouped_dependency_is_not_self_included(self) -> None:
         outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        leaf_header = outputs[pathlib.Path("fastdiam/avps/rfc6733.hpp")]
-        self.assertNotIn("#include <fastdiam/avps/rfc6733.hpp>", leaf_header)
+        leaf_header = outputs[pathlib.Path("fastdiam/avps/ietf/rfc6733.hpp")]
+        self.assertNotIn("#include <fastdiam/avps/ietf/rfc6733.hpp>", leaf_header)
 
     def test_enumerated_values_are_emitted(self) -> None:
         leaf, grouped, grouped_data = _cross_file_parts()
@@ -88,10 +88,10 @@ class GenerateFilesTests(unittest.TestCase):
             messages=(),
             enumerations=(enum,),
         )
-        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/avps/ts29272.hpp")]
-        self.assertIn("enum class TestEnumEnum : std::uint32_t", output)
-        self.assertIn("One = 1U, // ONE", output)
-        self.assertIn("Two = 2U, // TWO", output)
+        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/avps/3gpp/ts29272.hpp")]
+        self.assertIn("enum class TestEnum : std::uint32_t", output)
+        self.assertIn("One = 1, // ONE", output)
+        self.assertIn("Two = 2, // TWO", output)
 
     def test_missing_enum_catalog_entry_is_rejected(self) -> None:
         leaf, grouped, grouped_data = _cross_file_parts()
@@ -109,11 +109,11 @@ class GenerateFilesTests(unittest.TestCase):
         field = generate._parse_field("* [ AVP ]", 1)
         self.assertEqual(
             generate._field_declaration(field),
-            "Repeated<RawAvp, 0U, std::numeric_limits<std::size_t>::max()> extraAvps;",
+            "Repeated<RawAvp, 0, std::numeric_limits<std::size_t>::max()> extraAvps;",
         )
         self.assertEqual(
             generate._field_declaration(field, "avps"),
-            "Repeated<RawAvp, 0U, std::numeric_limits<std::size_t>::max()> avps;",
+            "Repeated<RawAvp, 0, std::numeric_limits<std::size_t>::max()> avps;",
         )
 
 
