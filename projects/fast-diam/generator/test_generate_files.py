@@ -51,14 +51,35 @@ def _cross_file_parts() -> tuple[generate.AvpSpec, generate.AvpSpec, generate.Gr
     return grammar.avps[0], grammar.avps[1], grammar.groups[0]
 
 
+def add_usage_message(grammar: generate.Grammar, field_names: tuple[str, ...]) -> generate.Grammar:
+    fields = tuple(generate.FieldSpec(name, "optional", 0, 1, 1) for name in field_names)
+    message = generate.MessageSpec(
+        name="test-message",
+        code=999,
+        application_id=1,
+        kind="Request",
+        fields=fields,
+        source=grammar.avps[0].source,
+        line=1,
+        full_name="Test-Request",
+        bindings=(generate.MessageBinding("example", 1),),
+    )
+    return generate.dataclasses.replace(grammar, messages=(message,))
+
+
 class GenerateFilesTests(unittest.TestCase):
-    def test_message_unreferenced_avps_land_in_domain_common(self) -> None:
-        outputs = generate.generate_files(make_cross_file_grammar(), "test")
-        self.assertEqual(set(outputs), {pathlib.Path("fastdiam/avps/common.hpp")})
-        common = outputs[pathlib.Path("fastdiam/avps/common.hpp")]
-        self.assertIn("using LeafAvp", common)
-        self.assertIn("using GroupedAvp", common)
-        self.assertNotIn("#include <fastdiam/avps/common.hpp>", common)
+    def test_unreferenced_avps_are_not_generated(self) -> None:
+        grammar = make_cross_file_grammar()
+        outputs = generate.generate_files(grammar, "test")
+        self.assertEqual(set(outputs), {
+            pathlib.Path("fastdiam/avps/common.hpp"),
+            pathlib.Path("fastdiam/avps/ietf/common.hpp"),
+            pathlib.Path("fastdiam/avps/3gpp/common.hpp"),
+        })
+        all_text = "\n".join(outputs.values())
+        self.assertNotIn("using LeafAvp", all_text)
+        self.assertNotIn("using GroupedAvp", all_text)
+        self.assertEqual(set(generate.unused_avps(grammar)), {"Leaf-Avp", "Grouped-Avp"})
 
     def test_enumerated_values_are_emitted(self) -> None:
         leaf, grouped, grouped_data = _cross_file_parts()
@@ -85,7 +106,8 @@ class GenerateFilesTests(unittest.TestCase):
             messages=(),
             enumerations=(enum,),
         )
-        output = generate.generate_files(grammar, "test")[pathlib.Path("fastdiam/avps/common.hpp")]
+        grammar = add_usage_message(grammar, ("Test-Enum",))
+        output = next(text for text in generate.generate_files(grammar, "test").values() if "enum class TestEnum" in text)
         self.assertIn("enum class TestEnum : std::uint32_t", output)
         self.assertIn("One = 1, // ONE", output)
         self.assertIn("Two = 2, // TWO", output)
@@ -159,6 +181,18 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn(pathlib.Path("fastdiam/avps/common.hpp"), outputs)
         self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/common.hpp"), outputs)
         self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/sir.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/avps/ietf/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/avps/etsi/common.hpp"), outputs)
+        self.assertEqual(set(generate.unused_avps(grammar)), {
+            "Authorization-Lifetime",
+            "Auth-Grace-Period",
+            "Session-Binding",
+            "Session-Server-Failover",
+            "Multi-Round-Time-Out",
+            "Supported-Applications",
+            "Trust-Relationship-Update",
+        })
         messages = [path for path in outputs if path.parts[1] == "messages"]
         self.assertTrue(messages)
         for message_path in messages:
@@ -230,7 +264,8 @@ class GenerateFilesTests(unittest.TestCase):
             ),
         )
         grammar = generate.Grammar(avps=(avp,), groups=(), messages=(), enumerations=(enumeration,))
-        output = next(iter(generate.generate_files(grammar, "test").values()))
+        grammar = add_usage_message(grammar, ("Test-Named-Value",))
+        output = next(text for text in generate.generate_files(grammar, "test").values() if "enum class TestNamedValue" in text)
         self.assertIn("enum class TestNamedValue : std::uint32_t", output)
         self.assertIn("First = 1, // FIRST", output)
         self.assertIn("using TestNamedValueAvp = Avp<9998, 0, TestNamedValue,", output)
@@ -267,7 +302,8 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 
     def test_flag_catalog_generates_enum_and_flags_value_type(self) -> None:
-        output = next(iter(generate.generate_files(self._flag_grammar(), "test").values()))
+        grammar = add_usage_message(self._flag_grammar(), ("Test-Flags",))
+        output = next(text for text in generate.generate_files(grammar, "test").values() if "enum class TestFlags" in text)
         self.assertIn("enum class TestFlags : std::uint32_t", output)
         self.assertIn("Enabled = 1U << 0, // Enabled", output)
         self.assertIn("Feature = 1U << 2, // Feature", output)

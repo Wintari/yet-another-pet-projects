@@ -767,7 +767,25 @@ def _message_avp_output_path(message: MessageSpec, interface: str) -> pathlib.Pa
     return pathlib.Path("fastdiam/avps") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
 
 
-def _avp_usage_targets(grammar: Grammar) -> tuple[dict[str, pathlib.Path], set[pathlib.Path], set[pathlib.Path]]:
+def unused_avps(grammar: Grammar) -> tuple[str, ...]:
+    avps = {avp.name: avp for avp in grammar.avps}
+    groups = {group.name: group for group in grammar.groups}
+    reachable: set[str] = set()
+    for message in grammar.messages:
+        pending = [field.name for field in message.fields if field.name != "AVP"]
+        while pending:
+            name = pending.pop()
+            if name in reachable:
+                continue
+            reachable.add(name)
+            if avps[name].wire_type == "Grouped":
+                pending.extend(field.name for field in groups[name].fields if field.name != "AVP")
+    return tuple(sorted(avp.name for avp in grammar.avps if avp.name not in reachable))
+
+
+def _avp_usage_targets(
+    grammar: Grammar,
+) -> tuple[dict[str, pathlib.Path], set[pathlib.Path], set[pathlib.Path], set[pathlib.Path]]:
     avps = {avp.name: avp for avp in grammar.avps}
     groups = {group.name: group for group in grammar.groups}
     usage: dict[str, set[pathlib.Path]] = {avp.name: set() for avp in grammar.avps}
@@ -790,7 +808,10 @@ def _avp_usage_targets(grammar: Grammar) -> tuple[dict[str, pathlib.Path], set[p
             app_common_targets.add(local_target.parent / "common.hpp")
             for name in reached:
                 usage[name].add(local_target)
-    domain_target = pathlib.Path("fastdiam/avps/common.hpp")
+    base_target = pathlib.Path("fastdiam/avps/common.hpp")
+    families = {_source_family(avp.source, avp.name) for avp in grammar.avps}
+    families.update(target.parts[2] for target in message_targets)
+    domain_targets = {pathlib.Path("fastdiam/avps") / family / "common.hpp" for family in families}
     targets: dict[str, pathlib.Path] = {}
     for avp in grammar.avps:
         targets_used = usage[avp.name]
@@ -798,15 +819,29 @@ def _avp_usage_targets(grammar: Grammar) -> tuple[dict[str, pathlib.Path], set[p
             targets[avp.name] = next(iter(targets_used))
         elif targets_used:
             scopes = {(target.parts[2], target.parts[3]) for target in targets_used}
+            families_used = {target.parts[2] for target in targets_used}
             if len(scopes) == 1:
                 family, interface = next(iter(scopes))
                 targets[avp.name] = pathlib.Path("fastdiam/avps") / family / interface / "common.hpp"
+            elif len(families_used) == 1:
+                family = next(iter(families_used))
+                targets[avp.name] = pathlib.Path("fastdiam/avps") / family / "common.hpp"
             else:
-                targets[avp.name] = domain_target
+                targets[avp.name] = base_target
         else:
-            targets[avp.name] = domain_target
-    return targets, message_targets, app_common_targets
+            family = _source_family(avp.source, avp.name)
+            targets[avp.name] = pathlib.Path("fastdiam/avps") / family / "common.hpp"
+    return targets, message_targets, app_common_targets, domain_targets
 
+
+def _avp_header_parent(target: pathlib.Path, base_target: pathlib.Path) -> pathlib.Path | None:
+    if target == base_target:
+        return None
+    if target.name != "common.hpp":
+        return target.parent / "common.hpp"
+    if len(target.parts) == 4:
+        return base_target
+    return pathlib.Path(*target.parts[:3]) / "common.hpp"
 
 
 def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, str]:
@@ -815,14 +850,16 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     group_order = validate(grammar, source_label)[1]
     enum_values = {enumeration.name: enumeration.members for enumeration in grammar.enumerations}
     flag_specs = {flag.name: flag for flag in grammar.flags}
-    avp_target, message_avp_targets, app_common_targets = _avp_usage_targets(grammar)
-    domain_target = pathlib.Path("fastdiam/avps/common.hpp")
-    avp_targets = set(avp_target.values()) | message_avp_targets | app_common_targets | {domain_target}
+    avp_target, message_avp_targets, app_common_targets, domain_common_targets = _avp_usage_targets(grammar)
+    unused = set(unused_avps(grammar))
+    avp_target = {name: target for name, target in avp_target.items() if name not in unused}
+    base_target = pathlib.Path("fastdiam/avps/common.hpp")
+    avp_targets = set(avp_target.values()) | message_avp_targets | app_common_targets | domain_common_targets | {base_target}
 
     outputs: dict[pathlib.Path, list[str]] = {}
 
     for target in sorted(avp_targets, key=lambda value: value.as_posix()):
-        file_avps = [avp for avp in grammar.avps if avp_target[avp.name] == target]
+        file_avps = [avp for avp in grammar.avps if avp_target.get(avp.name) == target]
         enums = sorted((avp for avp in file_avps if avp.name in enum_values), key=lambda a: pascal(a.name))
         primitives = sorted(
             (avp for avp in file_avps if avp.wire_type not in ("Grouped", "Enumerated") and avp.name not in enum_values),
@@ -831,15 +868,15 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         dependency_fields = [avp.name for avp in file_avps]
         dependencies = _avp_dependencies(dependency_fields, avps, groups, avp_target, target)
         dependencies.discard(target)
-        if target == domain_target:
-            parent = None
-            allowed = {target}
-        elif target.name == "common.hpp":
-            parent = domain_target
-            allowed = {target, parent}
-        else:
-            parent = target.parent / "common.hpp"
-            allowed = {target, parent, domain_target}
+        parent = _avp_header_parent(target, base_target)
+        ancestors = {target}
+        cursor = parent
+        while cursor is not None:
+            ancestors.add(cursor)
+            cursor = _avp_header_parent(cursor, base_target)
+        allowed = set(ancestors)
+        if target in domain_common_targets:
+            allowed.update(domain_common_targets)
         if not dependencies <= allowed:
             unexpected = ", ".join(sorted(path.as_posix() for path in dependencies - allowed))
             raise GrammarError(f"{source_label}: AVP dependency crosses scope level from {target}: {unexpected}")
@@ -855,6 +892,10 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             includes.append("#include <fastdiam/core/bitMask.hpp>")
         if parent is not None:
             includes.append(f"#include <{parent.as_posix()}>")
+        includes.extend(
+            f"#include <{dependency.as_posix()}>"
+            for dependency in sorted(dependencies - ancestors, key=lambda value: value.as_posix())
+        )
         out = _open_generated_file(target, source_label, includes)
         for avp in enums:
             out.extend([
@@ -895,7 +936,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             )
         out.append("")
         for group_name in group_order:
-            if avp_target[group_name] != target:
+            if avp_target.get(group_name) != target:
                 continue
             group = groups[group_name]
             out.extend([f"struct {pascal(group_name)}", "{"])
@@ -1010,6 +1051,8 @@ def main() -> int:
             relative: _format_cpp(text, _output_path(relative, args.out))
             for relative, text in generate_files(grammar, label).items()
         }
+        for name in unused_avps(grammar):
+            print(f"warning: unused AVP (not reachable from any message): {name}", file=sys.stderr)
     except GrammarError as error:
         print(f"grammar error: {error}", file=sys.stderr)
         return 1

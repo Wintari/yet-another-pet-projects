@@ -104,19 +104,31 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 
 ### Requirement: AVP headers are layered by message usage
 
-Генератор SHALL раскладывать AVP-заголовки по области использования, транзитивно обходя ссылки сообщений через поля Grouped, а не по источнику TS. AVP, достижимый только из одного generated message-заголовка, SHALL находиться в per-message AVP-заголовке `fastdiam/avps/<family>/<interface>/<message>.hpp`. AVP, используемый несколькими message-заголовками одного `<family>/<interface>`, SHALL находиться в `fastdiam/avps/<family>/<interface>/common.hpp`. AVP, используемый message-заголовками разных interface, SHALL находиться в domain-common заголовке `fastdiam/avps/common.hpp`. AVP вне любого message SHALL также находиться в domain-common заголовке. Source TS SHALL оставаться только provenance, а не компонентом пути.
+Генератор SHALL раскладывать AVP-заголовки по области использования, транзитивно обходя ссылки сообщений через поля Grouped, а не по источнику TS. AVP, достижимый только из одного generated message-заголовка, SHALL находиться в per-message AVP-заголовке `fastdiam/avps/<family>/<interface>/<message>.hpp`. AVP, используемый несколькими message-заголовками одного `<family>/<interface>`, SHALL находиться в `fastdiam/avps/<family>/<interface>/common.hpp`. AVP, используемый message-заголовками нескольких interface одного семейства, SHALL находиться в domain-common заголовке `fastdiam/avps/<family>/common.hpp`. AVP, используемый message-заголовками разных семейств, SHALL находиться в base-заголовке `fastdiam/avps/common.hpp`. Source TS SHALL оставаться только provenance, а не компонентом пути.
 
-Для каждого message-заголовка SHALL всегда генерироваться соответствующий per-message AVP-заголовок, даже если локальных AVP нет; тогда он SHALL быть компоновщиком, который включает только app-common. Per-message AVP-заголовок SHALL включать app-common, app-common SHALL включать domain-common. Include-зависимости SHALL идти только на тот же или более общий уровень; генератор SHALL отклонять зависимость на более узкий уровень. Message-заголовок SHALL оставаться тонким: он содержит только message Data/alias, включает `fastdiam/core/message.hpp` и свой per-message AVP-заголовок. Устаревшие per-source aggregate-заголовки `fastdiam/avps/<family>/<ts>.hpp` SHALL NOT генерироваться.
+AVP, недостижимый ни из одного message через Grouped-поля, SHALL не считаться нормальным состоянием: генератор SHALL печатать warning с его именем в stderr и не SHALL завершаться из-за него ошибкой. Такой unused AVP SHALL NOT генерироваться в C++-заголовках.
+
+Для каждого message-заголовка SHALL всегда генерироваться соответствующий per-message AVP-заголовок, даже если локальных AVP нет; тогда он SHALL быть компоновщиком, который включает только app-common. Per-message AVP-заголовок SHALL включать app-common, app-common SHALL включать domain-common, а domain-common SHALL включать base-common. Include-зависимости SHALL идти на тот же или более общий уровень; domain-common MAY включать domain-common другого семейства. Генератор SHALL отклонять зависимость на более узкий уровень. Message-заголовок SHALL оставаться тонким: он содержит только message Data/alias, включает `fastdiam/core/message.hpp` и свой per-message AVP-заголовок. Устаревшие per-source aggregate-заголовки `fastdiam/avps/<family>/<ts>.hpp` SHALL NOT генерироваться.
 
 #### Scenario: AVP used only by one message is local
 
 - **WHEN** `SIR-Flags` используется только message-заголовком `fastdiam/messages/3gpp/s6m/sir.hpp`
 - **THEN** он определён в `fastdiam/avps/3gpp/s6m/sir.hpp`, а message-заголовок включает этот per-message AVP-заголовок.
 
-#### Scenario: AVP shared by interfaces goes to domain common
+#### Scenario: AVP shared by 3GPP interfaces goes to 3GPP domain common
 
-- **WHEN** `Supported-Features` используется message-заголовками разных application
-- **THEN** он определён в `fastdiam/avps/common.hpp`, а app-common заголовки включают его.
+- **WHEN** `Supported-Features` используется message-заголовками нескольких 3GPP interface
+- **THEN** он определён в `fastdiam/avps/3gpp/common.hpp`.
+
+#### Scenario: AVP shared across families goes to base common
+
+- **WHEN** `Session-Id` используется message-заголовками из семейств 3gpp и ietf
+- **THEN** он определён в `fastdiam/avps/common.hpp`, который подключают domain-common заголовки.
+
+#### Scenario: Unused AVP is a generator warning
+
+- **WHEN** AVP не достижим ни из одного message через Grouped-поля
+- **THEN** генератор печатает warning с именем этого AVP в stderr, а AVP не попадает в сгенерированные заголовки.
 
 #### Scenario: Message without local AVPs still has a composer
 
