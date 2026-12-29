@@ -2061,7 +2061,9 @@
       "name": "User-Data",
       "dataType": "OctetString",
       "vendor": 10415,
-      "aliases": ["Sh-User-Data"]
+      "aliases": [
+        "Sh-User-Data"
+      ]
     },
     {
       "code": 703,
@@ -7755,7 +7757,10 @@
       "code": 3149,
       "name": "Event-handling",
       "dataType": "Unsigned32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Event-Handling"
+      ]
     },
     {
       "code": 3150,
@@ -7915,14 +7920,14 @@
     },
     {
       "code": 3176,
-      "name": "Group-User-Identifier",
-      "dataType": "Grouped",
+      "name": "NIA-Flags",
+      "dataType": "Unsigned32",
       "vendor": 10415
     },
     {
       "code": 3177,
-      "name": "NIA-Flags",
-      "dataType": "Unsigned32",
+      "name": "Group-User-Identifier",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
@@ -9855,7 +9860,10 @@
       "code": 4209,
       "name": "Number-Of-UEs",
       "dataType": "Unsigned32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Number-of-UEs"
+      ]
     },
     {
       "code": 4210,
