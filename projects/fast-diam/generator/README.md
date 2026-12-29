@@ -32,7 +32,8 @@ complete, unique enum-value entries, and complete, unique bitmask-flag catalogs 
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/common.hpp                  # domain common (shared across interfaces)
+fastdiam/avps/common.hpp                  # base (shared across families)
+fastdiam/avps/3gpp/common.hpp             # 3GPP domain common
 fastdiam/avps/3gpp/s6a/common.hpp         # application common
 fastdiam/avps/3gpp/s6a/ulr.hpp            # per-message AVP header / composer
 fastdiam/messages/3gpp/s6a/ulr.hpp       # thin message Data + alias header
@@ -41,12 +42,13 @@ fastdiam/messages/3gpp/s6a/ulr.hpp       # thin message Data + alias header
 AVP headers are grouped by usage, not by TS source. The generator walks every message binding
 transitively through Grouped fields and assigns each AVP to exactly one layer: one message
 header -> `avps/<family>/<interface>/<message>.hpp`; multiple messages of one interface ->
-`avps/<family>/<interface>/common.hpp`; multiple interfaces -> `avps/common.hpp`. AVPs outside
-any message also live in `avps/common.hpp`. Source TS remains provenance metadata only.
+`avps/<family>/<interface>/common.hpp`; multiple interfaces of one family -> `avps/<family>/common.hpp`;
+multiple families -> `avps/common.hpp` (base). AVPs outside any message are reported as a generator warning and are not generated. Source TS
+remains provenance metadata only.
 
 A per-message AVP header is generated for every message header, even when the message has no
 local AVPs: it then only composes the app-common header. Includes go from message header to
-its per-message AVP header to app common to domain common. A message header is thin: it
+its per-message AVP header to app common to domain common to base common. A message header is thin: it
 defines only message Data and the message alias, and includes `fastdiam/core/message.hpp` plus
 its per-message AVP header.
 
