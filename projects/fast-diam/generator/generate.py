@@ -734,7 +734,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 continue
             group = groups[group_name]
             out.extend([f"struct {pascal(group_name)}", "{"])
-            out.extend("    " + _field_declaration(field, "avps") for field in group.fields)
+            out.extend("    " + _field_declaration(field, "avps") for field in group.fields if field.name != "AVP")
             out.extend(["};", ""])
             must, mask = _flag_arguments(avps[group_name], group_name)
             out.append(
@@ -767,7 +767,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         for message, binding in file_entries:
             data_type = data_name(message.full_name)
             out.extend([f"struct {data_type}", "{"])
-            out.extend("    " + _field_declaration(field) for field in message.fields)
+            out.extend("    " + _field_declaration(field) for field in message.fields if field.name != "AVP")
             out.extend(["};", ""])
             app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}>"
             out.append(

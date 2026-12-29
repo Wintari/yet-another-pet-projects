@@ -158,17 +158,17 @@ Message с CCF-заголовком без числового Application-ID SHA
 - **WHEN** в CCF нет числового application-id и нет metadata
 - **THEN** генератор завершается GrammarError до записи файлов
 
-### Requirement: Wildcard AVP grammar fields
+### Requirement: Wildcard AVP grammar fields are validated but not emitted
 
-Генератор SHALL принимать `*[AVP]` и `1*{AVP}` только как последнее repeated-поле сообщения или группы. Такое поле SHALL генерироваться как `Repeated<RawAvp>`; в message оно называется `extraAvps`, в группе — `avps`. Wildcard-поле SHALL исключаться из поиска AVP-зависимостей и проверки циклов.
+Генератор SHALL принимать `*[AVP]` и `1*{AVP}` только как последнее repeated-поле сообщения или группы, но SHALL NOT генерировать для wildcard поле (вроде `extraAvps`) или `RawAvp`-член в сгенерированных Data. Wildcard-поле SHALL исключаться из поиска AVP-зависимостей и проверки циклов. Decoder SHALL отклонять unknown AVP с M-bit как `UnknownMandatoryAvpError`, а unknown AVP без M-bit SHALL игнорировать.
 
-#### Scenario: Message wildcard renders extraAvps
+#### Scenario: Message wildcard is not emitted
 - **WHEN** CCF содержит `* [ AVP ]` последним
-- **THEN** в Data-структуре появляется Repeated<RawAvp, 0U, ...> extraAvps
+- **THEN** в сгенерированной Data-структуре нет `extraAvps` или поля `RawAvp`
 
-#### Scenario: Failed-AVP wildcard renders avps
+#### Scenario: Failed-AVP wildcard is not emitted
 - **WHEN** Grouped Failed-AVP содержит `1* { AVP }`
-- **THEN** FailedAvpData содержит Repeated<RawAvp, 1U, ...> avps
+- **THEN** сгенерированная Data-структура не содержит wildcard-члена `avps`
 
 #### Scenario: Non-trailing wildcard is rejected
 - **WHEN** wildcard AVP не последний или не repeated
