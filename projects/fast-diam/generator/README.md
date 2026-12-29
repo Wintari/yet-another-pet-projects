@@ -5,7 +5,7 @@ extract and the deterministic offline generator for the reviewed Diameter protoc
 
 ## Sources
 
-`sources/*.md` are reviewed grammar inputs; `sources/rfc6733.md` covers all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags, and `sources/rfc6733-enumerations.json` is its reviewed enum catalog. TS sources and their enum catalogs use the same format. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are typed as `Repeated<RawAvp>`. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+`sources/*.md` are reviewed grammar inputs; `sources/rfc6733.md` covers all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags, and `sources/rfc6733-enumerations.json` is its reviewed enum catalog. TS sources and their enum catalogs use the same format. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are accepted as grammar markers and validated (must be last repeated field), but are not emitted into generated Data: strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional ones. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
 
 `sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types.
 
