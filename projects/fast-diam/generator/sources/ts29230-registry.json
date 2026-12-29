@@ -8106,19 +8106,19 @@
     },
     {
       "code": 3313,
-      "name": "MME-Absent-User-Subscriber-Diagnostic-SM",
+      "name": "MME-Absent-User-Diagnostic-SM",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
     {
       "code": 3314,
-      "name": "MSC-Absent-User-Subscriber-Diagnostic-SM",
+      "name": "MSC-Absent-User-Diagnostic-SM",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
     {
       "code": 3315,
-      "name": "SGSN-Absent-User-Subscriber-Diagnostic-SM",
+      "name": "SGSN-Absent-User-Diagnostic-SM",
       "dataType": "Unsigned32",
       "vendor": 10415
     },
@@ -8173,7 +8173,7 @@
     {
       "code": 3324,
       "name": "SMSMI-Correlation-ID",
-      "dataType": "Unsigned32",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "flags": {
+    "TFR-Flags": {
+      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MoreMessagesToSend",
+          "label": "More-Messages-To-Send"
+        }
+      ]
+    },
+    "SRR-Flags": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "GprsIndicator",
+          "label": "GPRS-Indicator"
+        },
+        {
+          "bit": 1,
+          "name": "SmRpPri",
+          "label": "SM-RP-PRI"
+        },
+        {
+          "bit": 2,
+          "name": "SingleAttemptDelivery",
+          "label": "Single-Attempt-Delivery"
+        }
+      ]
+    },
+    "MWD-Status": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.8",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ScAddressNotIncluded",
+          "label": "SC-Address Not included"
+        },
+        {
+          "bit": 1,
+          "name": "MnrfSet",
+          "label": "MNRF-Set"
+        },
+        {
+          "bit": 2,
+          "name": "McefSet",
+          "label": "MCEF-Set"
+        },
+        {
+          "bit": 3,
+          "name": "MnrgSet",
+          "label": "MNRG-Set"
+        },
+        {
+          "bit": 4,
+          "name": "Mnr5gSet",
+          "label": "MNR5G-Set"
+        }
+      ]
+    },
+    "RDR-Flags": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.21",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SingleAttemptDelivery",
+          "label": "Single-Attempt-Delivery"
+        }
+      ]
+    },
+    "OFR-Flags": {
+      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.12",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "S6aS6dIndicator",
+          "label": "S6a/S6d-Indicator"
+        }
+      ]
+    },
+    "SMS-GMSC-Alert-Event": {
+      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.23",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeAvailableForMtSms",
+          "label": "UE-Available-For-MT-SMS"
+        },
+        {
+          "bit": 1,
+          "name": "UeUnderNewServingNode",
+          "label": "UE-Under-New-Serving-Node"
+        }
+      ]
+    }
+  }
+}
