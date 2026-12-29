@@ -498,8 +498,8 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         avp = by_name.get(enumeration.name)
         if avp is None:
             raise GrammarError(f"{source_label}: enum catalog names unknown AVP {enumeration.name}")
-        if avp.wire_type != "Enumerated":
-            raise GrammarError(f"{source_label}: enum catalog entry {enumeration.name} is not an Enumerated AVP")
+        if avp.wire_type not in ("Enumerated", "Unsigned32"):
+            raise GrammarError(f"{source_label}: enum catalog entry {enumeration.name} is not an Enumerated or Unsigned32 AVP")
         _check_source(enumeration.source, f"{source_label}: enum {enumeration.name}")
         if not enumeration.members and not enumeration.open:
             raise GrammarError(f"{source_label}: enum {enumeration.name} has no values")
@@ -551,6 +551,8 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
             bit_names.add(bit.name)
             bit_values.add(bit.bit)
         flags_by_name[flag.name] = flag
+        if flag.name in enums_by_name:
+            raise GrammarError(f"{source_label}: AVP {flag.name} has both enum and bitmask catalogs")
     flagged_avps = {
         avp.name for avp in avps if avp.name.endswith("-Flags") and avp.wire_type in ("Unsigned32", "Unsigned64")
     }
@@ -669,6 +671,8 @@ def _source_slug(source: str, where: str) -> str:
         return "es283034"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
+    if source.startswith("3GPP TS 29.173 "):
+        return "ts29173"
     if source.startswith("3GPP TS 29.061 "):
         return "ts29061"
     if source.startswith("3GPP TS 29.128 "):
@@ -759,29 +763,86 @@ def _open_generated_file(relative: pathlib.Path,
     return out
 
 
+def _message_avp_output_path(message: MessageSpec, interface: str) -> pathlib.Path:
+    return pathlib.Path("fastdiam/avps") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
+
+
+def _avp_usage_targets(grammar: Grammar) -> tuple[dict[str, pathlib.Path], set[pathlib.Path], set[pathlib.Path]]:
+    avps = {avp.name: avp for avp in grammar.avps}
+    groups = {group.name: group for group in grammar.groups}
+    usage: dict[str, set[pathlib.Path]] = {avp.name: set() for avp in grammar.avps}
+    message_targets: set[pathlib.Path] = set()
+    app_common_targets: set[pathlib.Path] = set()
+    for message in grammar.messages:
+        reached: set[str] = set()
+        pending = [field.name for field in message.fields if field.name != "AVP"]
+        while pending:
+            name = pending.pop()
+            if name in reached:
+                continue
+            reached.add(name)
+            avp = avps[name]
+            if avp.wire_type == "Grouped":
+                pending.extend(field.name for field in groups[name].fields if field.name != "AVP")
+        for binding in message.bindings:
+            local_target = _message_avp_output_path(message, binding.interface)
+            message_targets.add(local_target)
+            app_common_targets.add(local_target.parent / "common.hpp")
+            for name in reached:
+                usage[name].add(local_target)
+    domain_target = pathlib.Path("fastdiam/avps/common.hpp")
+    targets: dict[str, pathlib.Path] = {}
+    for avp in grammar.avps:
+        targets_used = usage[avp.name]
+        if len(targets_used) == 1:
+            targets[avp.name] = next(iter(targets_used))
+        elif targets_used:
+            scopes = {(target.parts[2], target.parts[3]) for target in targets_used}
+            if len(scopes) == 1:
+                family, interface = next(iter(scopes))
+                targets[avp.name] = pathlib.Path("fastdiam/avps") / family / interface / "common.hpp"
+            else:
+                targets[avp.name] = domain_target
+        else:
+            targets[avp.name] = domain_target
+    return targets, message_targets, app_common_targets
+
+
+
 def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, str]:
     avps = {avp.name: avp for avp in grammar.avps}
     groups = {group.name: group for group in grammar.groups}
     group_order = validate(grammar, source_label)[1]
     enum_values = {enumeration.name: enumeration.members for enumeration in grammar.enumerations}
     flag_specs = {flag.name: flag for flag in grammar.flags}
-    avp_target = {avp.name: _avp_output_path(avp) for avp in grammar.avps}
+    avp_target, message_avp_targets, app_common_targets = _avp_usage_targets(grammar)
+    domain_target = pathlib.Path("fastdiam/avps/common.hpp")
+    avp_targets = set(avp_target.values()) | message_avp_targets | app_common_targets | {domain_target}
 
     outputs: dict[pathlib.Path, list[str]] = {}
 
-    for target in sorted(set(avp_target.values()), key=lambda value: value.as_posix()):
+    for target in sorted(avp_targets, key=lambda value: value.as_posix()):
         file_avps = [avp for avp in grammar.avps if avp_target[avp.name] == target]
-        enums = sorted((avp for avp in file_avps if avp.wire_type == "Enumerated"), key=lambda a: pascal(a.name))
+        enums = sorted((avp for avp in file_avps if avp.name in enum_values), key=lambda a: pascal(a.name))
         primitives = sorted(
-            (avp for avp in file_avps if avp.wire_type not in ("Grouped", "Enumerated")),
+            (avp for avp in file_avps if avp.wire_type not in ("Grouped", "Enumerated") and avp.name not in enum_values),
             key=lambda a: pascal(a.name),
         )
-        data_messages = [m for m in grammar.messages if _message_data_output_path(m) == target]
         dependency_fields = [avp.name for avp in file_avps]
-        for message in data_messages:
-            dependency_fields.extend(field.name for field in message.fields if field.name != "AVP")
         dependencies = _avp_dependencies(dependency_fields, avps, groups, avp_target, target)
         dependencies.discard(target)
+        if target == domain_target:
+            parent = None
+            allowed = {target}
+        elif target.name == "common.hpp":
+            parent = domain_target
+            allowed = {target, parent}
+        else:
+            parent = target.parent / "common.hpp"
+            allowed = {target, parent, domain_target}
+        if not dependencies <= allowed:
+            unexpected = ", ".join(sorted(path.as_posix() for path in dependencies - allowed))
+            raise GrammarError(f"{source_label}: AVP dependency crosses scope level from {target}: {unexpected}")
         includes = [
             "#include <cstddef>",
             "#include <cstdint>",
@@ -791,11 +852,9 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <fastdiam/core/wireTypes.hpp>",
         ]
         if any(avp.name in flag_specs for avp in file_avps):
-            includes.append("#include <fastdiam/core/flags.hpp>")
-        includes.extend(
-            f"#include <{dependency.as_posix()}>"
-            for dependency in sorted(dependencies, key=lambda value: value.as_posix())
-        )
+            includes.append("#include <fastdiam/core/bitMask.hpp>")
+        if parent is not None:
+            includes.append(f"#include <{parent.as_posix()}>")
         out = _open_generated_file(target, source_label, includes)
         for avp in enums:
             out.extend([
@@ -823,7 +882,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         out.append("")
         for avp in primitives:
             must, mask = _flag_arguments(avp, avp.name)
-            the_value_type = f"Flags<{pascal(avp.name)}>" if avp.name in flag_specs else PRIMITIVE_TYPES[avp.wire_type]
+            the_value_type = f"BitMask<{pascal(avp.name)}>" if avp.name in flag_specs else PRIMITIVE_TYPES[avp.wire_type]
             out.append(
                 f"using {avp_name(avp.name)} = "
                 f"Avp<{avp.code}, {avp.vendor}, {the_value_type}, {must}, {mask}>;"
@@ -831,7 +890,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
         for avp in enums:
             must, mask = _flag_arguments(avp, avp.name)
             out.append(
-                f"using {pascal(avp.name)} = "
+                f"using {avp_name(avp.name)} = "
                 f"Avp<{avp.code}, {avp.vendor}, {pascal(avp.name)}, {must}, {mask}>;"
             )
         out.append("")
@@ -859,14 +918,14 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
         file_entries = sorted(messages_by_target[target], key=lambda entry: pascal(entry[0].name))
         interface = file_entries[0][1].interface
-        data_targets = {_message_data_output_path(message) for message, _binding in file_entries}
+        message_avp_headers = {_message_avp_output_path(message, binding.interface) for message, binding in file_entries}
         includes = [
             "#include <cstddef>",
             "#include <limits>",
             "",
             "#include <fastdiam/core/message.hpp>",
         ]
-        includes.extend(f"#include <{target.as_posix()}>" for target in sorted(data_targets, key=lambda value: value.as_posix()))
+        includes.extend(f"#include <{target.as_posix()}>" for target in sorted(message_avp_headers, key=lambda value: value.as_posix()))
         out = _open_generated_file(target, source_label, includes, interface)
         for message, binding in file_entries:
             data_type = data_name(message.full_name)

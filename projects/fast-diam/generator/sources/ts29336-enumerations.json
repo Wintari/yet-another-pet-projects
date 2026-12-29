@@ -45,6 +45,321 @@
           "label": "Priority"
         }
       ]
+    },
+    "Monitoring-Type": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.7",
+      "members": [
+        {
+          "name": "LossOfConnectivity",
+          "value": 0,
+          "label": "LOSS_OF_CONNECTIVITY"
+        },
+        {
+          "name": "UeReachability",
+          "value": 1,
+          "label": "UE_REACHABILITY"
+        },
+        {
+          "name": "LocationReporting",
+          "value": 2,
+          "label": "LOCATION_REPORTING"
+        },
+        {
+          "name": "ChangeOfImsiImeiSvAssociation",
+          "value": 3,
+          "label": "CHANGE_OF_IMSI_IMEI(SV)_ASSOCIATION"
+        },
+        {
+          "name": "RoamingStatus",
+          "value": 4,
+          "label": "ROAMING_STATUS"
+        },
+        {
+          "name": "CommunicationFailure",
+          "value": 5,
+          "label": "COMMUNICATION_FAILURE"
+        },
+        {
+          "name": "AvailabilityAfterDdnFailure",
+          "value": 6,
+          "label": "AVAILABILITY_AFTER_DDN_FAILURE"
+        },
+        {
+          "name": "NumberOfUesPresentInAGeographicalArea",
+          "value": 7,
+          "label": "NUMBER_OF_UES_PRESENT_IN_A_GEOGRAPHICAL_AREA"
+        },
+        {
+          "name": "UeReachabilityAndIdleStatusIndication",
+          "value": 8,
+          "label": "UE_REACHABILITY_AND_IDLE_STATUS_INDICATION"
+        },
+        {
+          "name": "AvailabilityAfterDdnFailureAndIdleStatusIndication",
+          "value": 9,
+          "label": "AVAILABILITY_AFTER_DDN_FAILURE_AND_IDLE_STATUS_INDICATION"
+        },
+        {
+          "name": "PdnConnectivityStatus",
+          "value": 10,
+          "label": "PDN_CONNECTIVITY_STATUS"
+        }
+      ]
+    },
+    "MONTE-Location-Type": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.16",
+      "members": [
+        {
+          "name": "CurrentLocation",
+          "value": 0,
+          "label": "CURRENT_LOCATION"
+        },
+        {
+          "name": "LastKnownLocation",
+          "value": 1,
+          "label": "LAST_KNOWN_LOCATION"
+        }
+      ]
+    },
+    "Accuracy": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.17",
+      "members": [
+        {
+          "name": "CgiEcgi",
+          "value": 0,
+          "label": "CGI-ECGI"
+        },
+        {
+          "name": "Enb",
+          "value": 1,
+          "label": "eNB"
+        },
+        {
+          "name": "LaTaRa",
+          "value": 2,
+          "label": "LA-TA-RA"
+        },
+        {
+          "name": "Pra",
+          "value": 3,
+          "label": "PRA"
+        },
+        {
+          "name": "PlmnId",
+          "value": 4,
+          "label": "PLMN-ID"
+        }
+      ]
+    },
+    "Association-Type": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.18",
+      "members": [
+        {
+          "name": "ImeiChange",
+          "value": 0,
+          "label": "IMEI-CHANGE"
+        },
+        {
+          "name": "ImeisvChange",
+          "value": 1,
+          "label": "IMEISV-CHANGE"
+        }
+      ]
+    },
+    "Roaming-Information": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.19",
+      "members": [
+        {
+          "name": "SubscriberRoaming",
+          "value": 0,
+          "label": "SUBSCRIBER_ROAMING"
+        },
+        {
+          "name": "SubscriberNotRoaming",
+          "value": 1,
+          "label": "SUBSCRIBER_NOT_ROAMING"
+        }
+      ]
+    },
+    "Reachability-Information": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.20",
+      "members": [
+        {
+          "name": "ReachableForSms",
+          "value": 0,
+          "label": "REACHABLE_FOR_SMS"
+        },
+        {
+          "name": "ReachableForData",
+          "value": 1,
+          "label": "REACHABLE_FOR_DATA"
+        }
+      ]
+    },
+    "Periodic-Communication-Indicator": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.27",
+      "members": [
+        {
+          "name": "Periodically",
+          "value": 0,
+          "label": "PERIODICALLY"
+        },
+        {
+          "name": "OnDemand",
+          "value": 1,
+          "label": "ON_DEMAND"
+        }
+      ]
+    },
+    "Stationary-Indication": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.31",
+      "members": [
+        {
+          "name": "StationaryUe",
+          "value": 0,
+          "label": "STATIONARY_UE"
+        },
+        {
+          "name": "MobileUe",
+          "value": 1,
+          "label": "MOBILE_UE"
+        }
+      ]
+    },
+    "Event-Handling": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.43",
+      "members": [
+        {
+          "name": "Suspend",
+          "value": 0,
+          "label": "SUSPEND"
+        },
+        {
+          "name": "Resume",
+          "value": 1,
+          "label": "RESUME"
+        },
+        {
+          "name": "Cancel",
+          "value": 2,
+          "label": "CANCEL"
+        }
+      ]
+    },
+    "Node-Type": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.48",
+      "members": [
+        {
+          "name": "Hss",
+          "value": 0,
+          "label": "HSS"
+        },
+        {
+          "name": "Mme",
+          "value": 1,
+          "label": "MME"
+        },
+        {
+          "name": "Sgsn",
+          "value": 2,
+          "label": "SGSN"
+        }
+      ]
+    },
+    "Loss-Of-Connectivity-Reason": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.58",
+      "members": [
+        {
+          "name": "UeDetachedMme",
+          "value": 0,
+          "label": "UE_DETACHED_MME"
+        },
+        {
+          "name": "UeDetachedSgsn",
+          "value": 1,
+          "label": "UE_DETACHED_SGSN"
+        },
+        {
+          "name": "MaxDetectionTimeExpiredMme",
+          "value": 2,
+          "label": "MAX_DETECTION_TIME_EXPIRED_MME"
+        },
+        {
+          "name": "MaxDetectionTimeExpiredSgsn",
+          "value": 3,
+          "label": "MAX_DETECTION_TIME_EXPIRED_SGSN"
+        },
+        {
+          "name": "UePurgedMme",
+          "value": 4,
+          "label": "UE_PURGED_MME"
+        },
+        {
+          "name": "UePurgedSgsn",
+          "value": 5,
+          "label": "UE_PURGED_SGSN"
+        }
+      ]
+    },
+    "Type-Of-External-Identifier": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.64",
+      "members": [
+        {
+          "name": "ExternalUeIdentifierType",
+          "value": 0,
+          "label": "EXTERNAL-UE-IDENTIFIER-TYPE"
+        },
+        {
+          "name": "ExternalGroupIdentifierType",
+          "value": 1,
+          "label": "EXTERNAL-GROUP-IDENTIFIER-TYPE"
+        }
+      ]
+    },
+    "PDN-Connectivity-Status-Type": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.78",
+      "members": [
+        {
+          "name": "Created",
+          "value": 0,
+          "label": "CREATED"
+        },
+        {
+          "name": "Deleted",
+          "value": 1,
+          "label": "DELETED"
+        }
+      ]
+    },
+    "Traffic-Profile": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.79",
+      "members": [
+        {
+          "name": "SingleTransmissionUl",
+          "value": 0,
+          "label": "SINGLE_TRANSMISSION_UL"
+        },
+        {
+          "name": "SingleTransmissionDl",
+          "value": 1,
+          "label": "SINGLE_TRANSMISSION_DL"
+        },
+        {
+          "name": "DualTransmissionUlWithSubsequentDl",
+          "value": 2,
+          "label": "DUAL_TRANSMISSION_UL_WITH_SUBSEQUENT_DL"
+        },
+        {
+          "name": "DualTransmissionDlWithSubsequentUl",
+          "value": 3,
+          "label": "DUAL_TRANSMISSION_DL_WITH_SUBSEQUENT_UL"
+        },
+        {
+          "name": "MultiTransmission",
+          "value": 4,
+          "label": "MULTI_TRANSMISSION"
+        }
+      ]
     }
   }
 }

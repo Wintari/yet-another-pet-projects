@@ -65,6 +65,106 @@
           "label": "REQUEST_UPDATE"
         }
       ]
+    },
+    "TWAN-S2a-Failure-Cause": {
+      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.31",
+      "members": [
+        {
+          "name": "InsufficientResources",
+          "value": 26,
+          "label": "Insufficient resources"
+        },
+        {
+          "name": "UnknownApn",
+          "value": 27,
+          "label": "Unknown APN"
+        },
+        {
+          "name": "UserAuthenticationFailed",
+          "value": 29,
+          "label": "User authentication failed"
+        },
+        {
+          "name": "RequestRejectedByTwanOrPdnGw",
+          "value": 30,
+          "label": "Request rejected by TWAN or PDN GW"
+        },
+        {
+          "name": "RequestRejectedUnspecified",
+          "value": 31,
+          "label": "Request rejected, unspecified"
+        },
+        {
+          "name": "ServiceOptionNotSupported",
+          "value": 32,
+          "label": "Service option not supported"
+        },
+        {
+          "name": "RequestedServiceOptionNotSubscribed",
+          "value": 33,
+          "label": "Requested service option not subscribed"
+        },
+        {
+          "name": "ServiceOptionTemporarilyOutOfOrder",
+          "value": 34,
+          "label": "Service option temporarily out of order"
+        },
+        {
+          "name": "NetworkFailure",
+          "value": 38,
+          "label": "Network failure"
+        },
+        {
+          "name": "PdnTypeIpv4OnlyAllowed",
+          "value": 50,
+          "label": "PDN type IPv4 only allowed"
+        },
+        {
+          "name": "PdnTypeIpv6OnlyAllowed",
+          "value": 51,
+          "label": "PDN type IPv6 only allowed"
+        },
+        {
+          "name": "PdnConnectionDoesNotExist",
+          "value": 54,
+          "label": "PDN connection does not exist"
+        },
+        {
+          "name": "MultipleAccessesToAPdnConnectionNotAllowed",
+          "value": 113,
+          "label": "Multiple accesses to a PDN connection not allowed"
+        }
+      ]
+    },
+    "IMEI-Check-In-VPLMN-Result": {
+      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.35",
+      "members": [
+        {
+          "name": "Successful",
+          "value": 0,
+          "label": "Successful"
+        },
+        {
+          "name": "IllegalMe",
+          "value": 1,
+          "label": "Illegal_ME"
+        }
+      ]
+    },
+    "ERP-Authorization": {
+      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.27",
+      "members": [
+        {
+          "name": "ErpNotAuthorized",
+          "value": 0,
+          "label": "ERP_NOT_AUTHORIZED"
+        },
+        {
+          "name": "ErpAuthorized",
+          "value": 1,
+          "label": "ERP_AUTHORIZED"
+        }
+      ]
     }
   }
 }

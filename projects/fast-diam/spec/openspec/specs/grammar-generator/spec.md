@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273, TS 29.228/29.229 (Cx/Dx), TS 29.328/29.329 (Sh), TS 29.336 (S6m/S6n/S6t) и TS 29.338 (S6c/SGd); TS 29.228 и TS 29.328 — flow/IE-content зависимости без собственных Diameter grammar definitions; остальные TS запланированы.
+Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273, TS 29.228/29.229 (Cx/Dx), TS 29.328/29.329 (Sh), TS 29.336 (S6m/S6n/S6t), TS 29.338 (S6c/SGd) и TS 29.173 (SLh); TS 29.228 и TS 29.328 — flow/IE-content зависимости без собственных Diameter grammar definitions; остальные TS запланированы.
 
 ## Requirements
 
@@ -68,11 +68,11 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 
 ### Requirement: Generated header layout and namespaces
 
-Генератор SHALL писать AVP-заголовки в `fastdiam/avps/<family>/<source>.hpp`, message-заголовки — в `fastdiam/messages/<family>/<interface>/<message>.hpp`, где family — `ietf`, `3gpp` или `etsi`; ядро уже лежит в `fastdiam/core/`. `fastdiam/` в корне репозитория — единственный build include root, без модульных `*/include`. Публичные include-пути — `<fastdiam/avps/...>` и `<fastdiam/messages/...>`. CMake SHALL иметь BUILD_INTERFACE = корень репозитория, INSTALL_INTERFACE = ${CMAKE_INSTALL_INCLUDEDIR} и install SHALL раскладывать заголовки в `include/fastdiam/`. AVP aliases SHALL иметь суффикс `Avp` и находиться в flat `namespace fastdiam`; enum и Grouped Data SHALL также находиться в `fastdiam` без суффиксов `Enum`/`Data`. Message payload Data и message aliases SHALL находиться в `namespace fastdiam::<interface>` внутри соответствующего message-заголовка.
+Генератор SHALL писать AVP-заголовки в usage-layered пути (`fastdiam/avps/common.hpp`, `fastdiam/avps/<family>/<interface>/common.hpp`, `fastdiam/avps/<family>/<interface>/<message>.hpp`), message-заголовки — в `fastdiam/messages/<family>/<interface>/<message>.hpp`, где family — `ietf`, `3gpp` или `etsi`; ядро уже лежит в `fastdiam/core/`. `fastdiam/` в корне репозитория — единственный build include root, без модульных `*/include`. Публичные include-пути — `<fastdiam/avps/...>` и `<fastdiam/messages/...>`. CMake SHALL иметь BUILD_INTERFACE = корень репозитория, INSTALL_INTERFACE = ${CMAKE_INSTALL_INCLUDEDIR} и install SHALL раскладывать заголовки в `include/fastdiam/`. AVP aliases SHALL иметь суффикс `Avp` и находиться в flat `namespace fastdiam`; enum и Grouped Data SHALL также находиться в `fastdiam` без суффиксов `Enum`/`Data`. Message payload Data и message aliases SHALL находиться в `namespace fastdiam::<interface>` внутри соответствующего message-заголовка.
 
 #### Scenario: RFC 6733 messages and shared AVPs
 - **WHEN** генератор обрабатывает source RFC 6733
-- **THEN** 14 message-определений дают 16 RFC-файлов: шесть App-ID 0 (CER/CEA, DPR/DPA, DWR/DWA) находятся в `fastdiam/messages/ietf/common/` (namespace `fastdiam::common`), восемь AnyApplicationId (ACR/ACA, RAR/RAA, STR/STA, ASR/ASA) — в `fastdiam/messages/ietf/any/` (namespace `fastdiam::any`), а ACR/ACA дополнительно имеют aliases в `fastdiam/messages/ietf/accounting/` с `ApplicationId<3>` для split accounting. AVP и Data — в `fastdiam/avps/ietf/rfc6733.hpp`; типы доступны как `fastdiam::common::CapabilitiesExchangeRequest`, `fastdiam::any::ReAuthRequest`, `fastdiam::accounting::AccountingRequest`, `fastdiam::SessionIdAvp`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
+- **THEN** 14 message-определений дают 16 RFC-файлов: шесть App-ID 0 (CER/CEA, DPR/DPA, DWR/DWA) находятся в `fastdiam/messages/ietf/common/` (namespace `fastdiam::common`), восемь AnyApplicationId (ACR/ACA, RAR/RAA, STR/STA, ASR/ASA) — в `fastdiam/messages/ietf/any/` (namespace `fastdiam::any`), а ACR/ACA дополнительно имеют aliases в `fastdiam/messages/ietf/accounting/` с `ApplicationId<3>` для split accounting. AVP — в layered-заголовках по usage-области (частный случай: `fastdiam/avps/common.hpp` для AVP, используемых несколькими interface); типы доступны как `fastdiam::common::CapabilitiesExchangeRequest`, `fastdiam::any::ReAuthRequest`, `fastdiam::accounting::AccountingRequest`, `fastdiam::SessionIdAvp`. Message-заголовок не включает `core/decode.hpp` или `core/encode.hpp`.
 
 #### Scenario: Messages module includes
 - **WHEN** code repository is configured after generation
@@ -102,25 +102,31 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 - **WHEN** один и тот же флаг не встречается в двух колонках
 - **THEN** валидатор грамматики принимает AVP и генерация продолжается.
 
-### Requirement: Generated AVP aggregate includes direct cross-file dependencies
+### Requirement: AVP headers are layered by message usage
 
-Сгенерированный AVP-заголовок SHALL включать только заголовки других сгенерированных файлов, определяющие непосредственно используемые AVP из его `Grouped`-полей, а также AVP из полей сообщений, message-заголовок которых включает этот aggregate. Для `Grouped` внутри того же файла обход SHALL продолжаться; во внешний `Grouped`-заголовок SHALL добавляться только прямая include-директива, а его собственные зависимости SHALL подключаться его собственными include. Собственный заголовок SHALL NOT включаться. Include-директивы SHALL быть детерминированно отсортированы.
+Генератор SHALL раскладывать AVP-заголовки по области использования, транзитивно обходя ссылки сообщений через поля Grouped, а не по источнику TS. AVP, достижимый только из одного generated message-заголовка, SHALL находиться в per-message AVP-заголовке `fastdiam/avps/<family>/<interface>/<message>.hpp`. AVP, используемый несколькими message-заголовками одного `<family>/<interface>`, SHALL находиться в `fastdiam/avps/<family>/<interface>/common.hpp`. AVP, используемый message-заголовками разных interface, SHALL находиться в domain-common заголовке `fastdiam/avps/common.hpp`. AVP вне любого message SHALL также находиться в domain-common заголовке. Source TS SHALL оставаться только provenance, а не компонентом пути.
 
-#### Scenario: Grouped AVP references an AVP from another generated header
-- **WHEN** `Grouped` AVP из `fastdiam/avps/3gpp/ts29272.hpp` содержит поле AVP из `fastdiam/avps/ietf/rfc6733.hpp`
-- **THEN** сгенерированный `ts29272.hpp` содержит `#include <fastdiam/avps/ietf/rfc6733.hpp>` и не содержит собственный include.
+Для каждого message-заголовка SHALL всегда генерироваться соответствующий per-message AVP-заголовок, даже если локальных AVP нет; тогда он SHALL быть компоновщиком, который включает только app-common. Per-message AVP-заголовок SHALL включать app-common, app-common SHALL включать domain-common. Include-зависимости SHALL идти только на тот же или более общий уровень; генератор SHALL отклонять зависимость на более узкий уровень. Message-заголовок SHALL оставаться тонким: он содержит только message Data/alias, включает `fastdiam/core/message.hpp` и свой per-message AVP-заголовок. Устаревшие per-source aggregate-заголовки `fastdiam/avps/<family>/<ts>.hpp` SHALL NOT генерироваться.
 
-#### Scenario: Nested cross-file dependency is indirect
-- **WHEN** Grouped-поле ссылается на Grouped из другого файла, который ссылается на AVP из третьего файла
-- **THEN** заголовок-потребитель включает только прямой заголовок Grouped, а зависимость третьего файла включается уже из него.
+#### Scenario: AVP used only by one message is local
 
-#### Scenario: Same-file dependency is not self-included
-- **WHEN** все AVP Grouped-поля определены в том же файле
-- **THEN** собственный заголовок не включается, а остальные include-директивы детерминированно отсортированы.
+- **WHEN** `SIR-Flags` используется только message-заголовком `fastdiam/messages/3gpp/s6m/sir.hpp`
+- **THEN** он определён в `fastdiam/avps/3gpp/s6m/sir.hpp`, а message-заголовок включает этот per-message AVP-заголовок.
 
-#### Scenario: Message header includes only its aggregate AVP header
-- **WHEN** message из `fastdiam/messages/3gpp/s6a/idr.hpp` использует AVP из нескольких файлов
-- **THEN** message-заголовок включает только `fastdiam/avps/3gpp/ts29272.hpp` и `fastdiam/core/message.hpp`, а индивидуальные AVP-заголовки подключаются из aggregate.
+#### Scenario: AVP shared by interfaces goes to domain common
+
+- **WHEN** `Supported-Features` используется message-заголовками разных application
+- **THEN** он определён в `fastdiam/avps/common.hpp`, а app-common заголовки включают его.
+
+#### Scenario: Message without local AVPs still has a composer
+
+- **WHEN** message не имеет собственных AVP
+- **THEN** его per-message AVP-заголовок всё равно существует и содержит include app-common.
+
+#### Scenario: Dependency crosses AVP scope level
+
+- **WHEN** AVP из app-common ссылается Grouped-полем на AVP из per-message заголовка
+- **THEN** `validate` отклоняет грамматику как нарушение уровня AVP-заголовков.
 
 ### Requirement: Enumerated AVP values are generated from a reviewed catalog
 
@@ -134,19 +140,31 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 - **WHEN** Enumerated AVP отсутствует в каталоге или каталог содержит лишний/некорректный AVP
 - **THEN** генератор сообщает `GrammarError` до записи сгенерированных файлов.
 
-### Requirement: Message bitmask flag catalogs are generated as Flags<Enum>
+### Requirement: Message bitmask flag catalogs are generated as BitMask<Enum>
 
 Генератор SHALL читать reviewed bitmask-каталоги `generator/sources/*-flags.json` (schema 1, ключ `flags`: AVP name → `{source, bits: [{bit, name, label}]}`). Запись SHALL ссылаться на существующий AVP типа `Unsigned32` или `Unsigned64`; `bit` SHALL быть в диапазоне 0–31/0–63, а имена битов — уникальными валидными C++-идентификаторами. Генератор SHALL отклонять каждый `*-Flags` AVP типа `Unsigned32`/`Unsigned64` без каталога, а также duplicate bit/name или пустой label.
 
-Для каждого такого AVP генератор SHALL выпускать `enum class <PascalName> : std::uint32_t|std::uint64_t` с enumerator'ами `1U << bit`/`1ULL << bit`, а value type соответствующего `Avp` SHALL быть `Flags<EnumName>` (имя AVP-alias не меняется). AVP-заголовок SHALL включать `<fastdiam/core/flags.hpp>`. `TCP-Flag-Type` (RFC 5777) не имеет именованных битов в RFC и SHALL оставаться `Unsigned32`.
+Для каждого такого AVP генератор SHALL выпускать `enum class <PascalName> : std::uint32_t|std::uint64_t` с enumerator'ами `1U << bit`/`1ULL << bit`, а value type соответствующего `Avp` SHALL быть `BitMask<EnumName>` (имя AVP-alias не меняется). AVP-заголовок SHALL включать `<fastdiam/core/bitMask.hpp>`. `TCP-Flag-Type` (RFC 5777) не имеет именованных битов в RFC и SHALL оставаться `Unsigned32`.
 
 #### Scenario: SIR-Flags gets a typed bitmask enum
 - **WHEN** TS 29.336 SIR-Flags имеет catalog entry с bit 0 и именем `S6mS6nIndicator`
-- **THEN** AVP-header содержит `enum class SirFlags` с `S6mS6nIndicator = 1U << 0` и `using SirFlagsAvp = Avp<3110, 10415, Flags<SirFlags>, ...>`
+- **THEN** AVP-header содержит `enum class SirFlags` с `S6mS6nIndicator = 1U << 0` и `using SirFlagsAvp = Avp<3110, 10415, BitMask<SirFlags>, ...>`
 
 #### Scenario: Missing or invalid flag catalog is rejected
 - **WHEN** `*-Flags` AVP отсутствует в каталоге, bit вне ширины или имя/номер повторяются
 - **THEN** генератор сообщает GrammarError до записи заголовков
+
+### Requirement: Named numeric enums for Unsigned32 AVPs
+
+Для `Unsigned32` AVP MAY быть задан enum-каталог: тогда генератор SHALL выпускать `enum class <Name> : std::uint32_t` и использовать его как `ValueType` AVP вместо raw `Unsigned32`. Каталог SHALL проходить те же проверки source/members/unique values, что и Enumerated, а AVP alias SHALL иметь имя `<Name>Avp` (имя enum и alias SHALL NOT совпадать). Неизвестные числовые значения SHALL сохраняться. Без enum-каталога `Unsigned32` остаётся raw. Для `Enumerated` каталог по-прежнему обязателен; одновременный enum- и bitmask-каталог для одного AVP SHALL быть ошибкой.
+
+#### Scenario: Named Unsigned32 value generates enum-backed AVP
+- **WHEN** для Unsigned32 AVP `Monitoring-Type` задан enum-каталог с members
+- **THEN** генерируется `enum class MonitoringType : std::uint32_t` и alias `MonitoringTypeAvp` с ValueType `MonitoringType`
+
+#### Scenario: Unknown numeric value survives
+- **WHEN** wire содержит число, отсутствующее в enum-каталоге Unsigned32 AVP
+- **THEN** значение сохраняется как значение enum без ошибки
 
 ### Requirement: RFC 6733 base protocol coverage
 
