@@ -80,6 +80,7 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertNotIn("using LeafAvp", all_text)
         self.assertNotIn("using GroupedAvp", all_text)
         self.assertEqual(set(generate.unused_avps(grammar)), {"Leaf-Avp", "Grouped-Avp"})
+        self.assertNotIn("namespace fastdiam", all_text)
 
     def test_enumerated_values_are_emitted(self) -> None:
         leaf, grouped, grouped_data = _cross_file_parts()
@@ -163,7 +164,7 @@ class GenerateFilesTests(unittest.TestCase):
         grammar = generate.Grammar(avps=(avp,), groups=(), messages=(message,))
         outputs = generate.generate_files(grammar, "test")
         message_text = next(text for path, text in outputs.items() if path.parts[1] == "messages")
-        avp_text = next(text for path, text in outputs.items() if path.parts[1] == "avps")
+        avp_text = next(text for text in outputs.values() if "using TestAvp" in text)
         self.assertIn("namespace fastdiam::example\n{", message_text)
         self.assertNotIn("namespace fastdiam\n{", message_text)
         self.assertNotIn("namespace example\n{", message_text)
@@ -199,6 +200,10 @@ class GenerateFilesTests(unittest.TestCase):
             local_avp = pathlib.Path(*("fastdiam", "avps"), *message_path.parts[2:])
             self.assertIn(local_avp, outputs)
         self.assertFalse(any(path.name.startswith("ts") for path in outputs))
+        composer = outputs[pathlib.Path("fastdiam/avps/3gpp/cx/maa.hpp")]
+        self.assertNotIn("namespace fastdiam", composer)
+        self.assertNotIn("#include <cstddef>", composer)
+        self.assertIn("#include <fastdiam/avps/3gpp/cx/common.hpp>", composer)
 
     def test_real_source_covers_rfc6733(self) -> None:
         sources = sorted((pathlib.Path(__file__).resolve().parent / "sources").glob("*.md"))
