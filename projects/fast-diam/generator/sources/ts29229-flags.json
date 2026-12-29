@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "flags": {
+    "UAR-Flags": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.44",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ImsEmergencyRegistration",
+          "label": "IMS Emergency Registration"
+        }
+      ]
+    },
+    "LIA-Flags": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.59",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "PsiDirectRoutingIndication",
+          "label": "PSI Direct Routing Indication"
+        }
+      ]
+    },
+    "SAR-Flags": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.63",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "PCscfRestorationIndication",
+          "label": "P-CSCF Restoration Indication"
+        }
+      ]
+    },
+    "RTR-Flags": {
+      "source": "3GPP TS 29.229 V18.1.0 §6.3.69",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ReferenceLocationInformationChange",
+          "label": "Reference Location Information change"
+        }
+      ]
+    }
+  }
+}

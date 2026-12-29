@@ -134,6 +134,20 @@ AVP aliases SHALL иметь суффикс `Avp` и находиться в fla
 - **WHEN** Enumerated AVP отсутствует в каталоге или каталог содержит лишний/некорректный AVP
 - **THEN** генератор сообщает `GrammarError` до записи сгенерированных файлов.
 
+### Requirement: Message bitmask flag catalogs are generated as Flags<Enum>
+
+Генератор SHALL читать reviewed bitmask-каталоги `generator/sources/*-flags.json` (schema 1, ключ `flags`: AVP name → `{source, bits: [{bit, name, label}]}`). Запись SHALL ссылаться на существующий AVP типа `Unsigned32` или `Unsigned64`; `bit` SHALL быть в диапазоне 0–31/0–63, а имена битов — уникальными валидными C++-идентификаторами. Генератор SHALL отклонять каждый `*-Flags` AVP типа `Unsigned32`/`Unsigned64` без каталога, а также duplicate bit/name или пустой label.
+
+Для каждого такого AVP генератор SHALL выпускать `enum class <PascalName> : std::uint32_t|std::uint64_t` с enumerator'ами `1U << bit`/`1ULL << bit`, а value type соответствующего `Avp` SHALL быть `Flags<EnumName>` (имя AVP-alias не меняется). AVP-заголовок SHALL включать `<fastdiam/core/flags.hpp>`. `TCP-Flag-Type` (RFC 5777) не имеет именованных битов в RFC и SHALL оставаться `Unsigned32`.
+
+#### Scenario: SIR-Flags gets a typed bitmask enum
+- **WHEN** TS 29.336 SIR-Flags имеет catalog entry с bit 0 и именем `S6mS6nIndicator`
+- **THEN** AVP-header содержит `enum class SirFlags` с `S6mS6nIndicator = 1U << 0` и `using SirFlagsAvp = Avp<3110, 10415, Flags<SirFlags>, ...>`
+
+#### Scenario: Missing or invalid flag catalog is rejected
+- **WHEN** `*-Flags` AVP отсутствует в каталоге, bit вне ширины или имя/номер повторяются
+- **THEN** генератор сообщает GrammarError до записи заголовков
+
 ### Requirement: RFC 6733 base protocol coverage
 
 Грамматика SHALL покрывать все 49 AVP RFC 6733, 14 message-типов (семь командных пар) и их enum-значения. Группа Failed-AVP SHALL входить в граф AVP. Числовые Application-ID установлены только там, где RFC 6733 закрепляет их за базовой командой.

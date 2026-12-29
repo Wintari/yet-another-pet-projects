@@ -413,3 +413,19 @@ AVP-декодер SHALL проверять присутствие всех `Req
 #### Scenario: Wildcard field is absent from strict message
 - **WHEN** message-схема не содержит wildcard-поля
 - **THEN** неизвестный AVP не попадает ни в какое поле и обрабатывается по strict-правилу
+
+### Requirement: Message bitmask values use Flags<EnumT>
+
+`Flags<EnumT>` SHALL быть тривиально копируемым value-типом с одним unsigned underlying-полем. API SHALL включать `get(EnumT)`, `set(EnumT, bool = true)`, `value()` и `set(Underlying)`. Named bits SHALL быть сгенерированным `enum class` с одним битом на enumerator; unknown bits SHALL сохраняться через `value()`/`set(Underlying)`. Codec SHALL кодировать и декодировать `Flags<EnumT>` как underlying unsigned ширины 32 или 64 без изменения wire-format.
+
+#### Scenario: Named bit roundtrip
+- **WHEN** `Flags<SirFlags>` выставлен bit `S6mS6nIndicator` и encoded/decoded как AVP
+- **THEN** decoded value возвращает `get(SirFlags::S6mS6nIndicator) == true` и тот же `value()`
+
+### Requirement: Scalar Avp supports pointer access
+
+Каждая не-Grouped специализация `Avp<Code, Vendor, ValueT, Flags, Mask>` SHALL предоставлять `get()`, `operator*()` и `operator->()` для доступа к `ValueType` (const/non-const). `operator->()` SHALL возвращать `&get()`; `Avp<EnumT>` и AVP с `Flags<EnumT>` SHALL возвращать сам `EnumT` / `Flags<EnumT>`, не underlying integer. Grouped и `Optional` SHALL сохранять свою семантику.
+
+#### Scenario: Arrow access through Required
+- **WHEN** message field имеет тип `Required<SirFlagsAvp>`
+- **THEN** `message.sirFlags->get(SirFlags::S6mS6nIndicator)` и `message.sirFlags->set(SirFlags::S6mS6nIndicator, true)` компилируются и работают

@@ -192,5 +192,54 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertTrue(any(issue.startswith("Wrong-Name: registry says ") for issue in issues))
 
 
+    def _flag_grammar(self, *, bits=None):
+        avp = generate.AvpSpec(
+            name="Test-Flags",
+            code=9999,
+            vendor=0,
+            wire_type="Unsigned32",
+            must="V",
+            may="",
+            should_not="",
+            must_not="M",
+            source="RFC 6733 §4.2",
+            line=1,
+        )
+        if bits is None:
+            bits = (
+                generate.FlagBitSpec(0, "Enabled", "Enabled"),
+                generate.FlagBitSpec(2, "Feature", "Feature"),
+            )
+        flag = generate.FlagSpec("Test-Flags", "RFC 6733 §4.2", tuple(bits))
+        return generate.Grammar(avps=(avp,), groups=(), messages=(), flags=(flag,))
+
+    def test_real_flag_catalog_covers_all_flag_avps(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
+        flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
+        self.assertEqual(len(flags), 33)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 121)
+        self.assertIn("SIR-Flags", {flag.name for flag in flags})
+        self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
+
+    def test_flag_catalog_generates_enum_and_flags_value_type(self) -> None:
+        output = next(iter(generate.generate_files(self._flag_grammar(), "test").values()))
+        self.assertIn("enum class TestFlags : std::uint32_t", output)
+        self.assertIn("Enabled = 1U << 0, // Enabled", output)
+        self.assertIn("Feature = 1U << 2, // Feature", output)
+        self.assertIn("Flags<TestFlags>", output)
+        self.assertIn("#include <fastdiam/core/flags.hpp>", output)
+
+    def test_missing_flag_catalog_is_rejected(self) -> None:
+        grammar = self._flag_grammar()
+        grammar = generate.dataclasses.replace(grammar, flags=())
+        with self.assertRaises(generate.GrammarError):
+            generate.generate_files(grammar, "test")
+
+    def test_flag_bit_out_of_range_is_rejected(self) -> None:
+        grammar = self._flag_grammar(bits=(generate.FlagBitSpec(32, "TooHigh", "Too high"),))
+        with self.assertRaises(generate.GrammarError):
+            generate.generate_files(grammar, "test")
+
 if __name__ == "__main__":
     unittest.main()

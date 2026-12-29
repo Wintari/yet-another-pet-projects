@@ -83,11 +83,26 @@ class EnumSpec:
 
 
 @dataclasses.dataclass(frozen=True)
+class FlagBitSpec:
+    bit: int
+    name: str
+    label: str
+
+
+@dataclasses.dataclass(frozen=True)
+class FlagSpec:
+    name: str
+    source: str
+    bits: tuple[FlagBitSpec, ...]
+
+
+@dataclasses.dataclass(frozen=True)
 class Grammar:
     avps: tuple[AvpSpec, ...]
     groups: tuple[GroupSpec, ...]
     messages: tuple[MessageSpec, ...]
     enumerations: tuple[EnumSpec, ...] = ()
+    flags: tuple[FlagSpec, ...] = ()
 
 
 PRIMITIVE_TYPES = {
@@ -315,6 +330,43 @@ def load_enumerations(path: pathlib.Path) -> tuple[EnumSpec, ...]:
     return tuple(result)
 
 
+
+def load_flags(path: pathlib.Path) -> tuple[FlagSpec, ...]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise GrammarError(f"{path}: cannot read flag catalog: {error}") from error
+    if not isinstance(payload, dict) or payload.get("schema") != 1:
+        raise GrammarError(f"{path}: flag catalog must have schema 1")
+    entries = payload.get("flags")
+    if not isinstance(entries, dict):
+        raise GrammarError(f"{path}: flag catalog has no 'flags' object")
+    result: list[FlagSpec] = []
+    for avp_name in sorted(entries):
+        entry = entries[avp_name]
+        if not isinstance(entry, dict):
+            raise GrammarError(f"{path}: flag {avp_name} must be an object")
+        source = entry.get("source")
+        if not isinstance(source, str):
+            raise GrammarError(f"{path}: flag {avp_name} has no source")
+        _check_source(source, f"{path}: flag {avp_name}")
+        raw_bits = entry.get("bits")
+        if not isinstance(raw_bits, list) or not raw_bits:
+            raise GrammarError(f"{path}: flag {avp_name} has no bits")
+        bits: list[FlagBitSpec] = []
+        for raw in raw_bits:
+            if not isinstance(raw, dict):
+                raise GrammarError(f"{path}: flag {avp_name} bit must be an object")
+            bit = raw.get("bit")
+            name = raw.get("name")
+            label = raw.get("label")
+            if type(bit) is not int or not isinstance(name, str) or not isinstance(label, str):
+                raise GrammarError(f"{path}: flag {avp_name} bit needs integer bit, name and label")
+            bits.append(FlagBitSpec(bit, name, label))
+        result.append(FlagSpec(avp_name, source, tuple(bits)))
+    return tuple(result)
+
+
 def combine_grammars(grammars: list[Grammar]) -> Grammar:
     return Grammar(
         tuple(avp for grammar in grammars for avp in grammar.avps),
@@ -470,6 +522,41 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
     missing_enums = sorted(enumerated_names - set(enums_by_name))
     if missing_enums:
         raise GrammarError(f"{source_label}: Enumerated AVPs missing from enum catalog: {', '.join(missing_enums)}")
+    flags_by_name: dict[str, FlagSpec] = {}
+    for flag in grammar.flags:
+        if flag.name in flags_by_name:
+            raise GrammarError(f"{source_label}: duplicate flag catalog entry {flag.name}")
+        avp = by_name.get(flag.name)
+        if avp is None:
+            raise GrammarError(f"{source_label}: flag catalog names unknown AVP {flag.name}")
+        if avp.wire_type not in ("Unsigned32", "Unsigned64"):
+            raise GrammarError(f"{source_label}: flag catalog entry {flag.name} is not an Unsigned32/Unsigned64 AVP")
+        _check_source(flag.source, f"{source_label}: flag {flag.name}")
+        if not flag.bits:
+            raise GrammarError(f"{source_label}: flag {flag.name} has no bits")
+        width = 32 if avp.wire_type == "Unsigned32" else 64
+        bit_names: set[str] = set()
+        bit_values: set[int] = set()
+        for bit in flag.bits:
+            if bit.bit < 0 or bit.bit >= width:
+                raise GrammarError(f"{source_label}: flag {flag.name} bit {bit.bit} is outside uint{width}")
+            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", bit.name) is None or bit.name in CPP_KEYWORDS:
+                raise GrammarError(f"{source_label}: flag {flag.name} has invalid member name {bit.name!r}")
+            if bit.name in bit_names:
+                raise GrammarError(f"{source_label}: flag {flag.name} has duplicate member {bit.name}")
+            if bit.bit in bit_values:
+                raise GrammarError(f"{source_label}: flag {flag.name} has duplicate bit {bit.bit}")
+            if not bit.label.strip():
+                raise GrammarError(f"{source_label}: flag {flag.name} member {bit.name} has no label")
+            bit_names.add(bit.name)
+            bit_values.add(bit.bit)
+        flags_by_name[flag.name] = flag
+    flagged_avps = {
+        avp.name for avp in avps if avp.name.endswith("-Flags") and avp.wire_type in ("Unsigned32", "Unsigned64")
+    }
+    missing_flags = sorted(flagged_avps - set(flags_by_name))
+    if missing_flags:
+        raise GrammarError(f"{source_label}: flag AVPs missing from flag catalog: {', '.join(missing_flags)}")
     state: dict[str, int] = {}
     stack: list[str] = []
     order: list[str] = []
@@ -677,6 +764,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     groups = {group.name: group for group in grammar.groups}
     group_order = validate(grammar, source_label)[1]
     enum_values = {enumeration.name: enumeration.members for enumeration in grammar.enumerations}
+    flag_specs = {flag.name: flag for flag in grammar.flags}
     avp_target = {avp.name: _avp_output_path(avp) for avp in grammar.avps}
 
     outputs: dict[pathlib.Path, list[str]] = {}
@@ -702,6 +790,8 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <fastdiam/core/avp.hpp>",
             "#include <fastdiam/core/wireTypes.hpp>",
         ]
+        if any(avp.name in flag_specs for avp in file_avps):
+            includes.append("#include <fastdiam/core/flags.hpp>")
         includes.extend(
             f"#include <{dependency.as_posix()}>"
             for dependency in sorted(dependencies, key=lambda value: value.as_posix())
@@ -717,12 +807,26 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 label = " ".join(member.label.split())
                 out.append(f"    {member.name} = {member.value}, // {label}")
             out.extend(["};", ""])
+        for avp in sorted((a for a in file_avps if a.name in flag_specs), key=lambda a: pascal(a.name)):
+            flag = flag_specs[avp.name]
+            underlying = "std::uint32_t" if avp.wire_type == "Unsigned32" else "std::uint64_t"
+            one = "1U" if avp.wire_type == "Unsigned32" else "1ULL"
+            out.extend([
+                "// NOLINTNEXTLINE(performance-enum-size): matches the wire mask width",
+                f"enum class {pascal(avp.name)} : {underlying}",
+                "{",
+            ])
+            for bit in flag.bits:
+                label = " ".join(bit.label.split())
+                out.append(f"    {bit.name} = {one} << {bit.bit}, // {label}")
+            out.extend(["};", ""])
         out.append("")
         for avp in primitives:
             must, mask = _flag_arguments(avp, avp.name)
+            the_value_type = f"Flags<{pascal(avp.name)}>" if avp.name in flag_specs else PRIMITIVE_TYPES[avp.wire_type]
             out.append(
                 f"using {avp_name(avp.name)} = "
-                f"Avp<{avp.code}, {avp.vendor}, {PRIMITIVE_TYPES[avp.wire_type]}, {must}, {mask}>;"
+                f"Avp<{avp.code}, {avp.vendor}, {the_value_type}, {must}, {mask}>;"
             )
         for avp in enums:
             must, mask = _flag_arguments(avp, avp.name)
@@ -813,6 +917,12 @@ def main() -> int:
         action="append",
         help="reviewed enum catalog; repeatable (default: all sources/*-enumerations.json)",
     )
+    parser.add_argument(
+        "--flags",
+        type=pathlib.Path,
+        action="append",
+        help="reviewed bitmask flag catalog; repeatable (default: all sources/*-flags.json)",
+    )
     parser.add_argument("--registry", type=pathlib.Path, action="append", help="JSON registry for reference validation")
     parser.add_argument("--strict-registry", action="store_true", help="fail on registry mismatches")
     parser.add_argument("--check", action="store_true", help="compare generated output with committed headers")
@@ -820,10 +930,13 @@ def main() -> int:
     try:
         source_paths = args.source or sorted((here / "sources").glob("*.md"))
         enum_paths = args.enumerations or sorted((here / "sources").glob("*-enumerations.json"))
+        flag_paths = args.flags or sorted((here / "sources").glob("*-flags.json"))
         registry_paths = args.registry or sorted((here / "sources").glob("*-registry.json"))
         grammar = combine_grammars([parse_source(path) for path in source_paths])
         grammar = dataclasses.replace(
-            grammar, enumerations=tuple(enum for path in enum_paths for enum in load_enumerations(path))
+            grammar,
+            enumerations=tuple(enum for path in enum_paths for enum in load_enumerations(path)),
+            flags=tuple(flag for path in flag_paths for flag in load_flags(path)),
         )
         issues = registry_issues(grammar, load_registries(registry_paths))
         for issue in issues:

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "flags": {
+    "UDR-Flags": {
+      "source": "3GPP TS 29.329 V18.0.0 §6.3.28",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "LocationInformationEpsSupported",
+          "label": "Location-Information-EPS-Supported"
+        },
+        {
+          "bit": 1,
+          "name": "RatTypeRequested",
+          "label": "RAT-Type-Requested"
+        }
+      ]
+    }
+  }
+}

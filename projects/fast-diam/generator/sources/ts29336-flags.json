@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "flags": {
+    "SIR-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §6.4.10",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "S6mS6nIndicator",
+          "label": "S6m/S6n Indicator"
+        }
+      ]
+    },
+    "CIR-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.39",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "DeleteAllMonitoringEvents",
+          "label": "Delete all Monitoring events"
+        },
+        {
+          "bit": 1,
+          "name": "EnhancedCoverageQuery",
+          "label": "Enhanced Coverage Query"
+        },
+        {
+          "bit": 2,
+          "name": "ImsiGroupIdRetrieval",
+          "label": "IMSI Group Id retrieval"
+        },
+        {
+          "bit": 3,
+          "name": "DeleteAllCommunicationPattern",
+          "label": "Delete all Communication Pattern"
+        },
+        {
+          "bit": 4,
+          "name": "DeleteAllNetworkParameterConfigurations",
+          "label": "Delete all Network Parameter Configurations"
+        }
+      ]
+    },
+    "CIA-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.60",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "GroupConfigurationInProgress",
+          "label": "Group-Configuration-In-Progress"
+        }
+      ]
+    },
+    "RIR-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.63",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "GroupConfigurationInProgress",
+          "label": "Group-Configuration-In-Progress"
+        },
+        {
+          "bit": 1,
+          "name": "AllMonitoringEventsCancelled",
+          "label": "All-Monitoring-Events-Cancelled"
+        },
+        {
+          "bit": 2,
+          "name": "ChangeOfAuthorizedMonitoringEvents",
+          "label": "Change-Of-Authorized-Monitoring-Events"
+        },
+        {
+          "bit": 3,
+          "name": "AllCommunicationPatternCancelled",
+          "label": "All-Communication-Pattern-Cancelled"
+        },
+        {
+          "bit": 4,
+          "name": "AllSuggestedNetworkConfigurationCancelled",
+          "label": "All-Suggested-Network-Configuration-Cancelled"
+        }
+      ]
+    },
+    "NIR-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.70",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "IncompleteGroupUserIdentifierList",
+          "label": "Incomplete Group-User-Identifier-List"
+        }
+      ]
+    },
+    "NIA-Flags": {
+      "source": "3GPP TS 29.336 V18.2.0 §8.4.72",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "IncompleteGroupUserIdentifierList",
+          "label": "Incomplete Group-User-Identifier-List"
+        }
+      ]
+    }
+  }
+}
