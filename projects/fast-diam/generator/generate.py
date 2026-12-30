@@ -1009,7 +1009,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             out.append(
                 f"using {pascal(message.full_name)} = "
                 f"Message<{data_type}, {app_id}, CommandCode<{message.code}>, MessageType::{message.kind}, "
-                f"{str(message.proxiable).lower()}>;"
+                f"{('ProxiablePolicy::Allowed' if message.proxiable else 'ProxiablePolicy::NotAllowed')}>;"
             )
             out.append("")
         out.extend(["}", "", "#endif", ""])
@@ -1034,7 +1034,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 "};",
                 "",
                 "using ErrorAnswer =",
-                "    Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, true>;",
+                "    Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, ProxiablePolicy::Allowed>;",
                 "",
                 "}",
                 "",

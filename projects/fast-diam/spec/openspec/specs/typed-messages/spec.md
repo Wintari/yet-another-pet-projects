@@ -236,7 +236,7 @@ Grouped-значение SHALL быть сгенерированным агре�
 
 ### Requirement: Command code is limited to 24 bits
 
-Тип `Message<DataT, ApplicationIdT, CommandCodeT, kindValue>` SHALL быть ill-formed, если `CommandCodeT` — `CommandCode<Id>` и `Id > 0xFFFFFFU`: command code в Diameter header 24-битный. `AnyCommandCode` не имеет фиксированного значения.
+Тип `Message<DataT, ApplicationIdT, CommandCodeT, MessageType>` SHALL быть ill-formed, если `CommandCodeT` — `CommandCode<Id>` и `Id > 0xFFFFFFU`: command code в Diameter header 24-битный. `AnyCommandCode` не имеет фиксированного значения. Имя шаблонного параметра сообщения — `messageType`.
 
 #### Scenario: Wide command code is rejected
 - **WHEN** `Message` is instantiated with a command code greater than `0xFFFFFFU`
@@ -460,7 +460,7 @@ Data-агрегат MAY оканчиваться явным полем `Repeated
 
 ### Requirement: Message PXY metadata
 
-`Message` SHALL accept a fifth bool template parameter (default false) exposed as `MessageInfo<MessageT>::proxiableAllowed`. A generated message SHALL pass true exactly when its CCF contains PXY. Decoding a header with P=1 for a message where proxiableAllowed is false SHALL fail with InvalidHeaderFlagsError; Message::create/factory SHALL refuse proxiable=true in that case. PXY-allowed messages accept both P values.
+`Message` SHALL принимать пятый параметр шаблона `ProxiablePolicy proxiablePolicy` (по умолчанию `ProxiablePolicy::NotAllowed`), доступный как `MessageInfo<MessageT>::proxiableAllowed`. Generated message SHALL передавать `ProxiablePolicy::Allowed` ровно тогда, когда его CCF содержит PXY. Decoding a header with P=1 for a message where proxiableAllowed is false SHALL fail with InvalidHeaderFlagsError; Message::create/factory SHALL refuse proxiable=true in that case. PXY-allowed messages accept both P values.
 
 #### Scenario: PXY allows P bit
 - **WHEN** a generated Request has PXY in its CCF and is created with proxiable=true
