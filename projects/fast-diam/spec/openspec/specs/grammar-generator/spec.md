@@ -288,15 +288,15 @@ AVP, у которого CCF-тело группы состоит только �
 
 ### Requirement: CCF PXY metadata
 
-Парсер message CCF SHALL распознавать токен PXY в Diameter Header и SHALL сохранять его в MessageSpec. Генератор SHALL передавать bool-параметр proxiableAllowed в Message alias.
+Парсер message CCF SHALL распознавать токен PXY в Diameter Header и SHALL сохранять его в MessageSpec. Генератор SHALL передавать пятым template-аргументом Message alias `ProxiablePolicy::Allowed` при наличии PXY и `ProxiablePolicy::NotAllowed` иначе.
 
 #### Scenario: PXY required by CCF
 - **WHEN** message CCF header содержит PXY
-- **THEN** generated Message alias has proxiableAllowed true
+- **THEN** generated Message alias has ProxiablePolicy::Allowed
 
 ### Requirement: Generic RFC 6733 error-answer generation
 
-Генератор SHALL выдавать один общий error-тип `fastdiam::any::ErrorAnswer` в `fastdiam/messages/ietf/any/errorAnswer.hpp` (namespace `fastdiam::any`) как `Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, true>`. В том же заголовке и namespace SHALL быть объявлен `fastdiam::any::ErrorAnswerData`; он SHALL использоваться как Data этого message. `ErrorAnswer` SHALL использовать `MessageType::Error`, `AnyApplicationId`, `AnyCommandCode` и `proxiableAllowed=true`. Отдельный `fastdiam/messages/ietf/common/errorAnswerData.hpp` SHALL NOT генерироваться. Для отдельных Answer-binding SHALL NOT генерироваться `*Error`-алиасы в их заголовках.
+Генератор SHALL выдавать один общий error-тип `fastdiam::any::ErrorAnswer` в `fastdiam/messages/ietf/any/errorAnswer.hpp` (namespace `fastdiam::any`) как `Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, ProxiablePolicy::Allowed>`. В том же заголовке и namespace SHALL быть объявлен `fastdiam::any::ErrorAnswerData`; он SHALL использоваться как Data этого message. `ErrorAnswer` SHALL использовать `MessageType::Error`, `AnyApplicationId`, `AnyCommandCode` и `ProxiablePolicy::Allowed`. Отдельный `fastdiam/messages/ietf/common/errorAnswerData.hpp` SHALL NOT генерироваться. Для отдельных Answer-binding SHALL NOT генерироваться `*Error`-алиасы в их заголовках.
 
 #### Scenario: Error is declared in its Answer pair header
 - **WHEN** generator emits `cea.hpp` for `CapabilitiesExchangeAnswer`

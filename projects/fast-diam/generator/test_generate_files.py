@@ -259,14 +259,14 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertNotIn("RawAvp", error_answer)
         self.assertIn("using ErrorAnswer =", error_answer)
         self.assertIn(
-            "Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, true>", error_answer
+            "Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, ProxiablePolicy::Allowed>", error_answer
         )
         cer = outputs[pathlib.Path("fastdiam/messages/ietf/common/cer.hpp")]
         cea = outputs[pathlib.Path("fastdiam/messages/ietf/common/cea.hpp")]
         self.assertNotIn("CapabilitiesExchangeError", cer)
         self.assertNotIn("CapabilitiesExchangeError", cea)
         self.assertNotIn("ErrorAnswerData", cea)
-        self.assertIn("MessageType::Request, false>", cer)
+        self.assertIn("MessageType::Request, ProxiablePolicy::NotAllowed>", cer)
 
 
     def test_rfc6733_registry_fully_covers_grammar(self) -> None:
