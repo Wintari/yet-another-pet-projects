@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "flags": {
+    "V2X-Update-Flags": {
+      "source": "3GPP TS 29.388 V18.1.0 §6.3.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Update",
+          "label": "Update"
+        },
+        {
+          "bit": 1,
+          "name": "Removal",
+          "label": "Removal"
+        },
+        {
+          "bit": 2,
+          "name": "ResetIdUpdate",
+          "label": "Reset-ID Update"
+        },
+        {
+          "bit": 3,
+          "name": "ResetIdRemoval",
+          "label": "Reset-ID Removal"
+        }
+      ]
+    },
+    "V2X-Notify-Flags": {
+      "source": "3GPP TS 29.388 V18.1.0 §6.3.5",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "V2xCommunicationOverPc5Revoked",
+          "label": "V2X communication over PC5 Revoked"
+        },
+        {
+          "bit": 1,
+          "name": "PurgedUe",
+          "label": "Purged UE"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.388 V18.1.0 defines two Unsigned32 bitmask AVPs for V4 (application id 16777355): V2X-Update-Flags (AVP code 4601, §6.3.4, Table 6.3.4-1, bits 0-3) and V2X-Notify-Flags (AVP code 4602, §6.3.5, Table 6.3.5-1, bits 0-1). Both names end in -Flags, so validate() requires flags-catalog entries as soon as a ts29388 grammar declares them; neither exists yet.",
+    "Member names are C++ identifiers derived from the printed Name column (Reset-ID Update -> ResetIdUpdate; V2X communication over PC5 Revoked -> V2xCommunicationOverPc5Revoked; Purged UE -> PurgedUe). Labels keep the printed Name text. The table NOTE says undefined bits are cleared by the sender and discarded by the receiver; the schema cannot express that rule, so it is recorded here.",
+    "V2X-Notify-Flags NOTE 2 additionally says that if Purged UE (bit 1) is set, all other bits in the table are cleared by the sending V2X Control Function and discarded by the receiving HSS.",
+    "V2X-Update-Flags has the same 4-bit layout as TS 29.344 UPR-Flags already in ts29344-flags.json; V2X-Notify-Flags differs from TS 29.344 PNR-Flags (altogether different AVP names, so no key collision).",
+    "Not added here: Feature-List (TS 29.229 §6.3.31) is reachable via Supported-Features but TS 29.388 V18.1.0 defines no V4-specific Feature-List bits (only the generic §6.1.9 usage; no feature table), and a name-keyed entry would apply to every application. OC-Feature-Vector (RFC 7683 §7.2) is a reachable Unsigned64 bitfield (bit 0 OLR_DEFAULT_ALGO) but is defined by RFC 7683, not TS 29.388, and is absent from all existing flags catalogs. V2X-Permission (TS 29.272 §7.3.213) is also a bitmask (bits 0-1), but it is not part of the V4 format of V2X-Subscription-Data in §6.3.2 and has no entry in ts29272-flags.json (pre-existing TS 29.272 gap).",
+    "Proposal only: the repository was read only, no generator/source file was changed. Probe files C:/Temp/ts29388_closure.py and C:/Temp/ts29388_validate_catalogs.py are validation scratch, not deliverables."
+  ]
+}
