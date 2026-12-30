@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "rfc4005-registry",
+  "specification": "RFC 4005",
+  "title": "Diameter Network Access Server Application",
+  "version": "June 2005",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 9,
+      "name": "Framed-IP-Netmask",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 61,
+      "name": "NAS-Port-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 64,
+      "name": "Tunnel-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 65,
+      "name": "Tunnel-Medium-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 66,
+      "name": "Tunnel-Client-Endpoint",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 67,
+      "name": "Tunnel-Server-Endpoint",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 69,
+      "name": "Tunnel-Password",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 81,
+      "name": "Tunnel-Private-Group-Id",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 82,
+      "name": "Tunnel-Assignment-Id",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 83,
+      "name": "Tunnel-Preference",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 90,
+      "name": "Tunnel-Client-Auth-Id",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 91,
+      "name": "Tunnel-Server-Auth-Id",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 401,
+      "name": "Tunneling",
+      "dataType": "Grouped",
+      "vendor": 0
+    }
+  ],
+  "resultCodes": []
+}

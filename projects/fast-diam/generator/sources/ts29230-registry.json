@@ -991,7 +991,7 @@
     {
       "code": 314,
       "name": "Charging-Characteristics",
-      "dataType": "Integer",
+      "dataType": "Integer32",
       "vendor": 10415
     },
     {
