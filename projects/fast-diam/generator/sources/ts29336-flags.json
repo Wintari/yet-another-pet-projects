@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "SIR-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §6.4.10",
+      "source": "3GPP TS 29.336 V19.1.0 §6.4.10",
       "bits": [
         {
           "bit": 0,
@@ -12,7 +12,7 @@
       ]
     },
     "CIR-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §8.4.39",
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.39",
       "bits": [
         {
           "bit": 0,
@@ -42,7 +42,7 @@
       ]
     },
     "CIA-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §8.4.60",
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.60",
       "bits": [
         {
           "bit": 0,
@@ -52,7 +52,7 @@
       ]
     },
     "RIR-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §8.4.63",
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.63",
       "bits": [
         {
           "bit": 0,
@@ -82,7 +82,7 @@
       ]
     },
     "NIR-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §8.4.70",
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.70",
       "bits": [
         {
           "bit": 0,
@@ -92,7 +92,7 @@
       ]
     },
     "NIA-Flags": {
-      "source": "3GPP TS 29.336 V18.2.0 §8.4.72",
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.72",
       "bits": [
         {
           "bit": 0,
