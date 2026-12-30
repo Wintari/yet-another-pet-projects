@@ -122,7 +122,7 @@ PRIMITIVE_TYPES = {
     "Time": "Time",
 }
 
-FIELD_RE = re.compile(r"^\s*(?:(\*)|(\d+)\s*\*\s*(\d*))?\s*([\[{<])\s*([A-Za-z0-9-]+)\s*([\]}>])\s*$")
+FIELD_RE = re.compile(r"^\s*(?:(\*)|(\d+)\s*\*\s*(\d*))?\s*([\[{<])\s*([A-Za-z0-9_-]+)\s*([\]}>])\s*$")
 
 
 def _check_source(source: str, where: str) -> None:
@@ -671,6 +671,8 @@ def _source_slug(source: str, where: str) -> str:
         return "es283034"
     if source.startswith("3GPP TS 29.272 "):
         return "ts29272"
+    if source.startswith("3GPP TS 29.109 "):
+        return "ts29109"
     if source.startswith("3GPP TS 29.173 "):
         return "ts29173"
     if source.startswith("3GPP TS 29.061 "):

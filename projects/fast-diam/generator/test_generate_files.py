@@ -125,6 +125,10 @@ class GenerateFilesTests(unittest.TestCase):
             generate.generate_files(grammar, "test")
 
 
+    def test_field_name_allows_underscore(self) -> None:
+        field = generate._parse_field("[ GBA_U-Awareness-Indicator ]", 1)
+        self.assertEqual(field.name, "GBA_U-Awareness-Indicator")
+
     def test_wildcard_avp_renders_repeated_raw_avp(self) -> None:
         field = generate._parse_field("* [ AVP ]", 1)
         self.assertEqual(
