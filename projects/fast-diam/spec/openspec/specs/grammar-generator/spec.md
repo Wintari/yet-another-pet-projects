@@ -296,19 +296,27 @@ AVP, у которого CCF-тело группы состоит только �
 
 ### Requirement: Generic RFC 6733 error-answer generation
 
-Для каждого Answer-binding SHALL генерироваться error-тип с полным именем пары, в котором `Answer` заменён на `Error` (например `CapabilitiesExchangeAnswer` → `CapabilitiesExchangeError`, `ReAuthAnswer` → `ReAuthError`), а не короткое имя команды. Тип SHALL размещаться в заголовке парного Answer message (например `CapabilitiesExchangeError` — в `cea.hpp`, не в `cer.hpp`). Alias SHALL использовать общий `fastdiam::common::ErrorAnswerData`, тот же app-id/code, `MessageType::Error` и `proxiableAllowed=true`. Пара определяется по (interface, application-id, command code). Остальные сообщения registry не расширяют автоматически: пользователь добавляет error-тип в MessageRegistry.
+Генератор SHALL выдавать один общий error-тип `fastdiam::any::ErrorAnswer` в `fastdiam/messages/ietf/any/errorAnswer.hpp` (namespace `fastdiam::any`) как `Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, true>`. В том же заголовке и namespace SHALL быть объявлен `fastdiam::any::ErrorAnswerData`; он SHALL использоваться как Data этого message. `ErrorAnswer` SHALL использовать `MessageType::Error`, `AnyApplicationId`, `AnyCommandCode` и `proxiableAllowed=true`. Отдельный `fastdiam/messages/ietf/common/errorAnswerData.hpp` SHALL NOT генерироваться. Для отдельных Answer-binding SHALL NOT генерироваться `*Error`-алиасы в их заголовках.
 
 #### Scenario: Error is declared in its Answer pair header
-- **WHEN** generator emits `cea.hpp` for `CapabilitiesExchangeAnswer` with App-ID 0 and command 257
-- **THEN** `cea.hpp` declares `CapabilitiesExchangeError`, while `cer.hpp` does not declare that Error alias
-
-#### Scenario: E=1 answer route exists
-- **WHEN** MessageRegistry включает error alias для command code/app-id
-- **THEN** decode of a valid E=1 answer (same code) returns that message type
+- **WHEN** generator emits `cea.hpp` for `CapabilitiesExchangeAnswer`
+- **THEN** `cea.hpp` не объявляет `CapabilitiesExchangeError`; общий `ErrorAnswer` объявлен в `ietf/any/errorAnswer.hpp`
 
 #### Scenario: All Answer bindings have a Request partner
 - **WHEN** generator validates the grammar before emission
-- **THEN** it passes for all 82 Answer bindings and every error alias sits in that Answer binding header
+- **THEN** it passes for all 82 Answer bindings, и каждый использует общий `ErrorAnswer`, а не собственный alias
+
+#### Scenario: ErrorAnswer declared in the any namespace
+- **WHEN** generator emits outputs for RFC 6733 and the reviewed grammars
+- **THEN** `ietf/any/errorAnswer.hpp` declares both `fastdiam::any::ErrorAnswerData` and `fastdiam::any::ErrorAnswer` in one namespace; no `ietf/common/errorAnswerData.hpp` is generated
+
+#### Scenario: E=1 answer route exists
+- **WHEN** MessageRegistry включает `fastdiam::any::ErrorAnswer` для E=1 answer с любым app-id и command-code
+- **THEN** decode возвращает `fastdiam::any::ErrorAnswer`
+
+#### Scenario: No per-answer Error alias
+- **WHEN** generator emits headers for all 82 Answer bindings
+- **THEN** ни один Answer header не объявляет отдельный `*Error`-алиас
 
 ### Requirement: RFC source fidelity
 

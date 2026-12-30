@@ -196,7 +196,11 @@ class GenerateFilesTests(unittest.TestCase):
             "Supported-Applications",
             "Trust-Relationship-Update",
         })
-        messages = [path for path in outputs if path.parts[1] == "messages" and path.name != "errorAnswerData.hpp"]
+        messages = [
+            path
+            for path in outputs
+            if path.parts[1] == "messages" and path.name not in {"errorAnswer.hpp", "errorAnswerData.hpp"}
+        ]
         self.assertTrue(messages)
         for message_path in messages:
             local_avp = pathlib.Path(*("fastdiam", "avps"), *message_path.parts[2:])
@@ -244,18 +248,24 @@ class GenerateFilesTests(unittest.TestCase):
             flags=tuple(e for p in sorted(base.glob("*-flags.json")) for e in generate.load_flags(p)),
         )
         outputs = generate.generate_files(grammar, "test")
-        error_path = pathlib.Path("fastdiam/messages/ietf/common/errorAnswerData.hpp")
-        self.assertIn(error_path, outputs)
-        error_data = outputs[error_path]
-        self.assertIn("struct ErrorAnswerData", error_data)
-        self.assertIn("Optional<SessionIdAvp> sessionId;", error_data)
-        self.assertIn("Required<ResultCodeAvp> resultCode;", error_data)
-        self.assertNotIn("RawAvp", error_data)
+        error_answer_path = pathlib.Path("fastdiam/messages/ietf/any/errorAnswer.hpp")
+        self.assertIn(error_answer_path, outputs)
+        self.assertNotIn(pathlib.Path("fastdiam/messages/ietf/common/errorAnswerData.hpp"), outputs)
+        error_answer = outputs[error_answer_path]
+        self.assertIn("namespace fastdiam::any", error_answer)
+        self.assertIn("struct ErrorAnswerData", error_answer)
+        self.assertIn("Optional<SessionIdAvp> sessionId;", error_answer)
+        self.assertIn("Required<ResultCodeAvp> resultCode;", error_answer)
+        self.assertNotIn("RawAvp", error_answer)
+        self.assertIn("using ErrorAnswer =", error_answer)
+        self.assertIn(
+            "Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, true>", error_answer
+        )
         cer = outputs[pathlib.Path("fastdiam/messages/ietf/common/cer.hpp")]
         cea = outputs[pathlib.Path("fastdiam/messages/ietf/common/cea.hpp")]
         self.assertNotIn("CapabilitiesExchangeError", cer)
-        self.assertIn("using CapabilitiesExchangeError =", cea)
-        self.assertIn("Message<::fastdiam::common::ErrorAnswerData, ApplicationId<0>, 257, MessageType::Error, true>", cea)
+        self.assertNotIn("CapabilitiesExchangeError", cea)
+        self.assertNotIn("ErrorAnswerData", cea)
         self.assertIn("MessageType::Request, false>", cer)
 
 
