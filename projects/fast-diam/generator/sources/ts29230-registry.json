@@ -3,7 +3,7 @@
   "kind": "diameter-code-registry",
   "specification": "3GPP TS 29.230",
   "title": "Diameter applications; 3GPP specific codes and identifiers",
-  "version": "V18.4.0",
+  "version": "V19.3.0",
   "vendorId": 10415,
   "applicationIds": [
     {
@@ -899,8 +899,170 @@
   ],
   "avpCodes": [
     {
+      "code": 13,
+      "name": "3GPP-Charging-Characteristics",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
       "code": 100,
       "name": "3GPP-WLAN-APN-Id",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 101,
+      "name": "3GPP-WLAN-QoS-Filter-Rule",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 102,
+      "name": "3GPP-WLAN-QoS-Filter-Support",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 110,
+      "name": "3GPP-Notification",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 111,
+      "name": "3GPP-UE-MAC-Address",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 112,
+      "name": "3GPP-Authorization-Reference",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 113,
+      "name": "3GPP-Policy-Reference",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 114,
+      "name": "3GPP-Session-AMBR",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 115,
+      "name": "3GPP-NAI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 116,
+      "name": "3GPP-Session-AMBR-v2",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 118,
+      "name": "3GPP-IP-Address-Pool-Info",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 119,
+      "name": "3GPP-VLAN-Id",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 120,
+      "name": "3GPP-TNAP-Identifier",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 121,
+      "name": "3GPP-HFC-NodeId",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 122,
+      "name": "3GPP-GLI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 123,
+      "name": "3GPP-Line-Type",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 124,
+      "name": "3GPP-NID",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 125,
+      "name": "3GPP-Session-S-NSSAI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 126,
+      "name": "3GPP-CHF-FQDN",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 127,
+      "name": "3GPP-Serving-NF-FQDN",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 128,
+      "name": "3GPP-Session-Id",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 129,
+      "name": "3GPP-GCI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 130,
+      "name": "3GPP-DNAI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 131,
+      "name": "3GPP-RSN",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 132,
+      "name": "3GPP-Session-Pair-Id",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 133,
+      "name": "3GPP-Charging-Id-v2",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 134,
+      "name": "3GPP-VLAN-Handling",
       "dataType": "OctetString",
       "vendor": 10415
     },
@@ -1151,6 +1313,12 @@
       "code": 420,
       "name": "Security-Feature-Response",
       "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 421,
+      "name": "SHA-256-Indication",
+      "dataType": "Enumerated",
       "vendor": 10415
     },
     {
@@ -1646,6 +1814,24 @@
       "vendor": 10415
     },
     {
+      "code": 582,
+      "name": "MPS-Action",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 583,
+      "name": "Serving-Satellite-Identity",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 584,
+      "name": "PC-Session-Recovery-Status",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
       "code": 600,
       "name": "Visited-Network-Identifier",
       "dataType": "OctetString",
@@ -2048,6 +2234,12 @@
       "vendor": 10415
     },
     {
+      "code": 667,
+      "name": "OC-Reg-Timer-Ext",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
       "code": 700,
       "name": "User-Identity",
       "dataType": "Grouped",
@@ -2186,6 +2378,156 @@
       "code": 722,
       "name": "AS-Number",
       "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 723,
+      "name": "Any-User-Indication",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 724,
+      "name": "Subscription-Identity",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 725,
+      "name": "Notification-Address",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 726,
+      "name": "Notification-Correlation-Identity",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 727,
+      "name": "Event-Reporting-Options",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 728,
+      "name": "Report-Mode",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 729,
+      "name": "One-Time-Report",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 730,
+      "name": "Max-Number-of-Reports",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 731,
+      "name": "Report-Period",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 732,
+      "name": "Event-List",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 733,
+      "name": "Ims-Event",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 734,
+      "name": "Ims-Event-Filter",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 735,
+      "name": "Event-Report",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 736,
+      "name": "Ims-Event-Report-Information",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 737,
+      "name": "Adc-Report",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 738,
+      "name": "Bdc-Report",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 739,
+      "name": "Session-Identity",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 740,
+      "name": "Timestamp",
+      "dataType": "Time",
+      "vendor": 10415
+    },
+    {
+      "code": 741,
+      "name": "App-Bind-Information",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 742,
+      "name": "App-Dc-Information",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 743,
+      "name": "Application-Identity",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 744,
+      "name": "Stream-Identity",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 745,
+      "name": "Adc-Endpoint-Type",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 746,
+      "name": "Calling-Identity",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 747,
+      "name": "Called-Identity",
+      "dataType": "UTF8String",
       "vendor": 10415
     },
     {
@@ -5738,6 +6080,24 @@
       "code": 1727,
       "name": "Trace-Reporting-Consumer-Uri",
       "dataType": "DiameterURI",
+      "vendor": 10415
+    },
+    {
+      "code": 1728,
+      "name": "PLMN-RAT-Usage-Control",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 1729,
+      "name": "SF-ULR-Timestamp",
+      "dataType": "Time",
+      "vendor": 10415
+    },
+    {
+      "code": 1730,
+      "name": "SF-Provisional-Indication",
+      "dataType": "Enumerated",
       "vendor": 10415
     },
     {
@@ -9812,6 +10172,12 @@
       "vendor": 10415
     },
     {
+      "code": 4102,
+      "name": "Ns-Request-Type",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
       "code": 4201,
       "name": "Network-Area-Info-List",
       "dataType": "OctetString",
@@ -10097,6 +10463,42 @@
       "vendor": 10415
     },
     {
+      "code": 4331,
+      "name": "SF-Operation-Status",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 4332,
+      "name": "DL-Estimated-Delivery-Time",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 4333,
+      "name": "SAT-SF-Operation-Info",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 4334,
+      "name": "Feeder-Link-Availability-Period",
+      "dataType": "Grouped",
+      "vendor": 10415
+    },
+    {
+      "code": 4335,
+      "name": "Availability-Start-Time",
+      "dataType": "Time",
+      "vendor": 10415
+    },
+    {
+      "code": 4336,
+      "name": "Availability-End-Time",
+      "dataType": "Time",
+      "vendor": 10415
+    },
+    {
       "code": 4400,
       "name": "Charging-Per-IP-CAN-Session-Indicator",
       "dataType": "Enumerated",
@@ -10307,9 +10709,15 @@
       "vendor": 10415
     },
     {
-      "code": 13,
-      "name": "3GPP-Charging-Characteristics",
-      "dataType": "UTF8String",
+      "code": 4701,
+      "name": "V2X-Permission-in-VPLMN",
+      "dataType": "Unsigned32",
+      "vendor": 10415
+    },
+    {
+      "code": 4702,
+      "name": "V2X-Application-Server",
+      "dataType": "Grouped",
       "vendor": 10415
     }
   ],
@@ -10437,6 +10845,11 @@
     {
       "value": 4261,
       "name": "REQUESTED_SERVICE_TEMPORARILY_NOT_AUTHORIZED",
+      "category": "Transient Failure"
+    },
+    {
+      "value": 4262,
+      "name": "PCEF_FAILURE",
       "category": "Transient Failure"
     },
     {
