@@ -72,7 +72,7 @@ Successful decode SHALL return `BaseMessage`, inheriting `DiamHeader` and `RefCo
 
 ### Requirement: Separate diameter value types
 
-`UTF8String`, `DiameterIdentity`, `DiameterURI`, `IPFilterRule`, `OctetString`, `Address`, `Time` и числовые типы SHALL быть самостоятельными типами, а не общими alias-ами. Строковые и октетные Avp SHALL хранить view и наблюдающий Arena*. Address доступен через `family()`/`bytes()`, Time — через `secondsSince1900()`, строки и октеты — через `view()`.
+`UTF8String`, `DiameterIdentity`, `DiameterURI`, `IPFilterRule`, `OctetString`, `Address`, `Time` и числовые типы SHALL быть самостоятельными типами, а не общими alias-ами. Строковые и октетные Avp SHALL хранить view и наблюдающий Arena*. Address доступен через `getFamily()`/`getBytes()`, Time — через `getSecondsSince1900()`, строки и октеты — через `view()`.
 
 #### Scenario: Distinct semantic types
 - **WHEN** объявлены UTF8String и DiameterIdentity
