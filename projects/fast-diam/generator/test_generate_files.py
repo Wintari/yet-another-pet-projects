@@ -196,7 +196,7 @@ class GenerateFilesTests(unittest.TestCase):
             "Supported-Applications",
             "Trust-Relationship-Update",
         })
-        messages = [path for path in outputs if path.parts[1] == "messages"]
+        messages = [path for path in outputs if path.parts[1] == "messages" and path.name != "errorAnswerData.hpp"]
         self.assertTrue(messages)
         for message_path in messages:
             local_avp = pathlib.Path(*("fastdiam", "avps"), *message_path.parts[2:])
@@ -222,13 +222,39 @@ class GenerateFilesTests(unittest.TestCase):
         rfc_messages = [message for message in grammar.messages if message.source.startswith("RFC 6733 ")]
         self.assertEqual(len(rfc_avps), 49)
         self.assertEqual(len(rfc_messages), 14)
+        inband_security_id = next(avp for avp in rfc_avps if avp.name == "Inband-Security-Id")
+        self.assertEqual(inband_security_id.must, "M")
         self.assertEqual(sum(message.application_id is None for message in rfc_messages), 8)
+        self.assertEqual(sum(message.proxiable for message in rfc_messages), 8)
+        self.assertFalse(next(message for message in rfc_messages if message.name == "Cer").proxiable)
+        self.assertTrue(next(message for message in rfc_messages if message.name == "Rar").proxiable)
         self.assertNotIn("Failed-AVP", {group.name for group in grammar.groups})
         self.assertNotIn("QoS-Parameters", {group.name for group in grammar.groups})
         failed_avp = next(avp for avp in grammar.avps if avp.name == "Failed-AVP")
         qos_parameters = next(avp for avp in grammar.avps if avp.name == "QoS-Parameters")
         self.assertEqual(failed_avp.wire_type, "OctetString")
         self.assertEqual(qos_parameters.wire_type, "OctetString")
+
+    def test_rfc6733_error_answer_types_generated(self) -> None:
+        base = pathlib.Path(__file__).resolve().parent / "sources"
+        grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
+        grammar = generate.dataclasses.replace(
+            grammar,
+            enumerations=tuple(e for p in sorted(base.glob("*-enumerations.json")) for e in generate.load_enumerations(p)),
+            flags=tuple(e for p in sorted(base.glob("*-flags.json")) for e in generate.load_flags(p)),
+        )
+        outputs = generate.generate_files(grammar, "test")
+        error_path = pathlib.Path("fastdiam/messages/ietf/common/errorAnswerData.hpp")
+        self.assertIn(error_path, outputs)
+        error_data = outputs[error_path]
+        self.assertIn("struct ErrorAnswerData", error_data)
+        self.assertIn("Optional<SessionIdAvp> sessionId;", error_data)
+        self.assertIn("Required<ResultCodeAvp> resultCode;", error_data)
+        self.assertNotIn("RawAvp", error_data)
+        cer = outputs[pathlib.Path("fastdiam/messages/ietf/common/cer.hpp")]
+        self.assertIn("using CerErrorAnswer =", cer)
+        self.assertIn("Message<::fastdiam::common::ErrorAnswerData, ApplicationId<0>, 257, MessageType::Error, true>", cer)
+        self.assertIn("MessageType::Request, false>", cer)
 
 
     def test_rfc6733_registry_fully_covers_grammar(self) -> None:

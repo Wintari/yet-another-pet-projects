@@ -107,126 +107,126 @@
       "name": "Session-Id",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §8.8"
     },
     {
       "code": 260,
       "name": "Vendor-Specific-Application-Id",
       "dataType": "Grouped",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.11"
     },
     {
       "code": 277,
       "name": "Auth-Session-State",
       "dataType": "Enumerated",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §8.11"
     },
     {
       "code": 264,
       "name": "Origin-Host",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.3"
     },
     {
       "code": 296,
       "name": "Origin-Realm",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.4"
     },
     {
       "code": 293,
       "name": "Destination-Host",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.5"
     },
     {
       "code": 283,
       "name": "Destination-Realm",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.6"
     },
     {
       "code": 1,
       "name": "User-Name",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §8.14"
     },
     {
       "code": 284,
       "name": "Proxy-Info",
       "dataType": "Grouped",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.7.2"
     },
     {
       "code": 282,
       "name": "Route-Record",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.7.1"
     },
     {
       "code": 268,
       "name": "Result-Code",
       "dataType": "Unsigned32",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §7.1"
     },
     {
       "code": 297,
       "name": "Experimental-Result",
       "dataType": "Grouped",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §7.6"
     },
     {
       "code": 266,
       "name": "Vendor-Id",
       "dataType": "Unsigned32",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §5.3.3"
     },
     {
       "code": 258,
       "name": "Auth-Application-Id",
       "dataType": "Unsigned32",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.8"
     },
     {
       "code": 259,
       "name": "Acct-Application-Id",
       "dataType": "Unsigned32",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.9"
     },
     {
       "code": 298,
       "name": "Experimental-Result-Code",
       "dataType": "Unsigned32",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §7.7"
     },
     {
       "code": 280,
       "name": "Proxy-Host",
       "dataType": "DiamIdent",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.7.3"
     },
     {
       "code": 33,
       "name": "Proxy-State",
       "dataType": "OctetString",
       "vendor": 0,
-      "source": "RFC 6733 §4.2"
+      "source": "RFC 6733 §6.7.4"
     },
     {
       "code": 267,
