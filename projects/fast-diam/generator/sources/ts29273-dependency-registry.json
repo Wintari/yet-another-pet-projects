@@ -577,7 +577,7 @@
     {
       "code": 576,
       "name": "QoS-Parameters",
-      "dataType": "Grouped",
+      "dataType": "OctetString",
       "vendor": 0,
       "source": "RFC 5777 §4-5"
     },

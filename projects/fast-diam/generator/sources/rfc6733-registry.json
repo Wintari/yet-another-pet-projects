@@ -308,7 +308,7 @@
     {
       "code": 279,
       "name": "Failed-AVP",
-      "dataType": "Grouped",
+      "dataType": "OctetString",
       "vendor": 0,
       "source": "RFC 6733 §7.5"
     },

@@ -100,7 +100,7 @@ Grouped-значение SHALL быть сгенерированным агре�
 
 ### Requirement: Unknown AVPs
 
-Для strict-схемы без wildcard-поля неизвестный AVP с установленным M-битом SHALL давать `UnknownMandatoryAvpError`, а без M-бита SHALL пропускаться. Если схема оканчивается полем `Repeated<RawAvp>`, неизвестный AVP любого флага SHALL сохраняться в это поле с code, vendor, flags и value.
+Для strict-схемы без wildcard-поля неизвестный AVP с установленным M-битом SHALL давать `UnknownMandatoryAvpError`, а без M-бита SHALL пропускаться. Если схема оканчивается явным полем `Repeated<RawAvp>`, неизвестный AVP с M-битом SHALL давать `UnknownMandatoryAvpError` (проверка выполняется до wildcard), а без M-бита SHALL сохраняться в это поле с code, vendor, flags и value.
 
 #### Scenario: Unknown mandatory AVP
 - **WHEN** неизвестный AVP установил M-бит
@@ -110,9 +110,13 @@ Grouped-значение SHALL быть сгенерированным агре�
 - **WHEN** неизвестный AVP не установил M-бит
 - **THEN** decoder пропускает его и разбирает остальные поля
 
-#### Scenario: Wildcard schema captures an unknown AVP
-- **WHEN** сообщение с wildcard-полем получает неизвестный AVP с M-битом
+#### Scenario: Wildcard schema captures an unknown optional AVP
+- **WHEN** сообщение с явным wildcard-полем получает неизвестный AVP без M-бита
 - **THEN** AVP сохраняется в его поле Repeated<RawAvp> без ошибки
+
+#### Scenario: Wildcard schema rejects an unknown mandatory AVP
+- **WHEN** сообщение с явным wildcard-полем получает неизвестный AVP с M-битом
+- **THEN** decode возвращает UnknownMandatoryAvpError, не сохраняя AVP в wildcard
 
 ### Requirement: Arena binding for constructed fields
 
@@ -402,16 +406,24 @@ AVP-декодер SHALL проверять присутствие всех `Req
 - **WHEN** `UTF8String text = std::string_view{"x"};` (и аналогично для OctetString/Time)
 - **THEN** создаётся значение с этим view/bytes/seconds.
 
-### Requirement: Wildcard AVP typed representation
+### Requirement: Raw OctetString payload for wildcard-only AVPs
 
-Сообщение или Grouped-структура с последним CCF-полем `*[AVP]` или `1*{AVP}` SHALL иметь поле `Repeated<RawAvp>`: `extraAvps` в message и `avps` в Failed-AVP. `RawAvp` SHALL хранить code, vendor, flags и value; encode SHALL воспроизводить эти данные.
+`Failed-AVP` (279) и `QoS-Parameters` (576) SHALL быть представлены как `OctetString`-значения: `FailedAvpAvp::ValueType` и `QosParametersAvp::ValueType` равны `OctetString`, а `.view()` возвращает `std::span<const std::byte>` их сырого payload. Payload — последовательность original AVP; вложенные AVP не разбираются и границы не валидируются. Grouped Data-структуры для этих двух AVP SHALL NOT генерироваться. Encode/decode SHALL сохранять payload байт-в-байт.
 
-#### Scenario: Failed-AVP contains an arbitrary AVP
-- **WHEN** `FailedAvpData` содержит один RawAvp
-- **THEN** encode/decode сохраняет code, vendor, flags и value
+#### Scenario: Failed-AVP raw payload roundtrip
+- **WHEN** `UpdateLocationAnswer::failedAvp` содержит 12-байтовый original-AVP и сообщение проходит encode → decode
+- **THEN** `failedAvp->view()` возвращает те же 12 байт
 
-#### Scenario: Wildcard field is absent from strict message
-- **WHEN** message-схема не содержит wildcard-поля
+#### Scenario: QoS-Parameters raw payload type
+- **WHEN** сгенерированы AVP RFC 5777
+- **THEN** `QosParametersAvp::ValueType` равен `OctetString`
+
+### Requirement: Explicit RawAvp wildcard field
+
+Data-агрегат MAY оканчиваться явным полем `Repeated<RawAvp>` (`extraAvps` в message, `avps` в group). `RawAvp` SHALL хранить code, vendor, flags и value; encode SHALL воспроизводить эти данные. Wildcard-поля из CCF-маркеров `*[AVP]`/`1*{AVP}` генератор не эмитит (см. grammar-generator).
+
+#### Scenario: Explicit wildcard field is absent from strict message
+- **WHEN** message-схема не содержит явного wildcard-поля
 - **THEN** неизвестный AVP не попадает ни в какое поле и обрабатывается по strict-правилу
 
 ### Requirement: Message bitmask values use BitMask<EnumT>
