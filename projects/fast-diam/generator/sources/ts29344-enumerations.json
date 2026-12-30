@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "enums": {},
+  "notes": [
+    "TS 29.344 V18.1.0 defines no Enumerated-wire-type AVP value list of its own for PC4a. The only 'of type Enumerated' AVP in the text is DRMP (§6.3.14), which is defined by IETF RFC 7944 and already cataloged by rfc7944-enumerations.json (16 values, PRIORITY_0..PRIORITY_15).",
+    "No missing reusable enum catalog is required by the ten PC4a messages (PIR/PIA, UPR/UPA, PNR/PNA, RSR/RSA, PSR/PSA) and their grouped AVPs. The reachable Enumerated-typed AVPs are exactly Auth-Session-State -> rfc6733-enumerations.json; DRMP -> rfc7944-enumerations.json; OC-Report-Type -> rfc7683-enumerations.json; Load-Type -> rfc7683-enumerations.json (its source is IETF RFC 8583 §7.2, not a missing rfc8583-enumerations.json). These keys already exist and must not be duplicated: validate() rejects duplicate enum entries across combined catalogs.",
+    "The §6.4.3.3-§6.4.3.5 result codes DIAMETER_ERROR_UNKNOWN_PROSE_SUBSCRIPTION (5610), DIAMETER_ERROR_PROSE_NOT_ALLOWED (5611) and DIAMETER_ERROR_UE_LOCATION_UNKNOWN (5612) are values of the Unsigned32 Experimental-Result-Code AVP carried in Experimental-Result, not Enumerated-typed AVP value catalogs. Existing catalog convention keeps such result codes in the *-registry.json layer; ts29230-registry.json already contains them. §6.4.3.2 DIAMETER_ERROR_USER_UNKNOWN (5001) is defined by TS 29.229 and is also already there.",
+    "Authorized-Discovery-Range (3708, §6.3.13) is Unsigned32, not Enumerated, and TS 29.344 gives no value list for it (possible values are deferred to TS 24.333); no enum entry is proposed. Feature-List is a bitmask (see ts29344-flags.json notes), not an enum.",
+    "The repository was read only; these files are a proposal and no generator source was modified."
+  ]
+}
