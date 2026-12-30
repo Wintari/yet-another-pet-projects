@@ -176,23 +176,23 @@ Decoder SHALL игнорировать reserved-биты Diameter header и AVP 
 
 ### Requirement: AVP error context preserves the available vendor
 
-Когда `decodeAvpFrameMeta` создаёт `InvalidAvpLengthError` для AVP с установленным Vendor-битом и в буфере доступны минимум 12 байт заголовка, `error->avp().key().vendor()` SHALL равняться Vendor-ID из байтов 8..11, а `code()` SHALL равняться AVP Code. Если 12 байт заголовка недоступны, vendor неизвестен и может быть 0.
+Когда `decodeAvpFrameMeta` создаёт `InvalidAvpLengthError` для AVP с установленным Vendor-битом и в буфере доступны минимум 12 байт заголовка, `error->getAvp().getKey().getVendor()` SHALL равняться Vendor-ID из байтов 8..11, а `getCode()` SHALL равняться AVP Code. Если 12 байт заголовка недоступны, vendor неизвестен и может быть 0.
 
 #### Scenario: Vendor survives a bad AVP length
 - **WHEN** V-bit AVP с Vendor-ID 10415 имеет объявленную AVP Length меньше 12, но 12-байтный заголовок присутствует
-- **THEN** `InvalidAvpLengthError::avp().key().vendor() == 10415` и `code()` равен AVP Code.
+- **THEN** `InvalidAvpLengthError::getAvp().getKey().getVendor() == 10415` и `getCode()` равен AVP Code.
 
 ### Requirement: AvpContext availableBytes has one meaning
 
-`AvpContext::availableBytes()` SHALL означать число байт, доступных для AVP от его начала. Для разобранного AVP SHALL равняться `AvpFrameMeta::length()` (заголовок + payload, без padding). Для `InvalidAvpLengthError` SHALL равняться числу байт, оставшихся в буфере от начала AVP. Поле SHALL NOT означать размер payload `value().size()`.
+`AvpContext::getAvailableBytes()` SHALL означать число байт, доступных для AVP от его начала. Для разобранного AVP SHALL равняться `AvpFrameMeta::getLength()` (заголовок + payload, без padding). Для `InvalidAvpLengthError` SHALL равняться числу байт, оставшихся в буфере от начала AVP. Поле SHALL NOT означать размер payload `value().size()`.
 
 #### Scenario: Post-frame error carries full AVP length
 - **WHEN** AVP с 8-байтным заголовком и 5-байтным payload даёт `InvalidAvpValueError`
-- **THEN** `error->avp().availableBytes() == 13`, а не 5.
+- **THEN** `error->getAvp().getAvailableBytes() == 13`, а не 5.
 
 #### Scenario: Invalid length error keeps remaining buffer size
 - **WHEN** `decodeAvpFrameMeta` получает слишком короткий/длинный AVP
-- **THEN** `error->avp().availableBytes()` равно числу байт буфера от начала AVP (как раньше).
+- **THEN** `error->getAvp().getAvailableBytes()` равно числу байт буфера от начала AVP (как раньше).
 
 ### Requirement: Error factories own the arena
 
