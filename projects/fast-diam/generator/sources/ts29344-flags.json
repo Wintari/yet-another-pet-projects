@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "ProSe-Permission": {
-      "source": "3GPP TS 29.344 V18.1.0 §6.3.3",
+      "source": "3GPP TS 29.344 V19.1.0 §6.3.3",
       "bits": [
         {
           "bit": 0,
@@ -47,7 +47,7 @@
       ]
     },
     "ProSe-Direct-Allowed": {
-      "source": "3GPP TS 29.344 V18.1.0 §6.3.5",
+      "source": "3GPP TS 29.344 V19.1.0 §6.3.5",
       "bits": [
         {
           "bit": 0,
@@ -102,7 +102,7 @@
       ]
     },
     "UPR-Flags": {
-      "source": "3GPP TS 29.344 V18.1.0 §6.3.6",
+      "source": "3GPP TS 29.344 V19.1.0 §6.3.6",
       "bits": [
         {
           "bit": 0,
@@ -127,7 +127,7 @@
       ]
     },
     "PNR-Flags": {
-      "source": "3GPP TS 29.344 V18.1.0 §6.3.7",
+      "source": "3GPP TS 29.344 V19.1.0 §6.3.7",
       "bits": [
         {
           "bit": 0,
@@ -148,7 +148,7 @@
     }
   },
   "notes": [
-    "Bitmask AVPs defined by 3GPP TS 29.344 V18.1.0 for PC4a (application id 16777336), all of wire type Unsigned32: ProSe-Permission (3702, §6.3.3, Table 6.3.3-1), ProSe-Direct-Allowed (3704, §6.3.5, Table 6.3.5-1), UPR-Flags (3705, §6.3.6, Table 6.3.6-1), PNR-Flags (3706, §6.3.7, Table 6.3.7-1).",
+    "Bitmask AVPs defined by 3GPP TS 29.344 V19.1.0 for PC4a (application id 16777336), all of wire type Unsigned32: ProSe-Permission (3702, §6.3.3, Table 6.3.3-1), ProSe-Direct-Allowed (3704, §6.3.5, Table 6.3.5-1), UPR-Flags (3705, §6.3.6, Table 6.3.6-1), PNR-Flags (3706, §6.3.7, Table 6.3.7-1).",
     "Per the NOTE in each bit table, bits not defined there are cleared by the sender and discarded by the receiver. The schema lists only the defined bits; reserved bits are not represented.",
     "PNR-Flags §6.3.7 NOTE 2 additionally says that when Purged UE (bit 2) is set, all other bits shall be cleared by the sending ProSe Function and discarded by the receiving HSS.",
     "TS 29.344 §6.3.8 (Table 6.3.8/1) also assigns bit 0 'Reset-IDs' to the shared TS 29.229 Feature-List AVP for Feature-List-ID 1. This is intentionally not a flags entry: Feature-List (AVP 630, TS 29.229 §6.3.31) is shared across applications and feature-list IDs, while flags catalogs are keyed by AVP name only and would apply one enum globally to every Feature-List occurrence. Existing flags catalogs contain no Feature-List entry.",
