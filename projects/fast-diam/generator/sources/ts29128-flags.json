@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "flags": {
+    "CMR-Flags": {
+      "source": "3GPP TS 29.128 V19.2.0 §6.4.25",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeReachableIndicator",
+          "label": "UE-Reachable-Indicator"
+        }
+      ]
+    },
+    "TDA-Flags": {
+      "source": "3GPP TS 29.128 V19.2.0 §6.4.31",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AcknowledgedDelivery",
+          "label": "Acknowledged Delivery"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.128 V19.2.0 own Unsigned32 bitmask AVPs: CMR-Flags (§6.4.25) and TDA-Flags (§6.4.31).",
+    "The T6a/T6b Feature-List bits (MONTE 0, NIDD 1, Filtering 2, Extended Reference IDs 3; §6.4.14.1) are not a global flags catalog because Feature-List is the shared TS 29.229 AVP; this per-application feature definition is documented in ts29128.md."
+  ]
+}
