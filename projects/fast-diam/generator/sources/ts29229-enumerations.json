@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "Server-Assignment-Type": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.15; 3GPP TS 29.273 V19.2.0 §8.2.3.12",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.15; 3GPP TS 29.273 V19.2.0 §8.2.3.12",
       "members": [
         {
           "name": "NoAssignment",
@@ -82,7 +82,7 @@
       ]
     },
     "Reason-Code": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.17",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.17",
       "members": [
         {
           "name": "PermanentTermination",
@@ -107,7 +107,7 @@
       ]
     },
     "User-Authorization-Type": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.24",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.24",
       "members": [
         {
           "name": "Registration",
@@ -127,7 +127,7 @@
       ]
     },
     "User-Data-Already-Available": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.26",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.26",
       "members": [
         {
           "name": "UserDataNotAvailable",
@@ -142,7 +142,7 @@
       ]
     },
     "Originating-Request": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.34",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.34",
       "members": [
         {
           "name": "Originating",
@@ -152,7 +152,7 @@
       ]
     },
     "Loose-Route-Indication": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.45",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.45",
       "members": [
         {
           "name": "LooseRouteNotRequired",
@@ -167,7 +167,7 @@
       ]
     },
     "Multiple-Registration-Indication": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.51",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.51",
       "members": [
         {
           "name": "NotMultipleRegistration",
@@ -182,7 +182,7 @@
       ]
     },
     "Session-Priority": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.56",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.56",
       "members": [
         {
           "name": "Priority0",
@@ -212,7 +212,7 @@
       ]
     },
     "Priviledged-Sender-Indication": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.58",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.58",
       "members": [
         {
           "name": "NotPriviledgedSender",
@@ -223,6 +223,21 @@
           "name": "PriviledgedSender",
           "value": 1,
           "label": "PRIVILEDGED_SENDER"
+        }
+      ]
+    },
+    "OC-Reg-Timer-Ext": {
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.77",
+      "members": [
+        {
+          "name": "False",
+          "value": 0,
+          "label": "FALSE"
+        },
+        {
+          "name": "True",
+          "value": 1,
+          "label": "TRUE"
         }
       ]
     }
