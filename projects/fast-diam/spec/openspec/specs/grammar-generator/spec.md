@@ -210,13 +210,25 @@ Message с CCF-заголовком без числового Application-ID SHA
 - **WHEN** CCF содержит `* [ AVP ]` последним
 - **THEN** в сгенерированной Data-структуре нет `extraAvps` или поля `RawAvp`
 
-#### Scenario: Failed-AVP wildcard is not emitted
-- **WHEN** Grouped Failed-AVP содержит `1* { AVP }`
+#### Scenario: Group wildcard is not emitted
+- **WHEN** Grouped-структура с именованными полями содержит `* [ AVP ]` последним
 - **THEN** сгенерированная Data-структура не содержит wildcard-члена `avps`
 
 #### Scenario: Non-trailing wildcard is rejected
 - **WHEN** wildcard AVP не последний или не repeated
 - **THEN** генератор сообщает GrammarError до записи C++
+
+### Requirement: Wildcard-only AVP payloads are raw OctetString
+
+AVP, у которого CCF-тело группы состоит только из wildcard (`Failed-AVP`, `QoS-Parameters`), SHALL моделироваться как `OctetString`-значение с `view()`-span сырых байт всего payload, а не как Grouped Data-структура. Для него SHALL NOT генерироваться `struct`; `wire_type` в AVP-каталоге и registry SHALL быть `OctetString`; на wire AVP остаётся Grouped TLV, чей payload — последовательность original-AVP, не разбираемая кодеком. `Failed-AVP` SHALL иметь `FailedAvpAvp::ValueType == OctetString`, `QoS-Parameters` — `QosParametersAvp::ValueType == OctetString`.
+
+#### Scenario: Failed-AVP is raw OctetString
+- **WHEN** AVP-каталог RFC 6733 содержит `Failed-AVP | 279 | 0 | OctetString`
+- **THEN** генерируется `FailedAvpAvp = Avp<279, 0, OctetString, ...>` без `struct FailedAvp`
+
+#### Scenario: QoS-Parameters is raw OctetString
+- **WHEN** AVP-каталог RFC 5777 содержит `QoS-Parameters | 576 | 0 | OctetString`
+- **THEN** генерируется `QosParametersAvp = Avp<576, 0, OctetString, ...>` без `struct QosParameters`
 
 ### Requirement: C++ keyword field identifiers
 

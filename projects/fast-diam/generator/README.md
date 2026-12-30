@@ -5,7 +5,7 @@ extract and the deterministic offline generator for the reviewed Diameter protoc
 
 ## Sources
 
-`sources/*.md` are reviewed grammar inputs; `sources/rfc6733.md` covers all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags, and `sources/rfc6733-enumerations.json` is its reviewed enum catalog. TS sources and their enum catalogs use the same format. Wildcard `*[AVP]` and Failed-AVP `1*{AVP}` fields are accepted as grammar markers and validated (must be last repeated field), but are not emitted into generated Data: strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional ones. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
+`sources/*.md` are reviewed grammar inputs; `sources/rfc6733.md` covers all 49 RFC 6733 AVPs, all 14 base message types, their group closure and flags, and `sources/rfc6733-enumerations.json` is its reviewed enum catalog. TS sources and their enum catalogs use the same format. Wildcard `*[AVP]` and `1*{AVP}` fields are accepted as grammar markers and validated (must be last repeated field), but are not emitted into generated Data: strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional ones. Two wildcard-only Group definitions (`Failed-AVP`, `QoS-Parameters`) are modeled as raw `OctetString` payloads (a `.view()` span of original-AVP bytes) rather than Grouped Data. Fixed base messages use `ApplicationId<id>`; messages whose Application-ID comes from the carried application use `AnyApplicationId`.
 
 `sources/*-registry.json` are reference registries (RFC 6733 and TS 29.230) used only for validation, never as grammar input for generated types.
 
@@ -60,7 +60,8 @@ interface namespace; the abbreviated name is only the file name (`ulr.hpp`).
 
 Wildcard CCF fields (`*[AVP]`, `1*{AVP}`) are accepted as grammar markers but are not emitted into
 generated Data; strict Rel-18 contracts reject unknown mandatory AVPs and ignore unknown optional
-ones. Message bitmasks use reviewed `*-flags.json` catalogs: each listed bit generates an
+ones. The wildcard-only `Failed-AVP` and `QoS-Parameters` groups are emitted as raw `OctetString`
+AVP values instead of Grouped Data. Message bitmasks use reviewed `*-flags.json` catalogs: each listed bit generates an
 enumerator in an `enum class`, and the AVP value type becomes `BitMask<Enum>` with get/set by
 named bit and raw value access. Named `Unsigned32` values may use `*-enumerations.json` catalogs;
 they generate an `enum class` used as that AVP's value type, preserving unknown numeric values.

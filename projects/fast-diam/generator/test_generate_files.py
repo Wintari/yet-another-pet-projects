@@ -206,6 +206,14 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertNotIn("namespace fastdiam", composer)
         self.assertNotIn("#include <cstddef>", composer)
         self.assertIn("#include <fastdiam/avps/3gpp/cx/common.hpp>", composer)
+        all_text = "\n".join(outputs.values())
+        self.assertNotIn("Repeated<RawAvp", all_text)
+        self.assertIn("using FailedAvpAvp", all_text)
+        self.assertIn("Avp<279, 0, OctetString", all_text)
+        self.assertIn("using QosParametersAvp", all_text)
+        self.assertIn("Avp<576, 0, OctetString", all_text)
+        self.assertNotIn("struct FailedAvp", all_text)
+        self.assertNotIn("struct QosParameters", all_text)
 
     def test_real_source_covers_rfc6733(self) -> None:
         sources = sorted((pathlib.Path(__file__).resolve().parent / "sources").glob("*.md"))
@@ -215,7 +223,12 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertEqual(len(rfc_avps), 49)
         self.assertEqual(len(rfc_messages), 14)
         self.assertEqual(sum(message.application_id is None for message in rfc_messages), 8)
-        self.assertIn("Failed-AVP", {group.name for group in grammar.groups})
+        self.assertNotIn("Failed-AVP", {group.name for group in grammar.groups})
+        self.assertNotIn("QoS-Parameters", {group.name for group in grammar.groups})
+        failed_avp = next(avp for avp in grammar.avps if avp.name == "Failed-AVP")
+        qos_parameters = next(avp for avp in grammar.avps if avp.name == "QoS-Parameters")
+        self.assertEqual(failed_avp.wire_type, "OctetString")
+        self.assertEqual(qos_parameters.wire_type, "OctetString")
 
 
     def test_rfc6733_registry_fully_covers_grammar(self) -> None:
