@@ -190,8 +190,6 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn(pathlib.Path("fastdiam/avps/ietf/common.hpp"), outputs)
         self.assertIn(pathlib.Path("fastdiam/avps/etsi/common.hpp"), outputs)
         self.assertEqual(set(generate.unused_avps(grammar)), {
-            "Authorization-Lifetime",
-            "Auth-Grace-Period",
             "Session-Binding",
             "Session-Server-Failover",
             "Multi-Round-Time-Out",

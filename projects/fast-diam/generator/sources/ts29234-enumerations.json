@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "enums": {
+    "Authentication-Method": {
+      "source": "3GPP TS 29.234 V11.2.0 §10.1.5",
+      "members": [
+        {
+          "name": "WlanEapSim",
+          "value": 0,
+          "label": "WLAN_EAP_SIM"
+        },
+        {
+          "name": "WlanEapAka",
+          "value": 1,
+          "label": "WLAN_EAP_AKA"
+        }
+      ]
+    },
+    "WLAN-Access": {
+      "source": "3GPP TS 29.234 V11.2.0 §10.1.11",
+      "members": [
+        {
+          "name": "WlanSubscriptionAllowed",
+          "value": 0,
+          "label": "WLAN_SUBSCRIPTION_ALLOWED"
+        },
+        {
+          "name": "WlanSubscriptionBarred",
+          "value": 1,
+          "label": "WLAN_SUBSCRIPTION_BARRED"
+        }
+      ]
+    },
+    "WLAN-3GPP-IP-Access": {
+      "source": "3GPP TS 29.234 V11.2.0 §10.1.12",
+      "members": [
+        {
+          "name": "WlanApnsEnable",
+          "value": 0,
+          "label": "WLAN_APNS_ENABLE"
+        },
+        {
+          "name": "WlanApnsDisable",
+          "value": 1,
+          "label": "WLAN_APNS_DISABLE"
+        }
+      ]
+    },
+    "APN-Barring-Type": {
+      "source": "3GPP TS 29.234 V11.2.0 §10.1.16",
+      "members": [
+        {
+          "name": "WlanApnNoBarring",
+          "value": 0,
+          "label": "WLAN_APN_NO_BARRING"
+        },
+        {
+          "name": "WlanApnHomeBarredWhenRoaming",
+          "value": 1,
+          "label": "WLAN_APN_HOME_BARRED_WHEN_ROAMING"
+        },
+        {
+          "name": "WlanApnVisitedBarred",
+          "value": 2,
+          "label": "WLAN_APN_VISITED_BARRED"
+        },
+        {
+          "name": "WlanApnHomeBarred",
+          "value": 3,
+          "label": "WLAN_APN_HOME_BARRED"
+        },
+        {
+          "name": "WlanApnInternetAccessBarred",
+          "value": 4,
+          "label": "WLAN_APN_INTERNET_ACCESS_BARRED"
+        }
+      ]
+    },
+    "WLAN-Direct-IP-Access": {
+      "source": "3GPP TS 29.234 V11.2.0 §10.1.17",
+      "members": [
+        {
+          "name": "WlanDirectIpAccess",
+          "value": 0,
+          "label": "WLAN_DIRECT_IP_ACCESS"
+        },
+        {
+          "name": "WlanNoDirectIpAccess",
+          "value": 1,
+          "label": "WLAN_NO_DIRECT_IP_ACCESS"
+        }
+      ]
+    },
+    "NAS-Port-Type": {
+      "source": "IETF RFC 4005 §4.4",
+      "members": [
+        {
+          "name": "Async",
+          "value": 0,
+          "label": "Async"
+        },
+        {
+          "name": "Sync",
+          "value": 1,
+          "label": "Sync"
+        },
+        {
+          "name": "IsdnSync",
+          "value": 2,
+          "label": "ISDN Sync"
+        },
+        {
+          "name": "IsdnAsyncV120",
+          "value": 3,
+          "label": "ISDN Async V.120"
+        },
+        {
+          "name": "IsdnAsyncV110",
+          "value": 4,
+          "label": "ISDN Async V.110"
+        },
+        {
+          "name": "Virtual",
+          "value": 5,
+          "label": "Virtual"
+        },
+        {
+          "name": "Piafs",
+          "value": 6,
+          "label": "PIAFS"
+        },
+        {
+          "name": "HdlcClearChannel",
+          "value": 7,
+          "label": "HDLC Clear Channel"
+        },
+        {
+          "name": "X25",
+          "value": 8,
+          "label": "X.25"
+        },
+        {
+          "name": "X75",
+          "value": 9,
+          "label": "X.75"
+        },
+        {
+          "name": "G3Fax",
+          "value": 10,
+          "label": "G.3 Fax"
+        },
+        {
+          "name": "SdslSymmetricDsl",
+          "value": 11,
+          "label": "SDSL - Symmetric DSL"
+        },
+        {
+          "name": "AdslCapAsymmetricDslCarrierlessAmplitudePhaseModulation",
+          "value": 12,
+          "label": "ADSL-CAP - Asymmetric DSL, Carrierless Amplitude Phase Modulation"
+        },
+        {
+          "name": "AdslDmtAsymmetricDslDiscreteMultiTone",
+          "value": 13,
+          "label": "ADSL-DMT - Asymmetric DSL, Discrete Multi-Tone"
+        },
+        {
+          "name": "IdslIsdnDigitalSubscriberLine",
+          "value": 14,
+          "label": "IDSL - ISDN Digital Subscriber Line"
+        },
+        {
+          "name": "Ethernet",
+          "value": 15,
+          "label": "Ethernet"
+        },
+        {
+          "name": "XdslDigitalSubscriberLineOfUnknownType",
+          "value": 16,
+          "label": "xDSL - Digital Subscriber Line of unknown type"
+        },
+        {
+          "name": "Cable",
+          "value": 17,
+          "label": "Cable"
+        },
+        {
+          "name": "WirelessOther",
+          "value": 18,
+          "label": "Wireless - Other"
+        },
+        {
+          "name": "WirelessIeee80211",
+          "value": 19,
+          "label": "Wireless - IEEE 802.11"
+        },
+        {
+          "name": "TokenRing",
+          "value": 20,
+          "label": "Token-Ring"
+        },
+        {
+          "name": "Fddi",
+          "value": 21,
+          "label": "FDDI"
+        },
+        {
+          "name": "WirelessCdma2000",
+          "value": 22,
+          "label": "Wireless - CDMA2000"
+        },
+        {
+          "name": "WirelessUmts",
+          "value": 23,
+          "label": "Wireless - UMTS"
+        },
+        {
+          "name": "Wireless1xEv",
+          "value": 24,
+          "label": "Wireless - 1X-EV"
+        },
+        {
+          "name": "Iapp",
+          "value": 25,
+          "label": "IAPP"
+        }
+      ]
+    },
+    "Tunnel-Type": {
+      "source": "IETF RFC 4005 §7.2",
+      "members": [
+        {
+          "name": "PointToPointTunnelingProtocolPptp",
+          "value": 1,
+          "label": "Point-to-Point Tunneling Protocol (PPTP)"
+        },
+        {
+          "name": "LayerTwoForwardingL2f",
+          "value": 2,
+          "label": "Layer Two Forwarding (L2F)"
+        },
+        {
+          "name": "LayerTwoTunnelingProtocolL2tp",
+          "value": 3,
+          "label": "Layer Two Tunneling Protocol (L2TP)"
+        },
+        {
+          "name": "AscendTunnelManagementProtocolAtmp",
+          "value": 4,
+          "label": "Ascend Tunnel Management Protocol (ATMP)"
+        },
+        {
+          "name": "VirtualTunnelingProtocolVtp",
+          "value": 5,
+          "label": "Virtual Tunneling Protocol (VTP)"
+        },
+        {
+          "name": "IpAuthenticationHeaderInTheTunnelModeAh",
+          "value": 6,
+          "label": "IP Authentication Header in the Tunnel-mode (AH)"
+        },
+        {
+          "name": "IpInIpEncapsulationIpIp",
+          "value": 7,
+          "label": "IP-in-IP Encapsulation (IP-IP)"
+        },
+        {
+          "name": "MinimalIpInIpEncapsulationMinIpIp",
+          "value": 8,
+          "label": "Minimal IP-in-IP Encapsulation (MIN-IP-IP)"
+        },
+        {
+          "name": "IpEncapsulatingSecurityPayloadInTheTunnelModeEsp",
+          "value": 9,
+          "label": "IP Encapsulating Security Payload in the Tunnel-mode (ESP)"
+        },
+        {
+          "name": "GenericRouteEncapsulationGre",
+          "value": 10,
+          "label": "Generic Route Encapsulation (GRE)"
+        },
+        {
+          "name": "BayDialVirtualServicesDvs",
+          "value": 11,
+          "label": "Bay Dial Virtual Services (DVS)"
+        },
+        {
+          "name": "IpInIpTunneling",
+          "value": 12,
+          "label": "IP-in-IP Tunneling"
+        },
+        {
+          "name": "VirtualLansVlan",
+          "value": 13,
+          "label": "Virtual LANs (VLAN)"
+        }
+      ]
+    },
+    "Tunnel-Medium-Type": {
+      "source": "IETF RFC 4005 §7.3",
+      "members": [
+        {
+          "name": "Ipv4IpVersion4",
+          "value": 1,
+          "label": "IPv4 (IP version 4)"
+        },
+        {
+          "name": "Ipv6IpVersion6",
+          "value": 2,
+          "label": "IPv6 (IP version 6)"
+        },
+        {
+          "name": "Nsap",
+          "value": 3,
+          "label": "NSAP"
+        },
+        {
+          "name": "Hdlc8BitMultidrop",
+          "value": 4,
+          "label": "HDLC (8-bit multidrop)"
+        },
+        {
+          "name": "Bbn1822",
+          "value": 5,
+          "label": "BBN 1822"
+        },
+        {
+          "name": "EightZeroTwoIncludesAll802MediaPlusEthernetCanonicalFormat",
+          "value": 6,
+          "label": "802 (includes all 802 media plus Ethernet \"canonical format\")"
+        },
+        {
+          "name": "E163Pots",
+          "value": 7,
+          "label": "E.163 (POTS)"
+        },
+        {
+          "name": "E164SmdsFrameRelayAtm",
+          "value": 8,
+          "label": "E.164 (SMDS, Frame Relay, ATM)"
+        },
+        {
+          "name": "F69Telex",
+          "value": 9,
+          "label": "F.69 (Telex)"
+        },
+        {
+          "name": "X121X25FrameRelay",
+          "value": 10,
+          "label": "X.121 (X.25, Frame Relay)"
+        },
+        {
+          "name": "Ipx",
+          "value": 11,
+          "label": "IPX"
+        },
+        {
+          "name": "Appletalk",
+          "value": 12,
+          "label": "Appletalk"
+        },
+        {
+          "name": "DecnetIv",
+          "value": 13,
+          "label": "Decnet IV"
+        },
+        {
+          "name": "BanyanVines",
+          "value": 14,
+          "label": "Banyan Vines"
+        },
+        {
+          "name": "E164WithNsapFormatSubaddress",
+          "value": 15,
+          "label": "E.164 with NSAP format subaddress"
+        }
+      ]
+    }
+  }
+}
