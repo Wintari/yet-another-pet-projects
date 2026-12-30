@@ -66,6 +66,7 @@ class MessageSpec:
     line: int
     full_name: str | None = None
     bindings: tuple[MessageBinding, ...] = ()
+    proxiable: bool = False
 
 @dataclasses.dataclass(frozen=True)
 class EnumMemberSpec:
@@ -123,6 +124,21 @@ PRIMITIVE_TYPES = {
 }
 
 FIELD_RE = re.compile(r"^\s*(?:(\*)|(\d+)\s*\*\s*(\d*))?\s*([\[{<])\s*([A-Za-z0-9_-]+)\s*([\]}>])\s*$")
+
+ERROR_ANSWER_FIELDS = (
+    FieldSpec("Session-Id", "optional", 0, 1, 0),
+    FieldSpec("Origin-Host", "required", 1, 1, 0),
+    FieldSpec("Origin-Realm", "required", 1, 1, 0),
+    FieldSpec("Result-Code", "required", 1, 1, 0),
+    FieldSpec("Origin-State-Id", "optional", 0, 1, 0),
+    FieldSpec("Error-Message", "optional", 0, 1, 0),
+    FieldSpec("Error-Reporting-Host", "optional", 0, 1, 0),
+    FieldSpec("Failed-AVP", "optional", 0, 1, 0),
+    FieldSpec("Experimental-Result", "optional", 0, 1, 0),
+    FieldSpec("Proxy-Info", "repeated", 0, None, 0),
+)
+
+ERROR_ANSWER_DATA_PATH = pathlib.Path("fastdiam/messages/ietf/common/errorAnswerData.hpp")
 
 
 def _check_source(source: str, where: str) -> None:
@@ -190,9 +206,13 @@ def _parse_message(name: str, block: list[str], source: str, line: int) -> Messa
     kind = "Request" if "REQ" in tokens else "Error" if "ERR" in tokens else "Answer"
     application_ids = [int(token) for token in tokens if token.isdigit()]
     application_id = application_ids[-1] if application_ids else None
+    proxiable = "PXY" in tokens
     name_match = re.match(r"<\s*([^>]+?)\s*>", header)
     full_name = name_match.group(1).strip() if name_match is not None else None
-    return MessageSpec(name, code, application_id, kind, _parse_ccf_fields(block[1:], line + 1), source, line, full_name=full_name)
+    return MessageSpec(
+        name, code, application_id, kind, _parse_ccf_fields(block[1:], line + 1), source, line, full_name=full_name,
+        proxiable=proxiable,
+    )
 
 
 def parse_source(path: pathlib.Path) -> Grammar:
@@ -972,6 +992,8 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
         file_entries = sorted(messages_by_target[target], key=lambda entry: pascal(entry[0].name))
         interface = file_entries[0][1].interface
+        can_generate_errors = set(field.name for field in ERROR_ANSWER_FIELDS) <= set(avps)
+        has_error_answers = can_generate_errors and any(message.kind == "Request" for message, _ in file_entries)
         message_avp_headers = {_message_avp_output_path(message, binding.interface) for message, binding in file_entries}
         includes = [
             "#include <cstddef>",
@@ -980,6 +1002,8 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <fastdiam/core/message.hpp>",
         ]
         includes.extend(f"#include <{target.as_posix()}>" for target in sorted(message_avp_headers, key=lambda value: value.as_posix()))
+        if has_error_answers:
+            includes.append("#include <fastdiam/messages/ietf/common/errorAnswerData.hpp>")
         out = _open_generated_file(target, source_label, includes, interface)
         for message, binding in file_entries:
             data_type = data_name(message.full_name)
@@ -989,11 +1013,32 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             app_id = "AnyApplicationId" if binding.application_id is None else f"ApplicationId<{binding.application_id}>"
             out.append(
                 f"using {pascal(message.full_name)} = "
-                f"Message<{data_type}, {app_id}, {message.code}, MessageType::{message.kind}>;"
+                f"Message<{data_type}, {app_id}, {message.code}, MessageType::{message.kind}, "
+                f"{str(message.proxiable).lower()}>;"
             )
             out.append("")
+            if has_error_answers and message.kind == "Request":
+                out.append(f"using {pascal(message.name)}ErrorAnswer =")
+                out.append(f"    Message<::fastdiam::common::ErrorAnswerData, {app_id}, {message.code}, MessageType::Error, true>;")
+                out.append("")
         out.extend(["}", "", "#endif", ""])
         outputs[target] = out
+
+    if any(message.kind == "Request" for message in grammar.messages) and set(
+        field.name for field in ERROR_ANSWER_FIELDS
+    ) <= set(avps):
+        includes = [
+            "#include <cstddef>",
+            "#include <limits>",
+            "",
+            "#include <fastdiam/avps/common.hpp>",
+            "#include <fastdiam/core/avp.hpp>",
+        ]
+        error_lines = _open_generated_file(ERROR_ANSWER_DATA_PATH, source_label, includes, "common")
+        error_lines.extend(["struct ErrorAnswerData", "{"])
+        error_lines.extend("    " + _field_declaration(field) for field in ERROR_ANSWER_FIELDS)
+        error_lines.extend(["};", "", "}", "", "#endif", ""])
+        outputs[ERROR_ANSWER_DATA_PATH] = error_lines
 
     return {relative: "\n".join(lines) for relative, lines in outputs.items()}
 
