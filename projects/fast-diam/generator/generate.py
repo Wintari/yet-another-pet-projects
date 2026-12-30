@@ -988,12 +988,21 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     for message in grammar.messages:
         for binding in message.bindings:
             messages_by_target.setdefault(_message_output_path(message, binding.interface), []).append((message, binding))
+    request_by_binding = {
+        (binding.interface, binding.application_id, message.code): message
+        for message in grammar.messages
+        if message.kind == "Request"
+        for binding in message.bindings
+    }
 
     for target in sorted(messages_by_target, key=lambda value: value.as_posix()):
         file_entries = sorted(messages_by_target[target], key=lambda entry: pascal(entry[0].name))
         interface = file_entries[0][1].interface
         can_generate_errors = set(field.name for field in ERROR_ANSWER_FIELDS) <= set(avps)
-        has_error_answers = can_generate_errors and any(message.kind == "Request" for message, _ in file_entries)
+        has_error_answers = can_generate_errors and any(
+            message.kind == "Answer" and (binding.interface, binding.application_id, message.code) in request_by_binding
+            for message, binding in file_entries
+        )
         message_avp_headers = {_message_avp_output_path(message, binding.interface) for message, binding in file_entries}
         includes = [
             "#include <cstddef>",
@@ -1017,8 +1026,12 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
                 f"{str(message.proxiable).lower()}>;"
             )
             out.append("")
-            if has_error_answers and message.kind == "Request":
-                out.append(f"using {pascal(message.name)}ErrorAnswer =")
+            if has_error_answers and message.kind == "Answer":
+                error_name = pascal(message.full_name)
+                if not error_name.endswith("Answer"):
+                    raise GrammarError(f"{source_label}:{message.line}: Answer message name must end in Answer: {message.full_name}")
+                error_type = error_name.removesuffix("Answer") + "Error"
+                out.append(f"using {error_type} =")
                 out.append(f"    Message<::fastdiam::common::ErrorAnswerData, {app_id}, {message.code}, MessageType::Error, true>;")
                 out.append("")
         out.extend(["}", "", "#endif", ""])

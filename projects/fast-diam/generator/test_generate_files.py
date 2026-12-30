@@ -252,8 +252,10 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn("Required<ResultCodeAvp> resultCode;", error_data)
         self.assertNotIn("RawAvp", error_data)
         cer = outputs[pathlib.Path("fastdiam/messages/ietf/common/cer.hpp")]
-        self.assertIn("using CerErrorAnswer =", cer)
-        self.assertIn("Message<::fastdiam::common::ErrorAnswerData, ApplicationId<0>, 257, MessageType::Error, true>", cer)
+        cea = outputs[pathlib.Path("fastdiam/messages/ietf/common/cea.hpp")]
+        self.assertNotIn("CapabilitiesExchangeError", cer)
+        self.assertIn("using CapabilitiesExchangeError =", cea)
+        self.assertIn("Message<::fastdiam::common::ErrorAnswerData, ApplicationId<0>, 257, MessageType::Error, true>", cea)
         self.assertIn("MessageType::Request, false>", cer)
 
 
