@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "UAR-Flags": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.44",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.44",
       "bits": [
         {
           "bit": 0,
@@ -12,7 +12,7 @@
       ]
     },
     "LIA-Flags": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.59",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.59",
       "bits": [
         {
           "bit": 0,
@@ -22,7 +22,7 @@
       ]
     },
     "SAR-Flags": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.63",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.63",
       "bits": [
         {
           "bit": 0,
@@ -32,7 +32,7 @@
       ]
     },
     "RTR-Flags": {
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.69",
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.69",
       "bits": [
         {
           "bit": 0,

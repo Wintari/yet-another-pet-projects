@@ -34,35 +34,35 @@
       "name": "Digest-Realm",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.37"
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.37"
     },
     {
       "code": 110,
       "name": "Digest-QoP",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.40"
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.40"
     },
     {
       "code": 111,
       "name": "Digest-Algorithm",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.39"
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.39"
     },
     {
       "code": 121,
       "name": "Digest-HA1",
       "dataType": "UTF8String",
       "vendor": 0,
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.41"
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.41"
     },
     {
       "code": 500,
       "name": "Line-Identifier",
       "dataType": "OctetString",
       "vendor": 13019,
-      "source": "3GPP TS 29.229 V18.1.0 §6.3.42"
+      "source": "3GPP TS 29.229 V19.1.0 §6.3.42"
     }
   ],
   "resultCodes": []
