@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "PC5-RAT-Type": {
-      "source": "3GPP TS 29.388 V18.1.0 §6.3.11",
+      "source": "3GPP TS 29.388 V19.1.0 §6.3.11",
       "members": [
         {
           "name": "Lte",
@@ -18,7 +18,7 @@
     }
   },
   "notes": [
-    "TS 29.388 V18.1.0 defines one Enumerated-wire-type AVP for the V4 interface (application id 16777355): PC5-RAT-Type (AVP code 4604, vendor 10415, §6.3.11). It is used by PLMN-Allowed-PC5-RATs (4603, §6.3.10), reached from V2X-Subscription-Data -> V2X-PC5-Allowed-PLMN -> PLMN-Allowed-PC5-RATs. The only values printed are LTE (0) and NR (1). Member names are PascalCase identifiers (Lte, Nr); labels are the printed names.",
+    "TS 29.388 V19.1.0 defines one Enumerated-wire-type AVP for the V4 interface (application id 16777355): PC5-RAT-Type (AVP code 4604, vendor 10415, §6.3.11). It is used by PLMN-Allowed-PC5-RATs (4603, §6.3.10), reached from V2X-Subscription-Data -> V2X-PC5-Allowed-PLMN -> PLMN-Allowed-PC5-RATs. The only values printed are LTE (0) and NR (1). Member names are PascalCase identifiers (Lte, Nr); labels are the printed names.",
     "The only other 'of type Enumerated' AVP named by TS 29.388 is DRMP (§6.3.8), defined by IETF RFC 7944 and already covered by rfc7944-enumerations.json (16 members). Existing keys must not be duplicated: validate() rejects duplicate enum entries across the combined catalogs.",
     "The closure of all eight V4 commands (§6.2.3-§6.2.10) reaches exactly four Enumerated-wire AVPs, all already cataloged: Auth-Session-State -> rfc6733-enumerations.json; DRMP -> rfc7944-enumerations.json; OC-Report-Type -> rfc7683-enumerations.json; Load-Type -> rfc7683-enumerations.json (its source is IETF RFC 8583 §7.2, but the key lives in rfc7683-enumerations.json). No other enum catalog is missing.",
     "Before this proposal no sources/*-enumerations.json or sources/*-flags.json contains PC5-RAT-Type, V2X-Update-Flags or V2X-Notify-Flags. These AVPs occur only in ts29230-registry.json (codes 4600-4604; dataType matches), and there is no ts29388.md grammar source yet.",
