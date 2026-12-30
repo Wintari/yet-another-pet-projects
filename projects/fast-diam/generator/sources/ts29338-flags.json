@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "TFR-Flags": {
-      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.4",
+      "source": "3GPP TS 29.338 V19.3.0 §6.3.3.4",
       "bits": [
         {
           "bit": 0,
@@ -12,7 +12,7 @@
       ]
     },
     "SRR-Flags": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.4",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.4",
       "bits": [
         {
           "bit": 0,
@@ -32,7 +32,7 @@
       ]
     },
     "MWD-Status": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.8",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.8",
       "bits": [
         {
           "bit": 0,
@@ -58,11 +58,16 @@
           "bit": 4,
           "name": "Mnr5gSet",
           "label": "MNR5G-Set"
+        },
+        {
+          "bit": 5,
+          "name": "Mnr5gn3gSet",
+          "label": "MNR5GN3G-Set"
         }
       ]
     },
     "RDR-Flags": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.21",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.21",
       "bits": [
         {
           "bit": 0,
@@ -72,7 +77,7 @@
       ]
     },
     "OFR-Flags": {
-      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.12",
+      "source": "3GPP TS 29.338 V19.3.0 §6.3.3.12",
       "bits": [
         {
           "bit": 0,
@@ -82,7 +87,7 @@
       ]
     },
     "SMS-GMSC-Alert-Event": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.23",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.23",
       "bits": [
         {
           "bit": 0,
