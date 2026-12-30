@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "RIA-Flags": {
-      "source": "3GPP TS 29.173 V18.0.0 §6.4.15",
+      "source": "3GPP TS 29.173 V19.0.0 §6.4.15",
       "bits": [
         {
           "bit": 0,
