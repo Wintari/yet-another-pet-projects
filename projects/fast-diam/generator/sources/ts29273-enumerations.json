@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "AN-Trusted": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.9",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.9",
       "members": [
         {
           "name": "Trusted",
@@ -17,7 +17,7 @@
       ]
     },
     "Transport-Access-Type": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.19",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.19",
       "members": [
         {
           "name": "Bbf",
@@ -27,7 +27,7 @@
       ]
     },
     "Non-3GPP-IP-Access": {
-      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.3",
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.3",
       "members": [
         {
           "name": "Non3GppSubscriptionAllowed",
@@ -42,7 +42,7 @@
       ]
     },
     "Non-3GPP-IP-Access-APN": {
-      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.4",
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.4",
       "members": [
         {
           "name": "Non3GppApnsEnable",
@@ -67,7 +67,7 @@
       ]
     },
     "TWAN-S2a-Failure-Cause": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.31",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.31",
       "members": [
         {
           "name": "InsufficientResources",
@@ -137,7 +137,7 @@
       ]
     },
     "IMEI-Check-In-VPLMN-Result": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.35",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.35",
       "members": [
         {
           "name": "Successful",
@@ -152,7 +152,7 @@
       ]
     },
     "ERP-Authorization": {
-      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.27",
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.27",
       "members": [
         {
           "name": "ErpNotAuthorized",
