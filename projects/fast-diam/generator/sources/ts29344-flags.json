@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "flags": {
+    "ProSe-Permission": {
+      "source": "3GPP TS 29.344 V18.1.0 §6.3.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ProSeDirectDiscovery",
+          "label": "ProSe Direct Discovery"
+        },
+        {
+          "bit": 1,
+          "name": "EpcLevelProSeDiscovery",
+          "label": "EPC-level ProSe Discovery"
+        },
+        {
+          "bit": 2,
+          "name": "EpcSupportWlanDirectDiscoveryAndCommunication",
+          "label": "EPC support WLAN Direct Discovery and Communication"
+        },
+        {
+          "bit": 3,
+          "name": "OneToManyProSeDirectCommunication",
+          "label": "one-to-many ProSe Direct Communication"
+        },
+        {
+          "bit": 4,
+          "name": "OneToOneProSeDirectCommunication",
+          "label": "one-to-one ProSe Direct Communication"
+        },
+        {
+          "bit": 5,
+          "name": "UeToNetworkRelay",
+          "label": "UE-to-Network Relay"
+        },
+        {
+          "bit": 6,
+          "name": "RemoteUeAccess",
+          "label": "Remote-UE-access"
+        },
+        {
+          "bit": 7,
+          "name": "RestrictedProSeDirectDiscovery",
+          "label": "Restricted ProSe Direct Discovery"
+        }
+      ]
+    },
+    "ProSe-Direct-Allowed": {
+      "source": "3GPP TS 29.344 V18.1.0 §6.3.5",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Announce",
+          "label": "Announce"
+        },
+        {
+          "bit": 1,
+          "name": "Monitor",
+          "label": "Monitor"
+        },
+        {
+          "bit": 2,
+          "name": "Communication",
+          "label": "Communication"
+        },
+        {
+          "bit": 3,
+          "name": "OneToOneCommunication",
+          "label": "One-to-one Communication"
+        },
+        {
+          "bit": 4,
+          "name": "Discoverer",
+          "label": "Discoverer"
+        },
+        {
+          "bit": 5,
+          "name": "Discoveree",
+          "label": "Discoveree"
+        },
+        {
+          "bit": 6,
+          "name": "RestrictedAnnounce",
+          "label": "Restricted-announce"
+        },
+        {
+          "bit": 7,
+          "name": "RestrictedMonitoring",
+          "label": "Restricted-monitoring"
+        },
+        {
+          "bit": 8,
+          "name": "ApplicationControlledExtension",
+          "label": "Application-controlled extension"
+        },
+        {
+          "bit": 9,
+          "name": "OnDemandAnnouncing",
+          "label": "On-demand announcing"
+        }
+      ]
+    },
+    "UPR-Flags": {
+      "source": "3GPP TS 29.344 V18.1.0 §6.3.6",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Update",
+          "label": "Update"
+        },
+        {
+          "bit": 1,
+          "name": "Removal",
+          "label": "Removal"
+        },
+        {
+          "bit": 2,
+          "name": "ResetIdUpdate",
+          "label": "Reset-ID Update"
+        },
+        {
+          "bit": 3,
+          "name": "ResetIdRemoval",
+          "label": "Reset-ID Removal"
+        }
+      ]
+    },
+    "PNR-Flags": {
+      "source": "3GPP TS 29.344 V18.1.0 §6.3.7",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "DirectDiscoveryRevoked",
+          "label": "Direct Discovery Revoked"
+        },
+        {
+          "bit": 1,
+          "name": "DirectCommunicationRevoked",
+          "label": "Direct Communication Revoked"
+        },
+        {
+          "bit": 2,
+          "name": "PurgedUe",
+          "label": "Purged UE"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Bitmask AVPs defined by 3GPP TS 29.344 V18.1.0 for PC4a (application id 16777336), all of wire type Unsigned32: ProSe-Permission (3702, §6.3.3, Table 6.3.3-1), ProSe-Direct-Allowed (3704, §6.3.5, Table 6.3.5-1), UPR-Flags (3705, §6.3.6, Table 6.3.6-1), PNR-Flags (3706, §6.3.7, Table 6.3.7-1).",
+    "Per the NOTE in each bit table, bits not defined there are cleared by the sender and discarded by the receiver. The schema lists only the defined bits; reserved bits are not represented.",
+    "PNR-Flags §6.3.7 NOTE 2 additionally says that when Purged UE (bit 2) is set, all other bits shall be cleared by the sending ProSe Function and discarded by the receiving HSS.",
+    "TS 29.344 §6.3.8 (Table 6.3.8/1) also assigns bit 0 'Reset-IDs' to the shared TS 29.229 Feature-List AVP for Feature-List-ID 1. This is intentionally not a flags entry: Feature-List (AVP 630, TS 29.229 §6.3.31) is shared across applications and feature-list IDs, while flags catalogs are keyed by AVP name only and would apply one enum globally to every Feature-List occurrence. Existing flags catalogs contain no Feature-List entry.",
+    "The names are proposed C++ identifiers derived from the printed Name column; the label is the normalized printed Name text. No existing enum or flags catalog key uses these four AVP names."
+  ]
+}
