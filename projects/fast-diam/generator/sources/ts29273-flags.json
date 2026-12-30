@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "PPR-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.17",
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.17",
       "bits": [
         {
           "bit": 0,
@@ -27,7 +27,7 @@
       ]
     },
     "Access-Authorization-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §8.2.3.20",
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.20",
       "bits": [
         {
           "bit": 0,
@@ -42,7 +42,7 @@
       ]
     },
     "DER-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.20",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.20",
       "bits": [
         {
           "bit": 0,
@@ -82,7 +82,7 @@
       ]
     },
     "DEA-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.21",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.21",
       "bits": [
         {
           "bit": 0,
@@ -102,7 +102,7 @@
       ]
     },
     "RAR-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §9.2.3.1.5",
+      "source": "3GPP TS 29.273 V19.2.0 §9.2.3.1.5",
       "bits": [
         {
           "bit": 0,
@@ -117,7 +117,7 @@
       ]
     },
     "DER-S6b-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §9.2.3.7",
+      "source": "3GPP TS 29.273 V19.2.0 §9.2.3.7",
       "bits": [
         {
           "bit": 0,
@@ -127,7 +127,7 @@
       ]
     },
     "Connectivity-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §5.2.3.27",
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.27",
       "bits": [
         {
           "bit": 0,
@@ -137,7 +137,7 @@
       ]
     },
     "AAR-Flags": {
-      "source": "3GPP TS 29.273 V18.6.0 §7.2.3.5",
+      "source": "3GPP TS 29.273 V19.2.0 §7.2.3.5",
       "bits": [
         {
           "bit": 0,
