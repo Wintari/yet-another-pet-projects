@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "ULR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.7",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.7",
       "bits": [
         {
           "bit": 0,
@@ -63,11 +63,16 @@
           "bit": 11,
           "name": "PdnContextSyncUpWithUdmNotRequested",
           "label": "PDN Context Sync Up With UDM not requested"
+        },
+        {
+          "bit": 12,
+          "name": "DisasterRoamingServiceInEpsIndication",
+          "label": "Disaster-Roaming-service-in-EPS-Indication"
         }
       ]
     },
     "ULA-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.8",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.8",
       "bits": [
         {
           "bit": 0,
@@ -82,7 +87,7 @@
       ]
     },
     "DSR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.25",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.25",
       "bits": [
         {
           "bit": 0,
@@ -247,7 +252,7 @@
       ]
     },
     "DSA-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.26",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.26",
       "bits": [
         {
           "bit": 0,
@@ -257,7 +262,7 @@
       ]
     },
     "IDA-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.47",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.47",
       "bits": [
         {
           "bit": 0,
@@ -267,7 +272,7 @@
       ]
     },
     "PUA-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.48",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.48",
       "bits": [
         {
           "bit": 0,
@@ -282,7 +287,7 @@
       ]
     },
     "NOR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.49",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.49",
       "bits": [
         {
           "bit": 0,
@@ -332,7 +337,7 @@
       ]
     },
     "IDR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.103",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.103",
       "bits": [
         {
           "bit": 0,
@@ -382,7 +387,7 @@
       ]
     },
     "PUR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.149",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.149",
       "bits": [
         {
           "bit": 0,
@@ -397,7 +402,7 @@
       ]
     },
     "CLR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.152",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.152",
       "bits": [
         {
           "bit": 0,
@@ -412,7 +417,7 @@
       ]
     },
     "UVR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.153",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.153",
       "bits": [
         {
           "bit": 0,
@@ -422,7 +427,7 @@
       ]
     },
     "UVA-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.154",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.154",
       "bits": [
         {
           "bit": 0,
@@ -432,7 +437,7 @@
       ]
     },
     "Subscription-Data-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.165",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.165",
       "bits": [
         {
           "bit": 0,
@@ -458,16 +463,66 @@
           "bit": 4,
           "name": "AcknowledgementOfDownlinkNasDataPdusDisabled",
           "label": "Acknowledgement-Of-Downlink-NAS-Data PDUs disabled"
+        },
+        {
+          "bit": 5,
+          "name": "TimeReferenceInformationDistributionIndication",
+          "label": "Time-Reference-Information-Distribution-Indication"
+        },
+        {
+          "bit": 6,
+          "name": "StoreForwardSatelliteOperationAllowedIndication",
+          "label": "Store-Forward-Satellite-Operation-Allowed-Indication"
         }
       ]
     },
     "AIR-Flags": {
-      "source": "3GPP TS 29.272 V18.6.0 §7.3.201",
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.201",
       "bits": [
         {
           "bit": 0,
           "name": "SendUeUsageType",
           "label": "Send UE Usage Type"
+        },
+        {
+          "bit": 1,
+          "name": "DisasterRoamingServiceInEpsIndication",
+          "label": "Disaster-Roaming-service-in-EPS-Indication"
+        }
+      ]
+    },
+    "PLMN-RAT-Usage-Control": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.253",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "RestrictionToGeranAccess",
+          "label": "Restriction to GERAN access subjected to the serving PLMN operator policy"
+        },
+        {
+          "bit": 1,
+          "name": "RestrictionToUtranAccess",
+          "label": "Restriction to UTRAN access subjected to the serving PLMN operator policy"
+        },
+        {
+          "bit": 2,
+          "name": "RestrictionToEUtranAccess",
+          "label": "Restriction to E-UTRAN access subjected to the serving PLMN operator policy"
+        },
+        {
+          "bit": 3,
+          "name": "RestrictionToNrAccess",
+          "label": "Restriction to NR access subjected to the serving PLMN operator policy"
+        },
+        {
+          "bit": 4,
+          "name": "RestrictionToEUtranOverSatelliteAccess",
+          "label": "Restriction to E-UTRAN over satellite access subjected to the serving PLMN operator policy"
+        },
+        {
+          "bit": 5,
+          "name": "RestrictionToNrOverSatelliteAccess",
+          "label": "Restriction to NR over satellite access subjected to the serving PLMN operator policy"
         }
       ]
     }
