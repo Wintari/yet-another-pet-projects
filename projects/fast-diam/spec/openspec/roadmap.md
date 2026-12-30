@@ -1,108 +1,71 @@
-# 3GPP Diameter roadmap: HSS-first
+# 3GPP Diameter roadmap: Release 19 full coverage
 
-Этот файл фиксирует принятый порядок полного покрытия 3GPP Diameter и правила раскладки
-сгенерированных заголовков. Это план покрытия, а не активный OpenSpec change:
-каждый шаг оформляется отдельным change по мере реализации.
+Этот файл фиксирует цель и порядок полного покрытия 3GPP Diameter на базе **Release 19**.
+Каждый шаг оформляется отдельным OpenSpec change по мере реализации.
 
 ## Scope и источник перечня
 
-Опорный реестр — TS 29.230 V18.4.0, Table 4.1 (3GPP-specific application identifiers).
-В нём 54 application ID; они ссылаются на 36 TS (35 в серии 29.x + TS 32.296).
-Дополнительно к полному 3GPP Diameter относятся TS 29.230 (реестр) и TS 32.299
-(Diameter charging applications), а базой служат RFC 6733 и RFC 4006.
+Цель — полностью покрыть все 33 спецификации roadmap, у которых на 2026-12-30 в ETSI есть
+опубликованная версия 19.x (список и версии ниже). Полное покрытие документа означает: все его
+команды, AVP, Grouped-типы, enum-значения, flag-каталоги и обязательные ссылки на словари;
+общий AVP-словарь генерируется один раз и переиспользуется.
 
-Полное покрытие документа означает: все его команды, AVP, Grouped-типы, enum-значения
-и обязательные ссылки на словари; общий AVP-словарь генерируется один раз и переиспользуется.
-Порядок ниже покрывает документы целиком; поэтому некоторые TS приносят и не-HSS интерфейсы.
+Опорный реестр — TS 29.230 V19.3.0, Table 4.1 (3GPP-specific application identifiers).
+Базой служат RFC 6733 и RFC 4006; RFC-зависимости допускается добавлять частично — только
+нужные для покрываемых спек определения. TS 29.002 (MAP) не является Diameter-спекой и
+остаётся dependency-only для битов LCS-Capabilities-Sets из TS 29.173.
 
-## Порядок реализации
+Вне Release 19 scope — замороженные спецификации без опубликованной 19.x:
+TS 29.140 (V7.0.0), TS 29.209 (V6.8.0), TS 29.210 (V6.7.0), TS 29.211 (V6.4.0),
+TS 29.234 (V11.2.0). Подробности — в legacy-specs.md.
 
-### 0. База
+## Release 19 version matrix
 
-1. RFC 6733 — Diameter Base Protocol (не 3GPP, обязательная основа).
-2. TS 29.230 — реестр App-ID, command-code, AVP-code и result-code.
+Версии — последние опубликованные 19.x по ETSI directories на 2026-12-30. Порядок — приоритет
+по зависимостям, а не по номеру: уже покрытые на R18 спеки тоже требуют отдельного аудита и
+обновления до 19.x.
 
-### 1. HLR/HSS — первая очередь
+| № | Спека | Состав | Версия |
+|---:|---|---|---|
+| 1 | TS 29.230 | Diameter identifiers registry | V19.3.0 |
+| 2 | TS 29.272 | S6a/S6d, S7a/S7d, S13/S13′ | V19.6.0 |
+| 3 | TS 29.273 | EPS AAA interfaces (SWx, SWm, SWa/STa, SWd/SWd′, S6b) | V19.2.0 |
+| 4 | TS 29.228 | Cx/Dx flows and message contents | V19.2.0 |
+| 5 | TS 29.229 | Cx/Dx protocol details | V19.1.0 |
+| 6 | TS 29.328 | Sh flows and message contents | V19.2.0 |
+| 7 | TS 29.329 | Sh protocol details | V19.1.0 |
+| 8 | TS 29.336 | S6m/S6n/S6t | V19.1.0 |
+| 9 | TS 29.338 | S6c/SGd | V19.3.0 |
+| 10 | TS 29.173 | SLh | V19.0.0 |
+| 11 | TS 29.109 | Zh/Zn/Zpn | V19.0.0 |
+| 12 | TS 29.344 | PC4a | V19.1.0 |
+| 13 | TS 29.388 | V4 | V19.1.0 |
+| 14 | TS 29.330 | Sc | V19.0.0 |
+| 15 | TS 29.172 | SLg | V19.0.0 |
+| 16 | TS 29.128 | T6a/T6b | V19.2.0 |
+| 17 | TS 29.368 | Tsp | V19.0.0 |
+| 18 | TS 29.337 | T4 | V19.0.0 |
+| 19 | TS 29.153 | Ns | V19.0.0 |
+| 20 | TS 29.154 | Nt/Nta | V19.0.0 |
+| 21 | TS 29.343 | PC2 | V19.0.0 |
+| 22 | TS 29.345 | PC6/PC7 | V19.0.0 |
+| 23 | TS 29.389 | V6 | V19.0.0 |
+| 24 | TS 29.468 | MB2-C | V19.0.0 |
+| 25 | TS 29.283 | Diameter Data Management | V19.0.0 |
+| 26 | TS 29.061 | Gmb/SGmb | V19.1.0 |
+| 27 | TS 29.212 | Gx/Gxx/Sd/S15/St | V19.1.0 |
+| 28 | TS 29.214 | Rx | V19.3.0 |
+| 29 | TS 29.215 | S9/S9a | V19.0.0 |
+| 30 | TS 29.219 | Sy | V19.0.0 |
+| 31 | TS 29.217 | Np | V19.0.0 |
+| 32 | TS 32.296 | Re | V19.0.0 |
+| 33 | TS 32.299 | Rf/Ro charging applications | V19.0.0 |
 
-1. TS 29.272 — S6a/S6d, S7a/S7d, S13/S13′.
-2. TS 29.273 — SWx и остальные EPS AAA-интерфейсы.
-3. TS 29.228 — Cx/Dx, signalling flows и message contents.
-4. TS 29.229 — Cx/Dx, protocol details.
-5. TS 29.328 — Sh, flows и message contents.
-6. TS 29.329 — Sh, protocol details.
-7. TS 29.336 — S6m/S6n/S6t.
-8. TS 29.338 — S6c/SGd.
-9. TS 29.173 — SLh.
-10. TS 29.109 — Zh/Zn/Zpn.
-11. TS 29.234 — Wx/Pr.
-12. TS 29.344 — PC4a.
-13. TS 29.388 — V4.
+## Правила порядка
 
-### 2. Соседние subscriber/service-exposure приложения
+Сначала базовый реестр TS 29.230, затем HSS/AAA-блок (29.272 … 29.388), соседние
+subscriber/service-exposure приложения (29.330 … 29.061), затем PCC/charging
+(29.212 … 32.299). Пары 29.228+29.229, 29.328+29.329 и 29.214+29.215
+реализуются вместе. Актуальный прогресс ведётся в timeline-группе release19-coverage.
 
-14. TS 29.330 — Sc.
-15. TS 29.172 — SLg.
-16. TS 29.128 — T6a/T6b.
-17. TS 29.368 — Tsp.
-18. TS 29.337 — T4.
-19. TS 29.153 — Ns.
-20. TS 29.154 — Nt/Nta.
-21. TS 29.343 — PC2.
-22. TS 29.345 — PC6/PC7.
-23. TS 29.389 — V6.
-24. TS 29.468 — MB2-C.
-25. TS 29.283 — Diameter Data Management.
-26. TS 29.140 — MM10.
-27. TS 29.061 — Gmb/SGmb.
-
-### 3. PCC/charging
-
-28. TS 29.212 — Gx/Gxx/Sd/S15/St.
-29. TS 29.214 — Rx.
-30. TS 29.215 — S9/S9a.
-31. TS 29.219 — Sy.
-32. TS 29.217 — Np.
-33. TS 32.296 — Re.
-34. TS 32.299 — Diameter charging applications (Rf/Ro); здесь же RFC 4006.
-
-### 4. Legacy-хвост
-
-35. TS 29.209 — Gq.
-36. TS 29.210 — Gx over Gy.
-37. TS 29.211 — Rx (legacy).
-
-Порядок внутри HSS-блока учитывает зависимости: TS 29.228/29.229 до Zh (TS 29.109) и
-Sc (TS 29.330); Sh (TS 29.328/29.329) после Cx; TS 29.344 до TS 29.345/29.388;
-TS 29.388 до TS 29.389. Пары 29.228+29.229, 29.328+29.329 и 29.214/29.215
-реализуются вместе.
-
-Текущее состояние: Phase 0 — RFC 6733 (49 AVP, 14 сообщений) и реестры RFC 6733/TS 29.230 разнесены по source-файлам. TS 29.272 (S6a) и его зависимости удалены из Phase 0 и возвращаются в Phase 1.
-
-## Формат сгенерированных заголовков
-
-В корне code-репозитория одна папка `fastdiam/` — она же build include root; внутри `core/`, `avps/`, `messages/`. Модуль `messages` — сообщения, модуль `avps` — общий AVP-словарь источников; `include/` появляется только в install.
-
-```text
-fastdiam/avps/
-  rfc6733/avps.hpp             # RFC 6733 AVP vocabulary; имя источника rfc6733, не base
-fastdiam/messages/
-  rfc6733/*.hpp                # 14 RFC 6733 сообщений
-```
-
-Публичные include-пути: `fastdiam/avps/<source>/avps.hpp` и `fastdiam/messages/<source>/<message>.hpp`.
-Для следующих TS действует тот же принцип; source — имя TS/RFC источника (например, `rfc6733`). В Phase 1 папка TS будет именоваться по номеру TS, а не по интерфейсу.
-
-- Все сгенерированные типы живут в плоском `namespace fastdiam`; папки не превращаются в namespace.
-- AVP (включая enum и Grouped Data) принадлежат словарю источника в `avps/` и
-  переиспользуются всеми интерфейсами; сообщения принадлежат приложению/TS в `messages/`.
-- Значения enum берутся из reviewed `generator/sources/*-enumerations.json` (в Phase 0 — `rfc6733-enumerations.json`); генератор проверяет полноту и уникальность; пустых enum нет.
-- Registry alias не генерируется: `MessageRegistry<...>` собирает пользователь.
-- Message-заголовок включает нужные AVP и `core/message.hpp`, не включает `core/decode.hpp` и
-  `core/encode.hpp`.
-- Generator: `--out` — корень репозитория (по умолчанию `fast-diam`, содержит `fastdiam/`);
-  `--check` проверяет `fastdiam/avps` и `fastdiam/messages` и сообщает missing/changed/stale. Вывод детерминирован.
-- Имена файлов/папок читаемые, нижним camelCase; без склеенных сокращений вроде `ulrUla`.
-
-Примечание: `Report-Interval` из TS 32.422 зависит от RAT (одно число — разные интервалы).
-Поэтому его члены — нейтральные `Value0`…`Value14`, а комментарий перечисляет значения
-UMTS/LTE/NR. `Day-Of-Week-Mask` — не enum, а Unsigned32 bitmask по RFC 5777 §4.2.4.
+Формат сгенерированных заголовков и проверки описаны в README code-репозитория и generator/README.md.
