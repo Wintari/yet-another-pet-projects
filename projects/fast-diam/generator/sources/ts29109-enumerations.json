@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "GBA_U-Awareness-Indicator": {
-      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.8",
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.8",
       "members": [
         {
           "name": "No",
@@ -17,7 +17,7 @@
       ]
     },
     "GBA-Type": {
-      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.11",
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.11",
       "members": [
         {
           "name": "ThreeGGba",
@@ -37,7 +37,7 @@
       ]
     },
     "UE-Id-Type": {
-      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.13",
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.13",
       "members": [
         {
           "name": "PrivateUserIdentity",
@@ -52,7 +52,7 @@
       ]
     },
     "UICC-ME": {
-      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.15",
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.15",
       "members": [
         {
           "name": "GbaMe",
@@ -67,7 +67,7 @@
       ]
     },
     "Private-Identity-Request": {
-      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.17",
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.17",
       "members": [
         {
           "name": "PrivateIdentityRequested",
@@ -78,6 +78,21 @@
           "name": "PrivateIdentityNotRequested",
           "value": 1,
           "label": "Private identity not requested"
+        }
+      ]
+    },
+    "SHA-256-Indication": {
+      "source": "3GPP TS 29.109 V19.0.0 §6.3.1.22",
+      "members": [
+        {
+          "name": "UiccNotSupportSha256",
+          "value": 0,
+          "label": "UICC_NOT_SUPPORT_SHA256"
+        },
+        {
+          "name": "UiccSupportSha256",
+          "value": 1,
+          "label": "UICC_SUPPORT_SHA256"
         }
       ]
     }
