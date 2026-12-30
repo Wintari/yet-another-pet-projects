@@ -1052,7 +1052,7 @@ def _format_cpp(text: str, output_path: pathlib.Path) -> str:
     if executable is None:
         raise GrammarError("clang-format is required to format the generated header")
     result = subprocess.run(
-        [executable, "--style=file", f"--assume-filename={output_path}"],
+        [executable, "--style={BasedOnStyle: InheritParentConfig, ColumnLimit: 0}", f"--assume-filename={output_path}"],
         input=text,
         text=True,
         capture_output=True,
