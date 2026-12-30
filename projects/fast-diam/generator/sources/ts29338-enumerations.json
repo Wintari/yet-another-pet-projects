@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "SM-Enumerated-Delivery-Failure-Cause": {
-      "source": "3GPP TS 29.338 V18.2.0 §6.3.3.6",
+      "source": "3GPP TS 29.338 V19.3.0 §6.3.3.6",
       "members": [
         {
           "name": "MemoryCapacityExceeded",
@@ -42,7 +42,7 @@
       ]
     },
     "SM-RP-MTI": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.2",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.2",
       "members": [
         {
           "name": "SmDeliver",
@@ -57,7 +57,7 @@
       ]
     },
     "SM-Delivery-Not-Intended": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.5",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.5",
       "members": [
         {
           "name": "OnlyImsiRequested",
@@ -72,7 +72,7 @@
       ]
     },
     "SM-Delivery-Cause": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.19",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.19",
       "members": [
         {
           "name": "UeMemoryCapacityExceeded",
@@ -92,7 +92,7 @@
       ]
     },
     "SMSF-3GPP-SBI-Support-Indicator": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.37",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.37",
       "members": [
         {
           "name": "NotSupportSbi",
@@ -107,7 +107,7 @@
       ]
     },
     "SMSF-Non-3GPP-SBI-Support-Indicator": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.38",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.38",
       "members": [
         {
           "name": "NotSupportSbi",
@@ -122,7 +122,7 @@
       ]
     },
     "IP-SM-GW-SBI-Support-Indicator": {
-      "source": "3GPP TS 29.338 V18.2.0 §5.3.3.39",
+      "source": "3GPP TS 29.338 V19.3.0 §5.3.3.39",
       "members": [
         {
           "name": "NotSupportSbi",
