@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "enums": {
+    "GBA_U-Awareness-Indicator": {
+      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.8",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "NO"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "YES"
+        }
+      ]
+    },
+    "GBA-Type": {
+      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.11",
+      "members": [
+        {
+          "name": "ThreeGGba",
+          "value": 0,
+          "label": "3G GBA"
+        },
+        {
+          "name": "TwoGGba",
+          "value": 1,
+          "label": "2G GBA"
+        },
+        {
+          "name": "GbaDigest",
+          "value": 2,
+          "label": "GBA Digest"
+        }
+      ]
+    },
+    "UE-Id-Type": {
+      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.13",
+      "members": [
+        {
+          "name": "PrivateUserIdentity",
+          "value": 0,
+          "label": "Private user identity"
+        },
+        {
+          "name": "PublicUserIdentity",
+          "value": 1,
+          "label": "Public user identity"
+        }
+      ]
+    },
+    "UICC-ME": {
+      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.15",
+      "members": [
+        {
+          "name": "GbaMe",
+          "value": 0,
+          "label": "GBA_ME"
+        },
+        {
+          "name": "GbaU",
+          "value": 1,
+          "label": "GBA_U"
+        }
+      ]
+    },
+    "Private-Identity-Request": {
+      "source": "3GPP TS 29.109 V18.0.0 §6.3.1.17",
+      "members": [
+        {
+          "name": "PrivateIdentityRequested",
+          "value": 0,
+          "label": "Private identity requested"
+        },
+        {
+          "name": "PrivateIdentityNotRequested",
+          "value": 1,
+          "label": "Private identity not requested"
+        }
+      ]
+    }
+  }
+}

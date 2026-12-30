@@ -1038,9 +1038,12 @@
     },
     {
       "code": 402,
-      "name": "NAF-Hostname",
+      "name": "NAF-Id",
       "dataType": "OctetString",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "NAF-Hostname"
+      ]
     },
     {
       "code": 403,
