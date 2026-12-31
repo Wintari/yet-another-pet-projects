@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273, TS 29.228/29.229 (Cx/Dx), TS 29.328/29.329 (Sh), TS 29.336 (S6m/S6n/S6t), TS 29.338 (S6c/SGd), TS 29.173 (SLh) и TS 29.109 (Zh/Zn/Zpn), TS 29.234 (Wx/Pr), TS 29.344 (PC4a), TS 29.388 (V4), TS 29.330 (Sc), TS 29.128 (T6a/T6b), TS 29.368 (Tsp), TS 29.337 (T4), TS 29.153 (Ns), TS 29.154 (Nt/Nta), TS 29.343 (PC2), TS 29.389 (V6), TS 29.468 (MB2-C); TS 29.228 и TS 29.328 — flow/IE-content зависимости без собственных Diameter grammar definitions; остальные TS запланированы.
+Описывает вход генератора из официальных грамматик Diameter, проверку словаря и детерминированную генерацию C++-типов. Покрыты RFC 6733, TS 29.272, TS 29.273, TS 29.228/29.229 (Cx/Dx), TS 29.328/29.329 (Sh), TS 29.336 (S6m/S6n/S6t), TS 29.338 (S6c/SGd), TS 29.173 (SLh) и TS 29.109 (Zh/Zn/Zpn), TS 29.234 (Wx/Pr), TS 29.344 (PC4a), TS 29.388 (V4), TS 29.330 (Sc), TS 29.128 (T6a/T6b), TS 29.368 (Tsp), TS 29.337 (T4), TS 29.153 (Ns), TS 29.154 (Nt/Nta), TS 29.343 (PC2), TS 29.389 (V6), TS 29.468 (MB2-C), TS 29.283 (DDM); TS 29.228 и TS 29.328 — flow/IE-content зависимости без собственных Diameter grammar definitions; остальные TS запланированы.
 
 ## Requirements
 
@@ -154,7 +154,7 @@ AVP, недостижимый ни из одного message через Grouped-
 
 ### Requirement: Message bitmask flag catalogs are generated as BitMask<Enum>
 
-Генератор SHALL читать reviewed bitmask-каталоги `generator/sources/*-flags.json` (schema 1, ключ `flags`: AVP name → `{source, bits: [{bit, name, label}]}`). Запись SHALL ссылаться на существующий AVP типа `Unsigned32` или `Unsigned64`; `bit` SHALL быть в диапазоне 0–31/0–63, а имена битов — уникальными валидными C++-идентификаторами. Генератор SHALL отклонять каждый `*-Flags` AVP типа `Unsigned32`/`Unsigned64` без каталога, а также duplicate bit/name или пустой label.
+Генератор SHALL читать reviewed bitmask-каталоги `generator/sources/*-flags.json` (schema 1, ключ `flags`: AVP name → `{source, bits: [{bit, name, label}]}`). Запись SHALL ссылаться на существующий AVP типа `Unsigned32` или `Unsigned64`; `bit` SHALL быть в диапазоне 0–31/0–63, а имена битов — уникальными валидными C++-идентификаторами. Генератор SHALL отклонять каждый `*-Flags` AVP типа `Unsigned32`/`Unsigned64` без каталога, а также duplicate bit/name или пустой label. Явно пустой каталог (`bits: []`) SHALL быть допустим только тогда, когда релиз не определяет ни одного бита; такой AVP получает пустой scoped enum и `BitMask<>`.
 
 Для каждого такого AVP генератор SHALL выпускать `enum class <PascalName> : std::uint32_t|std::uint64_t` с enumerator'ами `1U << bit`/`1ULL << bit`, а value type соответствующего `Avp` SHALL быть `BitMask<EnumName>` (имя AVP-alias не меняется). AVP-заголовок SHALL включать `<fastdiam/core/bitMask.hpp>`. `TCP-Flag-Type` (RFC 5777) не имеет именованных битов в RFC и SHALL оставаться `Unsigned32`.
 

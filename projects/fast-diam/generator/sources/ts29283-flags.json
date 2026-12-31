@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "flags": {
+    "Data-Identification-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.12",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "McpttUserProfile",
+          "label": "MCPTT User Profile"
+        },
+        {
+          "bit": 1,
+          "name": "McvideoUserProfile",
+          "label": "MCVideo User Profile"
+        },
+        {
+          "bit": 2,
+          "name": "McdataUserProfile",
+          "label": "MCData User Profile"
+        }
+      ]
+    },
+    "DPR-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.13",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "SubscriptionToNotifications",
+          "label": "Subscription to notifications"
+        }
+      ]
+    },
+    "DPA-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.14",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NotificationServiceStatus",
+          "label": "Notification service status"
+        }
+      ]
+    },
+    "DUR-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.15",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Atomicity",
+          "label": "Atomicity"
+        }
+      ]
+    },
+    "DUA-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.16",
+      "bits": []
+    },
+    "NDR-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.17",
+      "bits": []
+    },
+    "NDA-Flags": {
+      "source": "3GPP TS 29.283 V19.0.0 §7.3.18",
+      "bits": []
+    }
+  },
+  "notes": [
+    "TS 29.283 V19.0.0. DUA-Flags, NDR-Flags and NDA-Flags have no defined bits in this release (explicit empty catalogs required by the validator)."
+  ]
+}

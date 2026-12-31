@@ -195,6 +195,9 @@ class GenerateFilesTests(unittest.TestCase):
             "Multi-Round-Time-Out",
             "Supported-Applications",
             "Trust-Relationship-Update",
+            "MCPTT-ID",
+            "MCVideo-ID",
+            "MCData-ID",
         })
         messages = [
             path
@@ -354,10 +357,17 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 59)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 227)
+        self.assertEqual(len(flags), 66)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 233)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
+
+    def test_explicitly_empty_flag_catalog_is_allowed(self) -> None:
+        grammar = add_usage_message(self._flag_grammar(bits=()), ("Test-Flags",))
+        self.assertIn("BitMask<TestFlags>", next(
+            text for text in generate.generate_files(grammar, "test").values()
+            if "enum class TestFlags" in text
+        ))
 
     def test_flag_catalog_generates_enum_and_flags_value_type(self) -> None:
         grammar = add_usage_message(self._flag_grammar(), ("Test-Flags",))
