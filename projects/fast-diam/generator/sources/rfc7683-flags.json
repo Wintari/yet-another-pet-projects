@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "flags": {
+    "OC-Feature-Vector": {
+      "source": "IETF RFC 7683 §7.2; IETF RFC 8581 §7.1.1",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "OlrDefaultAlgo",
+          "label": "OLR_DEFAULT_ALGO"
+        },
+        {
+          "bit": 4,
+          "name": "OcPeerReport",
+          "label": "OC_PEER_REPORT"
+        }
+      ]
+    },
+    "OC-Peer-Algo": {
+      "source": "IETF RFC 8581 §7.1.2",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "OlrDefaultAlgo",
+          "label": "OLR_DEFAULT_ALGO"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "RFC7683 OC-Feature-Vector bit 0; RFC8581 adds bit 4 OC_PEER_REPORT. OC-Peer-Algo reuses OC-Feature-Vector bits for overload abatement algorithms."
+  ]
+}

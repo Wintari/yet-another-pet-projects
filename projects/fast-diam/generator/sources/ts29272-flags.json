@@ -525,6 +525,21 @@
           "label": "Restriction to NR over satellite access subjected to the serving PLMN operator policy"
         }
       ]
+    },
+    "Preferred-Data-Mode": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3.209",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "DataOverUserPlanePreferred",
+          "label": "Data over User Plane Preferred"
+        },
+        {
+          "bit": 1,
+          "name": "DataOverControlPlanePreferred",
+          "label": "Data over Control Plane Preferred"
+        }
+      ]
     }
   }
 }

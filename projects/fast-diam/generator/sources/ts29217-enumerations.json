@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "enums": {
+    "Congestion-Level-Value": {
+      "source": "3GPP TS 29.217 V19.0.0 §5.3.7",
+      "members": [
+        {
+          "name": "NoCongestion",
+          "value": 0,
+          "label": "No congestion"
+        },
+        {
+          "name": "CongestionLevel1",
+          "value": 1,
+          "label": "Congestion level 1"
+        },
+        {
+          "name": "CongestionLevel2",
+          "value": 2,
+          "label": "Congestion level 2"
+        },
+        {
+          "name": "CongestionLevel3",
+          "value": 3,
+          "label": "Congestion level 3"
+        },
+        {
+          "name": "CongestionLevel4",
+          "value": 4,
+          "label": "Congestion level 4"
+        },
+        {
+          "name": "CongestionLevel5",
+          "value": 5,
+          "label": "Congestion level 5"
+        },
+        {
+          "name": "CongestionLevel6",
+          "value": 6,
+          "label": "Congestion level 6"
+        },
+        {
+          "name": "CongestionLevel7",
+          "value": 7,
+          "label": "Congestion level 7"
+        },
+        {
+          "name": "CongestionLevel8",
+          "value": 8,
+          "label": "Congestion level 8"
+        },
+        {
+          "name": "CongestionLevel9",
+          "value": 9,
+          "label": "Congestion level 9"
+        },
+        {
+          "name": "CongestionLevel10",
+          "value": 10,
+          "label": "Congestion level 10"
+        },
+        {
+          "name": "CongestionLevel11",
+          "value": 11,
+          "label": "Congestion level 11"
+        },
+        {
+          "name": "CongestionLevel12",
+          "value": 12,
+          "label": "Congestion level 12"
+        },
+        {
+          "name": "CongestionLevel13",
+          "value": 13,
+          "label": "Congestion level 13"
+        },
+        {
+          "name": "CongestionLevel14",
+          "value": 14,
+          "label": "Congestion level 14"
+        },
+        {
+          "name": "CongestionLevel15",
+          "value": 15,
+          "label": "Congestion level 15"
+        },
+        {
+          "name": "CongestionLevel16",
+          "value": 16,
+          "label": "Congestion level 16"
+        },
+        {
+          "name": "CongestionLevel17",
+          "value": 17,
+          "label": "Congestion level 17"
+        },
+        {
+          "name": "CongestionLevel18",
+          "value": 18,
+          "label": "Congestion level 18"
+        },
+        {
+          "name": "CongestionLevel19",
+          "value": 19,
+          "label": "Congestion level 19"
+        },
+        {
+          "name": "CongestionLevel20",
+          "value": 20,
+          "label": "Congestion level 20"
+        },
+        {
+          "name": "CongestionLevel21",
+          "value": 21,
+          "label": "Congestion level 21"
+        },
+        {
+          "name": "CongestionLevel22",
+          "value": 22,
+          "label": "Congestion level 22"
+        },
+        {
+          "name": "CongestionLevel23",
+          "value": 23,
+          "label": "Congestion level 23"
+        },
+        {
+          "name": "CongestionLevel24",
+          "value": 24,
+          "label": "Congestion level 24"
+        },
+        {
+          "name": "CongestionLevel25",
+          "value": 25,
+          "label": "Congestion level 25"
+        },
+        {
+          "name": "CongestionLevel26",
+          "value": 26,
+          "label": "Congestion level 26"
+        },
+        {
+          "name": "CongestionLevel27",
+          "value": 27,
+          "label": "Congestion level 27"
+        },
+        {
+          "name": "CongestionLevel28",
+          "value": 28,
+          "label": "Congestion level 28"
+        },
+        {
+          "name": "CongestionLevel29",
+          "value": 29,
+          "label": "Congestion level 29"
+        },
+        {
+          "name": "CongestionLevel30",
+          "value": 30,
+          "label": "Congestion level 30"
+        },
+        {
+          "name": "CongestionLevel31",
+          "value": 31,
+          "label": "Congestion level 31"
+        }
+      ]
+    },
+    "Reporting-Restriction": {
+      "source": "3GPP TS 29.217 V19.0.0 §5.3.13",
+      "members": [
+        {
+          "name": "NoReportingRestriction",
+          "value": 0,
+          "label": "No reporting restriction"
+        },
+        {
+          "name": "ConditionalReportingRestriction",
+          "value": 1,
+          "label": "Conditional reporting restriction"
+        },
+        {
+          "name": "UnconditionalReportingRestriction",
+          "value": 2,
+          "label": "Unconditional reporting restriction"
+        }
+      ]
+    },
+    "RUCI-Action": {
+      "source": "3GPP TS 29.217 V19.0.0 §5.3.14",
+      "members": [
+        {
+          "name": "DisableRuciReporting",
+          "value": 0,
+          "label": "Disable RUCI reporting"
+        },
+        {
+          "name": "EnableRuciReporting",
+          "value": 1,
+          "label": "Enable RUCI reporting"
+        },
+        {
+          "name": "ReleaseContext",
+          "value": 2,
+          "label": "Release context"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.217 V19.0.0 named Unsigned32 enum catalogs (reviewed literal values)."
+  ]
+}

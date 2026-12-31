@@ -100,6 +100,36 @@
           "label": "Incomplete Group-User-Identifier-List"
         }
       ]
+    },
+    "Reachability-Type": {
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.12",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ReachabilityForSms",
+          "label": "Reachability for SMS"
+        },
+        {
+          "bit": 1,
+          "name": "ReachabilityForData",
+          "label": "Reachability for Data"
+        }
+      ]
+    },
+    "IMEI-Change": {
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.22",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Imei",
+          "label": "IMEI"
+        },
+        {
+          "bit": 1,
+          "name": "ImeiSv",
+          "label": "IMEISV"
+        }
+      ]
     }
   }
 }

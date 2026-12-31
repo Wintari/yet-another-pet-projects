@@ -1075,6 +1075,126 @@
       "source": "3GPP TS 32.299 V19.0.0 §7.2.57A",
       "open": true,
       "members": []
+    },
+    "Presence-Reporting-Area-Status": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.110",
+      "members": [
+        {
+          "name": "InArea",
+          "value": 0,
+          "label": "In area"
+        },
+        {
+          "name": "OutOfArea",
+          "value": 1,
+          "label": "Out of area"
+        },
+        {
+          "name": "Inactive",
+          "value": 2,
+          "label": "Inactive"
+        }
+      ]
+    },
+    "NetLoc-Access-Support": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.111",
+      "members": [
+        {
+          "name": "NetlocAccessNotSupported",
+          "value": 0,
+          "label": "NETLOC_ACCESS_NOT_SUPPORTED"
+        }
+      ]
+    },
+    "PCSCF-Restoration-Indication": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.113",
+      "members": [
+        {
+          "name": "PcscfRestoration",
+          "value": 0,
+          "label": "PCSCF_RESTORATION"
+        }
+      ]
+    },
+    "Routing-Rule-Failure-Code": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.119",
+      "members": [
+        {
+          "name": "SubscriptionLimitation",
+          "value": 0,
+          "label": "Subscription limitation"
+        },
+        {
+          "name": "OperatorPolicy",
+          "value": 1,
+          "label": "Operator policy"
+        },
+        {
+          "name": "ResourceLimitation",
+          "value": 2,
+          "label": "Resource limitation"
+        },
+        {
+          "name": "RoutingAccessInformationNotAllowed",
+          "value": 3,
+          "label": "Routing access information not allowed"
+        },
+        {
+          "name": "UnspecifiedError",
+          "value": 4,
+          "label": "Unspecified error"
+        }
+      ]
+    },
+    "Access-Availability-Change-Reason": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.121",
+      "members": [
+        {
+          "name": "AccessStratumIndication",
+          "value": 0,
+          "label": "Access stratum indication"
+        },
+        {
+          "name": "AccessUsableUnusable",
+          "value": 1,
+          "label": "Access usable/unusable"
+        }
+      ]
+    },
+    "RAN-Rule-Support": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.122",
+      "members": [
+        {
+          "name": "RanRuleIndicationSupport",
+          "value": 0,
+          "label": "RAN rule indication support"
+        }
+      ]
+    },
+    "UE-Status": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.140",
+      "members": [
+        {
+          "name": "UeStatusSuspend",
+          "value": 1,
+          "label": "UE status suspend"
+        }
+      ]
+    },
+    "Request-Type": {
+      "source": "3GPP TS 29.212 V19.1.0 §5c.3.2",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 0,
+          "label": "initial request"
+        },
+        {
+          "name": "UpdateRequest",
+          "value": 1,
+          "label": "update request"
+        }
+      ]
     }
   },
   "notes": [

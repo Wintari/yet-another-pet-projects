@@ -435,6 +435,81 @@
           "label": "ENABLE_SPONSORING"
         }
       ]
+    },
+    "Media-Component-Status": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.48",
+      "members": [
+        {
+          "name": "Active",
+          "value": 0,
+          "label": "ACTIVE"
+        },
+        {
+          "name": "Inactive",
+          "value": 1,
+          "label": "INACTIVE"
+        }
+      ]
+    },
+    "MA-Information-Action": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.67",
+      "members": [
+        {
+          "name": "Add",
+          "value": 0,
+          "label": "ADD"
+        },
+        {
+          "name": "Release",
+          "value": 1,
+          "label": "RELEASE"
+        }
+      ]
+    },
+    "NGAP-Group": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.73",
+      "members": [
+        {
+          "name": "RadioNetwork",
+          "value": 0,
+          "label": "radioNetwork"
+        },
+        {
+          "name": "Transport",
+          "value": 1,
+          "label": "transport"
+        },
+        {
+          "name": "Nas",
+          "value": 2,
+          "label": "nas"
+        },
+        {
+          "name": "Protocol",
+          "value": 3,
+          "label": "protocol"
+        },
+        {
+          "name": "Misc",
+          "value": 4,
+          "label": "misc"
+        }
+      ]
+    },
+    "Line-Type": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.78",
+      "members": [
+        {
+          "name": "Dsl",
+          "value": 0,
+          "label": "DSL"
+        },
+        {
+          "name": "Pon",
+          "value": 1,
+          "label": "PON"
+        }
+      ]
     }
   },
   "notes": [
