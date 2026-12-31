@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "enums": {
+    "IP-CAN-Type": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.27",
+      "members": [
+        {
+          "name": "ThreeGppGprs",
+          "value": 0,
+          "label": "3GPP-GPRS"
+        },
+        {
+          "name": "Docsis",
+          "value": 1,
+          "label": "DOCSIS"
+        },
+        {
+          "name": "Xdsl",
+          "value": 2,
+          "label": "xDSL"
+        },
+        {
+          "name": "Wimax",
+          "value": 3,
+          "label": "WiMAX"
+        },
+        {
+          "name": "ThreeGpp2",
+          "value": 4,
+          "label": "3GPP2"
+        },
+        {
+          "name": "ThreeGppEps",
+          "value": 5,
+          "label": "3GPP-EPS"
+        },
+        {
+          "name": "NonThreeGppEps",
+          "value": 6,
+          "label": "Non-3GPP-EPS"
+        },
+        {
+          "name": "Fba",
+          "value": 7,
+          "label": "FBA"
+        },
+        {
+          "name": "ThreeGpp5gs",
+          "value": 8,
+          "label": "3GPP-5GS"
+        },
+        {
+          "name": "NonThreeGpp5gs",
+          "value": 9,
+          "label": "Non-3GPP-5GS"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Dependency enum for QoS-Information fields needed by TS29.468."
+  ]
+}

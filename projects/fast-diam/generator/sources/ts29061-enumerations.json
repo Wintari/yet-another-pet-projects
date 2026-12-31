@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "enums": {
+    "MBMS-StartStop-Indication": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.5",
+      "members": [
+        {
+          "name": "Start",
+          "value": 0,
+          "label": "START"
+        },
+        {
+          "name": "Stop",
+          "value": 1,
+          "label": "STOP"
+        },
+        {
+          "name": "Update",
+          "value": 2,
+          "label": "UPDATE"
+        },
+        {
+          "name": "Heartbeat",
+          "value": 3,
+          "label": "HEARTBEAT"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Dependency enum for TS29.468 MB2-C."
+  ]
+}
