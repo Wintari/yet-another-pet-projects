@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "flags": {
+    "Service-Authorization-Info": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.46",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "TransferPolicyUnknown",
+          "label": "The transfer policy is known/unknown."
+        },
+        {
+          "bit": 1,
+          "name": "TransferPolicyExpired",
+          "label": "The transfer policy has expired/has not expired"
+        },
+        {
+          "bit": 2,
+          "name": "TransferPolicyTimeWindowNotOccurred",
+          "label": "The time window of the transfer policy has occurred/has not yet occurred"
+        }
+      ]
+    },
+    "AF-Requested-Data": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.50",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "EpcLevelIdentitiesRequired",
+          "label": "EPC-level identities required"
+        }
+      ]
+    },
+    "Pre-emption-Control-Info": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.51",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MostRecentAddedFlow",
+          "label": "Most recent added flow"
+        },
+        {
+          "bit": 1,
+          "name": "LeastRecentAddedFlow",
+          "label": "Least recent added flow"
+        },
+        {
+          "bit": 2,
+          "name": "HighestBandwidthFlow",
+          "label": "Highest bandwidth flow"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.214 V19.3.0 own bitmask catalogs."
+  ]
+}

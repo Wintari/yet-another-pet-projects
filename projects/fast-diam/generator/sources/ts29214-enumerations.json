@@ -1,21 +1,443 @@
 {
   "schema": 1,
   "enums": {
-    "Required-Access-Info": {
-      "source": "3GPP TS 29.214 V19.3.0 §5.3.34",
-      "open": true,
-      "members": []
-    },
-    "Flow-Status": {
-      "source": "3GPP TS 29.214 V19.3.0 §5.3.11",
-      "open": true,
-      "members": []
+    "Abort-Cause": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.1",
+      "members": [
+        {
+          "name": "BearerReleased",
+          "value": 0,
+          "label": "BEARER_RELEASED"
+        },
+        {
+          "name": "InsufficientServerResources",
+          "value": 1,
+          "label": "INSUFFICIENT_SERVER_RESOURCES"
+        },
+        {
+          "name": "InsufficientBearerResources",
+          "value": 2,
+          "label": "INSUFFICIENT_BEARER_RESOURCES"
+        },
+        {
+          "name": "PsToCsHandover",
+          "value": 3,
+          "label": "PS_TO_CS_HANDOVER"
+        },
+        {
+          "name": "SponsoredDataConnectivityDisallowed",
+          "value": 4,
+          "label": "SPONSORED_DATA_CONNECTIVITY_ DISALLOWED"
+        },
+        {
+          "name": "PcefFailure",
+          "value": 5,
+          "label": "PCEF_FAILURE"
+        }
+      ]
     },
     "AF-Signalling-Protocol": {
       "source": "3GPP TS 29.214 V19.3.0 §5.3.26",
-      "open": true,
-      "members": []
+      "members": [
+        {
+          "name": "NoInformation",
+          "value": 0,
+          "label": "NO_INFORMATION"
+        },
+        {
+          "name": "Sip",
+          "value": 1,
+          "label": "SIP"
+        }
+      ]
+    },
+    "Flow-Status": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.11",
+      "members": [
+        {
+          "name": "EnabledUplink",
+          "value": 0,
+          "label": "ENABLED-UPLINK"
+        },
+        {
+          "name": "EnabledDownlink",
+          "value": 1,
+          "label": "ENABLED-DOWNLINK"
+        },
+        {
+          "name": "Enabled",
+          "value": 2,
+          "label": "ENABLED"
+        },
+        {
+          "name": "Disabled",
+          "value": 3,
+          "label": "DISABLED"
+        },
+        {
+          "name": "Removed",
+          "value": 4,
+          "label": "REMOVED"
+        }
+      ]
+    },
+    "Flow-Usage": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.12",
+      "members": [
+        {
+          "name": "NoInformation",
+          "value": 0,
+          "label": "NO_INFORMATION"
+        },
+        {
+          "name": "Rtcp",
+          "value": 1,
+          "label": "RTCP"
+        },
+        {
+          "name": "AfSignalling",
+          "value": 2,
+          "label": "AF_SIGNALLING"
+        }
+      ]
+    },
+    "IMS-Content-Type": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.61",
+      "members": [
+        {
+          "name": "NoContentDetail",
+          "value": 0,
+          "label": "NO_CONTENT_DETAIL"
+        },
+        {
+          "name": "Cat",
+          "value": 1,
+          "label": "CAT"
+        },
+        {
+          "name": "Conference",
+          "value": 2,
+          "label": "CONFERENCE"
+        }
+      ]
+    },
+    "Media-Type": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.19",
+      "members": [
+        {
+          "name": "Audio",
+          "value": 0,
+          "label": "AUDIO"
+        },
+        {
+          "name": "Video",
+          "value": 1,
+          "label": "VIDEO"
+        },
+        {
+          "name": "Data",
+          "value": 2,
+          "label": "DATA"
+        },
+        {
+          "name": "Application",
+          "value": 3,
+          "label": "APPLICATION"
+        },
+        {
+          "name": "Control",
+          "value": 4,
+          "label": "CONTROL"
+        },
+        {
+          "name": "Text",
+          "value": 5,
+          "label": "TEXT"
+        },
+        {
+          "name": "Message",
+          "value": 6,
+          "label": "MESSAGE"
+        }
+      ]
+    },
+    "MPS-Action": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.79",
+      "members": [
+        {
+          "name": "DisableMpsForDts",
+          "value": 0,
+          "label": "DISABLE_MPS_FOR_DTS"
+        },
+        {
+          "name": "EnableMpsForDts",
+          "value": 1,
+          "label": "ENABLE_MPS_FOR_DTS"
+        },
+        {
+          "name": "AuthorizeAndEnableMpsForDts",
+          "value": 2,
+          "label": "AUTHORIZE_AND_ENABLE_MPS_FOR_DTS"
+        },
+        {
+          "name": "AuthorizeAndEnableMpsForAfSignalling",
+          "value": 3,
+          "label": "AUTHORIZE_AND_ENABLE_MPS_FOR_AF_SIGNALLING"
+        },
+        {
+          "name": "DisableMpsForMessagingForAfSignalling",
+          "value": 4,
+          "label": "DISABLE_MPS_FOR_MESSAGING_FOR_AF_SIGNALLING"
+        },
+        {
+          "name": "EnableMpsForMessagingForAfSignalling",
+          "value": 5,
+          "label": "ENABLE_MPS_FOR_MESSAGING_FOR_AF_SIGNALLING"
+        }
+      ]
+    },
+    "PC-Session-Recovery-Status": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.81",
+      "members": [
+        {
+          "name": "SessionRestorationRequest",
+          "value": 0,
+          "label": "SESSION_RESTORATION_REQUEST"
+        },
+        {
+          "name": "SessionRestorationTriggered",
+          "value": 1,
+          "label": "SESSION_RESTORATION_TRIGGERED"
+        },
+        {
+          "name": "SessionRestorationNotTriggered",
+          "value": 2,
+          "label": "SESSION_RESTORATION_NOT_TRIGGERED"
+        },
+        {
+          "name": "SessionNotFound",
+          "value": 3,
+          "label": "SESSION_NOT_FOUND"
+        }
+      ]
+    },
+    "Priority-Sharing-Indicator": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.47",
+      "members": [
+        {
+          "name": "PrioritySharingEnabled",
+          "value": 0,
+          "label": "PRIORITY_SHARING_ENABLED"
+        },
+        {
+          "name": "PrioritySharingDisabled",
+          "value": 1,
+          "label": "PRIORITY_SHARING_DISABLED"
+        }
+      ]
+    },
+    "Required-Access-Info": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.34",
+      "members": [
+        {
+          "name": "UserLocation",
+          "value": 0,
+          "label": "USER_LOCATION"
+        },
+        {
+          "name": "MsTimeZone",
+          "value": 1,
+          "label": "MS_TIME_ZONE"
+        },
+        {
+          "name": "UeSatInfo",
+          "value": 2,
+          "label": "UE_SAT_INFO"
+        }
+      ]
+    },
+    "Rx-Request-Type": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.31",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 0,
+          "label": "INITIAL_REQUEST"
+        },
+        {
+          "name": "UpdateRequest",
+          "value": 1,
+          "label": "UPDATE_REQUEST"
+        },
+        {
+          "name": "PcscfRestoration",
+          "value": 2,
+          "label": "PCSCF_RESTORATION"
+        }
+      ]
+    },
+    "Service-Info-Status": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.25",
+      "members": [
+        {
+          "name": "FinalServiceInformation",
+          "value": 0,
+          "label": "FINAL SERVICE INFORMATION"
+        },
+        {
+          "name": "PreliminaryServiceInformation",
+          "value": 1,
+          "label": "PRELIMINARY SERVICE INFORMATION"
+        }
+      ]
+    },
+    "Specific-Action": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.13",
+      "members": [
+        {
+          "name": "Reserved0",
+          "value": 0,
+          "label": "Void"
+        },
+        {
+          "name": "ChargingCorrelationExchange",
+          "value": 1,
+          "label": "CHARGING_CORRELATION_EXCHANGE"
+        },
+        {
+          "name": "IndicationOfLossOfBearer",
+          "value": 2,
+          "label": "INDICATION_OF_LOSS_OF_BEARER"
+        },
+        {
+          "name": "IndicationOfRecoveryOfBearer",
+          "value": 3,
+          "label": "INDICATION_OF_RECOVERY_OF_BEARER"
+        },
+        {
+          "name": "IndicationOfReleaseOfBearer",
+          "value": 4,
+          "label": "INDICATION_OF_RELEASE_OF_BEARER"
+        },
+        {
+          "name": "Reserved5",
+          "value": 5,
+          "label": "Void"
+        },
+        {
+          "name": "IpCanChange",
+          "value": 6,
+          "label": "IP-CAN_CHANGE"
+        },
+        {
+          "name": "IndicationOfOutOfCredit",
+          "value": 7,
+          "label": "INDICATION_OF_OUT_OF_CREDIT"
+        },
+        {
+          "name": "IndicationOfSuccessfulResourcesAllocation",
+          "value": 8,
+          "label": "INDICATION_OF_SUCCESSFUL_RESOURCES_ALLOCATION"
+        },
+        {
+          "name": "IndicationOfFailedResourcesAllocation",
+          "value": 9,
+          "label": "INDICATION_OF_FAILED_RESOURCES_ALLOCATION"
+        },
+        {
+          "name": "IndicationOfLimitedPccDeployment",
+          "value": 10,
+          "label": "INDICATION_OF_LIMITED_PCC_DEPLOYMENT"
+        },
+        {
+          "name": "UsageReport",
+          "value": 11,
+          "label": "USAGE_REPORT"
+        },
+        {
+          "name": "AccessNetworkInfoReport",
+          "value": 12,
+          "label": "ACCESS_NETWORK_INFO_REPORT"
+        },
+        {
+          "name": "IndicationOfRecoveryFromLimitedPccDeployment",
+          "value": 13,
+          "label": "INDICATION_OF_RECOVERY_FROM_LIMITED_PCC_DEPLOYMENT"
+        },
+        {
+          "name": "IndicationOfAccessNetworkInfoReportingFailure",
+          "value": 14,
+          "label": "INDICATION_OF_ACCESS_NETWORK_INFO_REPORTING_FAILURE"
+        },
+        {
+          "name": "IndicationOfTransferPolicyExpired",
+          "value": 15,
+          "label": "INDICATION_OF_TRANSFER_POLICY_EXPIRED"
+        },
+        {
+          "name": "PlmnChange",
+          "value": 16,
+          "label": "PLMN_CHANGE"
+        },
+        {
+          "name": "EpsFallback",
+          "value": 17,
+          "label": "EPS_FALLBACK"
+        },
+        {
+          "name": "IndicationOfReallocationOfCredit",
+          "value": 18,
+          "label": "INDICATION_OF_REALLOCATION_OF_CREDIT"
+        },
+        {
+          "name": "SuccessfulQosUpdate",
+          "value": 19,
+          "label": "SUCCESSFUL_QOS_UPDATE"
+        },
+        {
+          "name": "FailedQosUpdate",
+          "value": 20,
+          "label": "FAILED_QOS_UPDATE"
+        },
+        {
+          "name": "CnHealthMonitor",
+          "value": 21,
+          "label": "CN_HEALTH_MONITOR"
+        }
+      ]
+    },
+    "SIP-Forking-Indication": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.22",
+      "members": [
+        {
+          "name": "SingleDialogue",
+          "value": 0,
+          "label": "SINGLE_DIALOGUE"
+        },
+        {
+          "name": "SeveralDialogues",
+          "value": 1,
+          "label": "SEVERAL_DIALOGUES"
+        }
+      ]
+    },
+    "Sponsoring-Action": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.40",
+      "members": [
+        {
+          "name": "DisableSponsoring",
+          "value": 0,
+          "label": "DISABLE_SPONSORING"
+        },
+        {
+          "name": "EnableSponsoring",
+          "value": 1,
+          "label": "ENABLE_SPONSORING"
+        }
+      ]
     }
   },
-  "notes": []
+  "notes": [
+    "TS29.214 V19.3.0 full own enum catalogs. Specific-Action Void(0) and Void(5) represented as Reserved0/Reserved5."
+  ]
 }

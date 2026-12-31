@@ -130,6 +130,18 @@
       "name": "Called-Station-Id",
       "dataType": "UTF8String",
       "vendor": 0
+    },
+    {
+      "code": 458,
+      "name": "Reservation-Priority",
+      "dataType": "Unsigned32",
+      "vendor": 13019
+    },
+    {
+      "code": 29,
+      "name": "TWAN-Identifier",
+      "dataType": "OctetString",
+      "vendor": 10415
     }
   ]
 }
