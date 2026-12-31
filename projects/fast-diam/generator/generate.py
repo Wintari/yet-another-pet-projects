@@ -699,6 +699,12 @@ def _source_slug(source: str, where: str) -> str:
         return "ts29061"
     if source.startswith("3GPP TS 29.128 "):
         return "ts29128"
+    if source.startswith("3GPP TS 29.153 "):
+        return "ts29153"
+    if source.startswith("3GPP TS 29.154 "):
+        return "ts29154"
+    if source.startswith("3GPP TS 29.217 "):
+        return "ts29217"
     if source.startswith("3GPP TS 29.336 "):
         return "ts29336"
     if source.startswith("3GPP TS 29.273 "):

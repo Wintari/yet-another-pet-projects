@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "enums": {
+    "Ns-Request-Type": {
+      "source": "3GPP TS 29.153 V19.0.0 §5.3.3",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 0,
+          "label": "initial request"
+        },
+        {
+          "name": "CancellationRequest",
+          "value": 1,
+          "label": "cancellation request"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.153 V19.0.0 §5.3.3 Ns-Request-Type values 0/1."
+  ]
+}
