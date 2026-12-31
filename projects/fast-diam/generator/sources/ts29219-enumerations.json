@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "enums": {
+    "SL-Request-Type": {
+      "source": "3GPP TS 29.219 V19.0.0 §5.3.4",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 0,
+          "label": "INITIAL_REQUEST"
+        },
+        {
+          "name": "IntermediateRequest",
+          "value": 1,
+          "label": "INTERMEDIATE_REQUEST"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.219 V19.0.0 Sy enum catalog."
+  ]
+}
