@@ -359,8 +359,8 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 99)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 429)
+        self.assertEqual(len(flags), 101)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 432)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 
