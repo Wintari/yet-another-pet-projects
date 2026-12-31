@@ -7081,7 +7081,7 @@
     {
       "code": 2537,
       "name": "Area-Identification",
-      "dataType": "Grouped",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -7148,7 +7148,10 @@
       "code": 2548,
       "name": "Termination-Cause",
       "dataType": "Unsigned32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "SLg-Termination-Cause"
+      ]
     },
     {
       "code": 2549,

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "enums": {
+    "LCS-Format-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.88",
+      "members": [
+        {
+          "name": "LogicalName",
+          "value": 0,
+          "label": "LOGICAL_NAME"
+        },
+        {
+          "name": "EmailAddress",
+          "value": 1,
+          "label": "EMAIL_ADDRESS"
+        },
+        {
+          "name": "Msisdn",
+          "value": 2,
+          "label": "MSISDN"
+        },
+        {
+          "name": "Url",
+          "value": 3,
+          "label": "URL"
+        },
+        {
+          "name": "SipUrl",
+          "value": 4,
+          "label": "SIP_URL"
+        }
+      ]
+    },
+    "LCS-Client-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.86",
+      "members": [
+        {
+          "name": "EmergencyServices",
+          "value": 0,
+          "label": "EMERGENCY_SERVICES"
+        },
+        {
+          "name": "ValueAddedServices",
+          "value": 1,
+          "label": "VALUE_ADDED_SERVICES"
+        },
+        {
+          "name": "PlmnOperatorServices",
+          "value": 2,
+          "label": "PLMN_OPERATOR_SERVICES"
+        },
+        {
+          "name": "LawfulInterceptServices",
+          "value": 3,
+          "label": "LAWFUL_INTERCEPT_SERVICES"
+        }
+      ]
+    }
+  }
+}
