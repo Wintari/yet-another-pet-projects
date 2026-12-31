@@ -9464,7 +9464,10 @@
       "code": 3806,
       "name": "MAC-Address",
       "dataType": "UTF8String",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PC6PC7-MAC-Address"
+      ]
     },
     {
       "code": 3807,
@@ -9487,7 +9490,7 @@
     {
       "code": 3810,
       "name": "ProSe-App-Code",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -9499,7 +9502,7 @@
     {
       "code": 3812,
       "name": "ProSe-App-Mask",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -9536,7 +9539,10 @@
       "code": 3818,
       "name": "Time-Window",
       "dataType": "Unsigned32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PC6PC7-Time-Window"
+      ]
     },
     {
       "code": 3819,
@@ -9553,7 +9559,7 @@
     {
       "code": 3821,
       "name": "WLAN-Link-Layer-Id",
-      "dataType": "OctetString",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
