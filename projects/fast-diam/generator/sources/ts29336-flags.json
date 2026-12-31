@@ -130,6 +130,61 @@
           "label": "IMEISV"
         }
       ]
+    },
+    "HSS-Cause": {
+      "source": "3GPP TS 29.336 V19.1.0 §6.4.9",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AbsentSubscriber",
+          "label": "Absent Subscriber"
+        },
+        {
+          "bit": 1,
+          "name": "TeleserviceNotProvisioned",
+          "label": "Teleservice Not Provisioned"
+        },
+        {
+          "bit": 2,
+          "name": "CallBarred",
+          "label": "Call Barred"
+        }
+      ]
+    },
+    "S6t-HSS-Cause": {
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.50",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AbsentSubscriber",
+          "label": "Absent Subscriber"
+        },
+        {
+          "bit": 1,
+          "name": "GroupEventMonitoringPartiallyCancel",
+          "label": "Group Event Monitoring Partially Cancel"
+        }
+      ]
+    },
+    "Battery-Indicator": {
+      "source": "3GPP TS 29.336 V19.1.0 §8.4.81",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NoBattery",
+          "label": "NO_BATTERY"
+        },
+        {
+          "bit": 1,
+          "name": "BatteryReplaceableIndication",
+          "label": "BATTERY_REPLACEABLE_INDICATION"
+        },
+        {
+          "bit": 2,
+          "name": "BatteryRechargeableIndication",
+          "label": "BATTERY_RECHARGEABLE_INDICATION"
+        }
+      ]
     }
   }
 }

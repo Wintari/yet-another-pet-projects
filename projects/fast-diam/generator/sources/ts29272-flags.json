@@ -540,6 +540,596 @@
           "label": "Data over Control Plane Preferred"
         }
       ]
+    },
+    "HPLMN-ODB": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "HplmnSpecificBarringType1",
+          "label": "HPLMN specific barring type 1"
+        },
+        {
+          "bit": 1,
+          "name": "HplmnSpecificBarringType2",
+          "label": "HPLMN specific barring type 2"
+        },
+        {
+          "bit": 2,
+          "name": "HplmnSpecificBarringType3",
+          "label": "HPLMN specific barring type 3"
+        },
+        {
+          "bit": 3,
+          "name": "HplmnSpecificBarringType4",
+          "label": "HPLMN specific barring type 4"
+        }
+      ]
+    },
+    "Operator-Determined-Barring": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AllPacketOrientedServicesBarred",
+          "label": "All Packet Oriented Services Barred"
+        },
+        {
+          "bit": 1,
+          "name": "RoamerAccessHplmnApBarred",
+          "label": "Roamer Access HPLMN-AP Barred"
+        },
+        {
+          "bit": 2,
+          "name": "RoamerAccessToVplmnApBarred",
+          "label": "Roamer Access to VPLMN-AP Barred"
+        },
+        {
+          "bit": 3,
+          "name": "BarringOfAllOutgoingCalls",
+          "label": "Barring of all outgoing calls"
+        },
+        {
+          "bit": 4,
+          "name": "BarringOfAllOutgoingInternationalCalls",
+          "label": "Barring of all outgoing international calls"
+        },
+        {
+          "bit": 5,
+          "name": "BarringOfAllOutgoingInternationalCallsExceptThoseDirectedToTheHomePlmnCountry",
+          "label": "Barring of all outgoing international calls except those directed to the home PLMN country"
+        },
+        {
+          "bit": 6,
+          "name": "BarringOfAllOutgoingInterZonalCalls",
+          "label": "Barring of all outgoing inter-zonal calls"
+        },
+        {
+          "bit": 7,
+          "name": "BarringOfAllOutgoingInterZonalCallsExceptThoseDirectedToTheHomePlmnCountry",
+          "label": "Barring of all outgoing inter-zonal calls except those directed to the home PLMN country"
+        },
+        {
+          "bit": 8,
+          "name": "BarringOfAllOutgoingInternationalCallsExceptThoseDirectedToTheHomePlmnCountryAndBarringOfAllOutgoingInterZonalCalls",
+          "label": "Barring of all outgoing international calls except those directed to the home PLMN country and Barring of all outgoing inter- zonal calls"
+        }
+      ]
+    },
+    "Access-Restriction-Data": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UtranNotAllowed",
+          "label": "UTRAN Not Allowed"
+        },
+        {
+          "bit": 1,
+          "name": "GeranNotAllowed",
+          "label": "GERAN Not Allowed"
+        },
+        {
+          "bit": 2,
+          "name": "GanNotAllowed",
+          "label": "GAN Not Allowed"
+        },
+        {
+          "bit": 3,
+          "name": "IHspaEvolutionNotAllowed",
+          "label": "I-HSPA-Evolution Not Allowed"
+        },
+        {
+          "bit": 4,
+          "name": "WbEUtranNotAllowed",
+          "label": "WB-E-UTRAN Not Allowed"
+        },
+        {
+          "bit": 5,
+          "name": "HoToNon3gppAccessNotAllowed",
+          "label": "HO-To-Non-3GPP-Access Not Allowed"
+        },
+        {
+          "bit": 6,
+          "name": "NbIotNotAllowed",
+          "label": "NB-IoT Not Allowed"
+        },
+        {
+          "bit": 7,
+          "name": "EnhancedCoverageNotAllowed",
+          "label": "Enhanced Coverage Not Allowed"
+        },
+        {
+          "bit": 8,
+          "name": "NrAsSecondaryRatInEUtranNotAllowed",
+          "label": "NR as Secondary RAT in E-UTRAN Not Allowed"
+        },
+        {
+          "bit": 9,
+          "name": "UnlicensedSpectrumAsSecondaryRatNotAllowed",
+          "label": "Unlicensed Spectrum as Secondary RAT Not Allowed"
+        },
+        {
+          "bit": 10,
+          "name": "NrIn5gsNotAllowedButTheAccessTypesLinkedToBits2530AreAllowedUnlessRestrictedByThoseBits",
+          "label": "NR in 5GS Not Allowed but the access types linked to bits 25-30 are allowed unless restricted by those bits"
+        },
+        {
+          "bit": 11,
+          "name": "LteMNotAllowed",
+          "label": "LTE-M Not Allowed"
+        },
+        {
+          "bit": 12,
+          "name": "WbEUtranExceptLteMNotAllowed",
+          "label": "WB-E-UTRAN Except LTE-M Not Allowed"
+        },
+        {
+          "bit": 13,
+          "name": "WbEUtranLeoNotAllowed",
+          "label": "WB-E-UTRAN(LEO) Not Allowed"
+        },
+        {
+          "bit": 14,
+          "name": "WbEUtranMeoNotAllowed",
+          "label": "WB-E-UTRAN(MEO) Not Allowed"
+        },
+        {
+          "bit": 15,
+          "name": "WbEUtranGeoNotAllowed",
+          "label": "WB-E-UTRAN(GEO) Not Allowed"
+        },
+        {
+          "bit": 16,
+          "name": "WbEUtranOthersatNotAllowed",
+          "label": "WB-E-UTRAN(OTHERSAT) Not Allowed"
+        },
+        {
+          "bit": 17,
+          "name": "NbIotLeoNotAllowed",
+          "label": "NB-IoT(LEO) Not Allowed"
+        },
+        {
+          "bit": 18,
+          "name": "NbIotMeoNotAllowed",
+          "label": "NB-IoT(MEO) Not Allowed"
+        },
+        {
+          "bit": 19,
+          "name": "NbIotGeoNotAllowed",
+          "label": "NB-IoT(GEO) Not Allowed"
+        },
+        {
+          "bit": 20,
+          "name": "NbIotOthersatNotAllowed",
+          "label": "NB-IoT(OTHERSAT) Not Allowed"
+        },
+        {
+          "bit": 21,
+          "name": "LteMLeoNotAllowed",
+          "label": "LTE-M(LEO) Not Allowed"
+        },
+        {
+          "bit": 22,
+          "name": "LteMMeoNotAllowed",
+          "label": "LTE-M(MEO) Not Allowed"
+        },
+        {
+          "bit": 23,
+          "name": "LteMGeoNotAllowed",
+          "label": "LTE-M(GEO) Not Allowed"
+        },
+        {
+          "bit": 24,
+          "name": "LteMOthersatNotAllowed",
+          "label": "LTE-M(OTHERSAT) Not Allowed"
+        },
+        {
+          "bit": 25,
+          "name": "NrLeoNotAllowed",
+          "label": "NR (LEO) Not Allowed"
+        },
+        {
+          "bit": 26,
+          "name": "NrMeoNotAllowed",
+          "label": "NR (MEO) Not Allowed"
+        },
+        {
+          "bit": 27,
+          "name": "NrGeoNotAllowed",
+          "label": "NR (GEO) Not Allowed"
+        },
+        {
+          "bit": 28,
+          "name": "NrOthersatNotAllowed",
+          "label": "NR (OTHERSAT) Not Allowed"
+        },
+        {
+          "bit": 29,
+          "name": "NrRedcapNotAllowedAsPrimaryRat",
+          "label": "NR RedCap not allowed as primary RAT"
+        },
+        {
+          "bit": 30,
+          "name": "NrEredcapNotAllowedAsPrimaryRatDiscardedByTheReceivingMmeSgsnToAvoidUnexpectedAccessToFutureAccessTypesTheUnusedBitsMayBeSetTo1InTheHssNotSetTheRestrictionHoToNon3gppAccessNotAllowedShallTakeAHigherPrecedenceThanTheApnLevelParameterWlanOffloadabilitySeeClause73181",
+          "label": "NR eRedCap not allowed as primary RAT discarded by the receiving MME/SGSN. To avoid unexpected access to future access types, the unused bits may be set to 1 in the HSS. not set. The restriction \"HO-To-Non-3GPP-Access Not Allowed\" shall take a higher precedence than the APN-level parameter \"WLAN-Offloadability\" (see clause 7.3.181)."
+        }
+      ]
+    },
+    "MPS-Priority": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MpsCsPriority",
+          "label": "MPS-CS-Priority"
+        },
+        {
+          "bit": 1,
+          "name": "MpsEpsPriority",
+          "label": "MPS-EPS-Priority"
+        },
+        {
+          "bit": 2,
+          "name": "MpsForMessaging",
+          "label": "MPS-for-Messaging"
+        }
+      ]
+    },
+    "WLAN-offloadability-EUTRAN": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "WlanOffloadabilityForEUtran",
+          "label": "WLAN offloadability for E-UTRAN"
+        }
+      ]
+    },
+    "WLAN-offloadability-UTRAN": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "WlanOffloadabilityForUtran",
+          "label": "WLAN offloadability for UTRAN"
+        }
+      ]
+    },
+    "V2X-Permission": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AllowV2xCommunicationOverPc5AsVehicleUe",
+          "label": "Allow V2X communication over PC5 as Vehicle UE"
+        },
+        {
+          "bit": 1,
+          "name": "AllowV2xCommunicationOverPc5AsPedestrianUe",
+          "label": "Allow V2X communication over PC5 as Pedestrian UE"
+        }
+      ]
+    },
+    "Core-Network-Restrictions": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Reserved",
+          "label": "Reserved The use of"
+        },
+        {
+          "bit": 1,
+          "name": "FiveGcNotAllowed",
+          "label": "5GC not allowed Access to 5GC not allowed."
+        }
+      ]
+    },
+    "Supported-Monitoring-Events": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeAndUiccAndOrNewImsiImeiSvAssociationOnlyUsedOnS6tInterface",
+          "label": "UE and UICC and/or new IMSI- IMEI-SV association only used on S6t interface"
+        },
+        {
+          "bit": 1,
+          "name": "UeReachability",
+          "label": "UE-reachability"
+        },
+        {
+          "bit": 2,
+          "name": "LocationOfTheUe",
+          "label": "Location-of-the-UE"
+        },
+        {
+          "bit": 3,
+          "name": "LossOfConnectivity",
+          "label": "Loss-of-connectivity"
+        },
+        {
+          "bit": 4,
+          "name": "CommunicationFailure",
+          "label": "Communication- failure"
+        },
+        {
+          "bit": 5,
+          "name": "RoamingStatusOnlyUsedOnS6tInterface",
+          "label": "Roaming-status only used on S6t interface"
+        },
+        {
+          "bit": 6,
+          "name": "AvailabilityAfterDdnFailure",
+          "label": "Availability after DDN failure"
+        },
+        {
+          "bit": 7,
+          "name": "IdleStatusIndication",
+          "label": "Idle Status Indication"
+        },
+        {
+          "bit": 8,
+          "name": "PdnConnectivityStatus",
+          "label": "PDN Connectivity Status"
+        },
+        {
+          "bit": 9,
+          "name": "SatSfOperation",
+          "label": "SAT-SF-Operation"
+        }
+      ]
+    },
+    "Broadcast-Location-Assistance-Data-Types": {
+      "source": "3GPP TS 29.272 V19.6.0 §7.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "PositioningSibType11",
+          "label": "Positioning SIB Type 1-1"
+        },
+        {
+          "bit": 1,
+          "name": "PositioningSibType12",
+          "label": "Positioning SIB Type 1-2"
+        },
+        {
+          "bit": 2,
+          "name": "PositioningSibType13",
+          "label": "Positioning SIB Type 1-3"
+        },
+        {
+          "bit": 3,
+          "name": "PositioningSibType14",
+          "label": "Positioning SIB Type 1-4"
+        },
+        {
+          "bit": 4,
+          "name": "PositioningSibType15",
+          "label": "Positioning SIB Type 1-5"
+        },
+        {
+          "bit": 5,
+          "name": "PositioningSibType16",
+          "label": "Positioning SIB Type 1-6"
+        },
+        {
+          "bit": 6,
+          "name": "PositioningSibType17",
+          "label": "Positioning SIB Type 1-7"
+        },
+        {
+          "bit": 7,
+          "name": "PositioningSibType21",
+          "label": "Positioning SIB Type 2-1"
+        },
+        {
+          "bit": 8,
+          "name": "PositioningSibType22",
+          "label": "Positioning SIB Type 2-2"
+        },
+        {
+          "bit": 9,
+          "name": "PositioningSibType23",
+          "label": "Positioning SIB Type 2-3"
+        },
+        {
+          "bit": 10,
+          "name": "PositioningSibType24",
+          "label": "Positioning SIB Type 2-4"
+        },
+        {
+          "bit": 11,
+          "name": "PositioningSibType25",
+          "label": "Positioning SIB Type 2-5"
+        },
+        {
+          "bit": 12,
+          "name": "PositioningSibType26",
+          "label": "Positioning SIB Type 2-6"
+        },
+        {
+          "bit": 13,
+          "name": "PositioningSibType27",
+          "label": "Positioning SIB Type 2-7"
+        },
+        {
+          "bit": 14,
+          "name": "PositioningSibType28",
+          "label": "Positioning SIB Type 2-8"
+        },
+        {
+          "bit": 15,
+          "name": "PositioningSibType29",
+          "label": "Positioning SIB Type 2-9"
+        },
+        {
+          "bit": 16,
+          "name": "PositioningSibType210",
+          "label": "Positioning SIB Type 2-10"
+        },
+        {
+          "bit": 17,
+          "name": "PositioningSibType211",
+          "label": "Positioning SIB Type 2-11"
+        },
+        {
+          "bit": 18,
+          "name": "PositioningSibType212",
+          "label": "Positioning SIB Type 2-12"
+        },
+        {
+          "bit": 19,
+          "name": "PositioningSibType213",
+          "label": "Positioning SIB Type 2-13"
+        },
+        {
+          "bit": 20,
+          "name": "PositioningSibType214",
+          "label": "Positioning SIB Type 2-14"
+        },
+        {
+          "bit": 21,
+          "name": "PositioningSibType215",
+          "label": "Positioning SIB Type 2-15"
+        },
+        {
+          "bit": 22,
+          "name": "PositioningSibType216",
+          "label": "Positioning SIB Type 2-16"
+        },
+        {
+          "bit": 23,
+          "name": "PositioningSibType217",
+          "label": "Positioning SIB Type 2-17"
+        },
+        {
+          "bit": 24,
+          "name": "PositioningSibType218",
+          "label": "Positioning SIB Type 2-18"
+        },
+        {
+          "bit": 25,
+          "name": "PositioningSibType219",
+          "label": "Positioning SIB Type 2-19"
+        },
+        {
+          "bit": 26,
+          "name": "PositioningSibType31",
+          "label": "Positioning SIB Type 3-1"
+        },
+        {
+          "bit": 27,
+          "name": "PositioningSibType18",
+          "label": "Positioning SIB Type 1-8"
+        },
+        {
+          "bit": 28,
+          "name": "PositioningSibType220",
+          "label": "Positioning SIB Type 2-20"
+        },
+        {
+          "bit": 29,
+          "name": "PositioningSibType221",
+          "label": "Positioning SIB Type 2-21"
+        },
+        {
+          "bit": 30,
+          "name": "PositioningSibType222",
+          "label": "Positioning SIB Type 2-22"
+        },
+        {
+          "bit": 31,
+          "name": "PositioningSibType223",
+          "label": "Positioning SIB Type 2-23"
+        },
+        {
+          "bit": 32,
+          "name": "PositioningSibType224",
+          "label": "Positioning SIB Type 2-24"
+        },
+        {
+          "bit": 33,
+          "name": "PositioningSibType225",
+          "label": "Positioning SIB Type 2-25"
+        },
+        {
+          "bit": 34,
+          "name": "PositioningSibType41",
+          "label": "Positioning SIB Type 4-1"
+        },
+        {
+          "bit": 35,
+          "name": "PositioningSibType51",
+          "label": "Positioning SIB Type 5-1"
+        },
+        {
+          "bit": 36,
+          "name": "PositioningSibType19",
+          "label": "Positioning SIB Type 1-9"
+        },
+        {
+          "bit": 37,
+          "name": "PositioningSibType110",
+          "label": "Positioning SIB Type 1-10"
+        },
+        {
+          "bit": 38,
+          "name": "PositioningSibType217a",
+          "label": "Positioning SIB Type 2-17a"
+        },
+        {
+          "bit": 39,
+          "name": "PositioningSibType218a",
+          "label": "Positioning SIB Type 2-18a"
+        },
+        {
+          "bit": 40,
+          "name": "PositioningSibType220a",
+          "label": "Positioning SIB Type 2-20a"
+        },
+        {
+          "bit": 41,
+          "name": "PositioningSibType111",
+          "label": "Positioning SIB Type 1-11"
+        },
+        {
+          "bit": 42,
+          "name": "PositioningSibType112",
+          "label": "Positioning SIB Type 1-12"
+        },
+        {
+          "bit": 43,
+          "name": "PositioningSibType226",
+          "label": "Positioning SIB Type 2-26"
+        },
+        {
+          "bit": 44,
+          "name": "PositioningSibType227",
+          "label": "Positioning SIB Type 2-27"
+        }
+      ]
     }
   }
 }
