@@ -190,14 +190,37 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn(pathlib.Path("fastdiam/avps/ietf/common.hpp"), outputs)
         self.assertIn(pathlib.Path("fastdiam/avps/etsi/common.hpp"), outputs)
         self.assertEqual(set(generate.unused_avps(grammar)), {
-            "Session-Binding",
-            "Session-Server-Failover",
-            "Multi-Round-Time-Out",
-            "Supported-Applications",
-            "Trust-Relationship-Update",
+            "3GPP-PS-Data-Off-Status",
+            "AN-GW-Status",
+            "Access-Availability-Change-Reason",
+            "Access-Network-Charging-Identifier-Gx",
+            "Charging-Rule-Report",
+            "CoA-IP-Address",
+            "CoA-Information",
+            "Conditional-Policy-Information",
+            "Execution-Time",
+            "Fixed-User-Location-Info",
+            "IP-CAN-Session-Charging-Scope",
+            "MCData-ID",
             "MCPTT-ID",
             "MCVideo-ID",
-            "MCData-ID",
+            "Monitoring-Time",
+            "Multi-Round-Time-Out",
+            "PDN-Connection-ID",
+            "Physical-Access-ID",
+            "RAN-NAS-Release-Cause",
+            "Removal-Of-Access",
+            "Routing-Filter",
+            "Routing-Rule-Definition",
+            "Routing-Rule-Remove",
+            "Session-Binding",
+            "Session-Linking-Indicator",
+            "Session-Server-Failover",
+            "Supported-Applications",
+            "TFT-Filter",
+            "TFT-Packet-Filter-Information",
+            "Trust-Relationship-Update",
+            "UE-Status",
         })
         messages = [
             path
@@ -357,8 +380,8 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 66)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 233)
+        self.assertEqual(len(flags), 69)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 243)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 

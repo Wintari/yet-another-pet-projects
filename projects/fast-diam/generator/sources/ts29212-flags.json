@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "flags": {
+    "Credit-Management-Status": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.102",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "EndUserServiceDenied",
+          "label": "End User Service Denied"
+        },
+        {
+          "bit": 1,
+          "name": "CreditControlNotApplicable",
+          "label": "Credit Control Not Applicable"
+        },
+        {
+          "bit": 2,
+          "name": "AuthorizationRejected",
+          "label": "Authorization Rejected"
+        },
+        {
+          "bit": 3,
+          "name": "UserUnknown",
+          "label": "User Unknown"
+        },
+        {
+          "bit": 4,
+          "name": "RatingFailed",
+          "label": "Rating Failed"
+        },
+        {
+          "bit": 5,
+          "name": "NoGynSessionServiceAllowed",
+          "label": "No Gyn Session, service allowed"
+        },
+        {
+          "bit": 6,
+          "name": "NoGynSessionServiceNotAllowed",
+          "label": "No Gyn Session, service not allowed"
+        }
+      ]
+    },
+    "Monitoring-Flags": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.115",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ExcludeServiceDataFlowsFromUsageMonitoring",
+          "label": "Enable/disable excluding service data flow(s) from the usage monitoring for all traffic of the IP-CAN session"
+        }
+      ]
+    },
+    "Presence-Reporting-Area-Node": {
+      "source": "3GPP TS 29.212 V19.1.0 §5.3.141",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Ocs",
+          "label": "OCS"
+        },
+        {
+          "bit": 1,
+          "name": "Pcrf",
+          "label": "PCRF"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.212 V19.1.0 own bitmask catalogs; all three Unsigned32 bitmask AVPs found in the text."
+  ]
+}

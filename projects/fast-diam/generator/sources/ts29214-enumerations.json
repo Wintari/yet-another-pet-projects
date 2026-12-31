@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "enums": {
+    "Required-Access-Info": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.34",
+      "open": true,
+      "members": []
+    },
+    "Flow-Status": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.11",
+      "open": true,
+      "members": []
+    },
+    "AF-Signalling-Protocol": {
+      "source": "3GPP TS 29.214 V19.3.0 §5.3.26",
+      "open": true,
+      "members": []
+    }
+  },
+  "notes": []
+}

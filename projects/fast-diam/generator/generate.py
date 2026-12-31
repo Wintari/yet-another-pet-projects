@@ -677,6 +677,8 @@ def _source_slug(source: str, where: str) -> str:
         return "rfc5580"
     if source.startswith("RFC 4005 "):
         return "rfc4005"
+    if source.startswith("RFC 8506 "):
+        return "rfc8506"
     if source.startswith("RFC 4072 "):
         return "rfc4072"
     if source.startswith("RFC 6942 "):
