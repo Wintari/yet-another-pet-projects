@@ -1130,6 +1130,51 @@
           "label": "Positioning SIB Type 2-27"
         }
       ]
+    },
+    "Reporting-Trigger": {
+      "source": "3GPP TS 32.422 V19.7.0 §5.10.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Periodical",
+          "label": "Periodical"
+        },
+        {
+          "bit": 1,
+          "name": "EventA2ForLteAndNr",
+          "label": "Event A2 for LTE and NR"
+        },
+        {
+          "bit": 2,
+          "name": "Event1fForUmts",
+          "label": "Event 1f for UMTS"
+        },
+        {
+          "bit": 3,
+          "name": "Event1iForUmts128McpsTdd",
+          "label": "Event 1i for UMTS 1.28 Mcps TDD"
+        },
+        {
+          "bit": 4,
+          "name": "A2EventTriggeredPeriodicForLteAndNr",
+          "label": "A2 event triggered periodic for LTE and NR"
+        },
+        {
+          "bit": 5,
+          "name": "AllConfiguredRrmEventTriggersForLteAndNr",
+          "label": "All configured RRM event triggers for LTE and NR"
+        },
+        {
+          "bit": 6,
+          "name": "AllConfiguredRrmEventTriggersForUmts",
+          "label": "All configured RRM event triggers for UMTS"
+        },
+        {
+          "bit": 7,
+          "name": "Reserved",
+          "label": "Reserved"
+        }
+      ]
     }
   }
 }
