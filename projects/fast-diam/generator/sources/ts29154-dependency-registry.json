@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "External dependencies for TS 29.154",
+  "title": "TS 29.154 external AVP codes",
+  "version": "2026-12-31",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 18,
+      "name": "3GPP-SGSN-MCC-MNC",
+      "dataType": "UTF8String",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 22,
+      "name": "3GPP-User-Location-Info",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 23,
+      "name": "3GPP-MS-TimeZone",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 412,
+      "name": "CC-Input-Octets",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 4006 §8.24"
+    },
+    {
+      "code": 414,
+      "name": "CC-Output-Octets",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 4006 §8.25"
+    },
+    {
+      "code": 421,
+      "name": "CC-Total-Octets",
+      "dataType": "Unsigned64",
+      "vendor": 0,
+      "source": "RFC 4006 §8.23"
+    },
+    {
+      "code": 432,
+      "name": "Rating-Group",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 4006 §8.29"
+    }
+  ]
+}

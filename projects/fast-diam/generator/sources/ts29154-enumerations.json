@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "enums": {
+    "Transfer-Request-Type": {
+      "source": "3GPP TS 29.154 V19.0.0 §5.3.4",
+      "members": [
+        {
+          "name": "TransferPolicyRequest",
+          "value": 0,
+          "label": "TRANSFER_POLICY_REQUEST"
+        },
+        {
+          "name": "TransferPolicyNotification",
+          "value": 1,
+          "label": "TRANSFER_POLICY_NOTIFICATION"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.154 V19.0.0 §5.3.4 Transfer-Request-Type."
+  ]
+}
