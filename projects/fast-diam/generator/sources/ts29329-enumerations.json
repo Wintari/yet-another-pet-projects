@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "Data-Reference": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.4",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.4",
       "members": [
         {
           "name": "RepositoryData",
@@ -133,11 +133,16 @@
           "name": "Ue5gSrvccCapability",
           "value": 35,
           "label": "UE-5G-SRVCC-Capability"
+        },
+        {
+          "name": "AsRegistrationInfo",
+          "value": 36,
+          "label": "ASRegistrationInfo"
         }
       ]
     },
     "Subs-Req-Type": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.6",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.6",
       "members": [
         {
           "name": "Subscribe",
@@ -152,7 +157,7 @@
       ]
     },
     "Requested-Domain": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.7",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.7",
       "members": [
         {
           "name": "CsDomain",
@@ -167,7 +172,7 @@
       ]
     },
     "Current-Location": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.8",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.8",
       "members": [
         {
           "name": "DoNotNeedInitiateActiveLocationRetrieval",
@@ -182,7 +187,7 @@
       ]
     },
     "Identity-Set": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.10",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.10",
       "members": [
         {
           "name": "AllIdentities",
@@ -207,7 +212,7 @@
       ]
     },
     "Send-Data-Indication": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.17",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.17",
       "members": [
         {
           "name": "UserDataNotRequested",
@@ -222,7 +227,7 @@
       ]
     },
     "One-Time-Notification": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.22",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.22",
       "members": [
         {
           "name": "OneTimeNotificationRequested",
@@ -232,7 +237,7 @@
       ]
     },
     "Serving-Node-Indication": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.23",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.23",
       "members": [
         {
           "name": "OnlyServingNodesRequired",
@@ -242,7 +247,7 @@
       ]
     },
     "Pre-paging-Supported": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.26",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.26",
       "members": [
         {
           "name": "PrepagingNotSupported",
@@ -257,7 +262,7 @@
       ]
     },
     "Local-Time-Zone-Indication": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.27",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.27",
       "members": [
         {
           "name": "OnlyLocalTimeZoneRequested",
