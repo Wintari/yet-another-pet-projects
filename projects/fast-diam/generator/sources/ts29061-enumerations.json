@@ -25,6 +25,121 @@
           "label": "HEARTBEAT"
         }
       ]
+    },
+    "MBMS-Service-Type": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.9",
+      "members": [
+        {
+          "name": "Multicast",
+          "value": 0,
+          "label": "MULTICAST"
+        },
+        {
+          "name": "Broadcast",
+          "value": 1,
+          "label": "BROADCAST"
+        }
+      ]
+    },
+    "MBMS-2G-3G-Indicator": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.10",
+      "members": [
+        {
+          "name": "TwoG",
+          "value": 0,
+          "label": "2G"
+        },
+        {
+          "name": "ThreeG",
+          "value": 1,
+          "label": "3G"
+        },
+        {
+          "name": "TwoGAndThreeG",
+          "value": 2,
+          "label": "2G-AND-3G"
+        }
+      ]
+    },
+    "MBMS-Counting-Information": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.17",
+      "members": [
+        {
+          "name": "CountingNotApplicable",
+          "value": 0,
+          "label": "COUNTING-NOT-APPLICABLE"
+        },
+        {
+          "name": "CountingApplicable",
+          "value": 1,
+          "label": "COUNTING-APPLICABLE"
+        }
+      ]
+    },
+    "MBMS-User-Data-Mode-Indication": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.18",
+      "members": [
+        {
+          "name": "Unicast",
+          "value": 0,
+          "label": "Unicast"
+        },
+        {
+          "name": "MulticastAndUnicast",
+          "value": 1,
+          "label": "Multicast and Unicast"
+        }
+      ]
+    },
+    "CN-IP-Multicast-Distribution": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.24",
+      "members": [
+        {
+          "name": "NoIpMulticast",
+          "value": 0,
+          "label": "NO-IP-MULTICAST"
+        },
+        {
+          "name": "IpMulticast",
+          "value": 1,
+          "label": "IP-MULTICAST"
+        }
+      ]
+    },
+    "MBMS-HC-Indicator": {
+      "source": "3GPP TS 29.061 V19.1.0 §17.7.25",
+      "members": [],
+      "open": true
+    },
+    "MBMS-Access-Indicator": {
+      "source": "3GPP TS 29.061 V19.1.0 §20.5a.1",
+      "members": [
+        {
+          "name": "Utran",
+          "value": 0,
+          "label": "UTRAN"
+        },
+        {
+          "name": "EUtran",
+          "value": 1,
+          "label": "E-UTRAN"
+        },
+        {
+          "name": "UtranAndEUtran",
+          "value": 2,
+          "label": "UTRAN-AND-E-UTRAN"
+        }
+      ]
+    },
+    "MBMS-GW-UDP-Port-Indicator": {
+      "source": "3GPP TS 29.061 V19.1.0 §20.5a.6",
+      "members": [
+        {
+          "name": "UdpPortRequired",
+          "value": 1,
+          "label": "UDP-PORT-REQUIRED"
+        }
+      ]
     }
   },
   "notes": [

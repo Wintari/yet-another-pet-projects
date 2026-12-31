@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "Dependencies for TS 29.061 Gmb/SGmb",
+  "title": "TS 29.061 dependency AVP codes",
+  "version": "2026-12-31",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 1,
+      "name": "3GPP-IMSI",
+      "dataType": "UTF8String",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 6,
+      "name": "3GPP-SGSN-Address",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 15,
+      "name": "3GPP-SGSN-IPv6-Address",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 20,
+      "name": "3GPP-IMEISV",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 21,
+      "name": "3GPP-RAT-Type",
+      "dataType": "OctetString",
+      "vendor": 10415,
+      "source": "3GPP TS 29.061 V19.1.0 §16.4.7"
+    },
+    {
+      "code": 30,
+      "name": "Called-Station-Id",
+      "dataType": "UTF8String",
+      "vendor": 0,
+      "source": "RFC 4005 §4.5"
+    }
+  ]
+}

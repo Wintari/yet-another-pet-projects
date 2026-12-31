@@ -3013,13 +3013,13 @@
     {
       "code": 911,
       "name": "MBMS-Time-To-Data-Transfer",
-      "dataType": "Unsigned32",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
       "code": 912,
-      "name": "MBMS-Session-Identity-Repetition-Number",
-      "dataType": "Unsigned32",
+      "name": "MBMS-Session-Repetition-Number",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -3043,25 +3043,25 @@
     {
       "code": 916,
       "name": "MBMS-GGSN-Address",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
       "code": 917,
       "name": "MBMS-GGSN-IPv6-Address",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
       "code": 918,
       "name": "MBMS-BMSC-SSM-IP-Address",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
       "code": 919,
       "name": "MBMS-BMSC-SSM-IPv6-Address",
-      "dataType": "UTF8String",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
@@ -3092,13 +3092,19 @@
       "code": 924,
       "name": "MBMS-GW-SSM-IP-Address",
       "dataType": "OctetString",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "SGmb-MBMS-GW-SSM-IP-Address"
+      ]
     },
     {
       "code": 925,
       "name": "MBMS-GW-SSM-IPv6-Address",
       "dataType": "OctetString",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "SGmb-MBMS-GW-SSM-IPv6-Address"
+      ]
     },
     {
       "code": 926,

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "flags": {
+    "MBMS-Flags": {
+      "source": "3GPP TS 29.061 V19.1.0 §20.5a.9",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Msri",
+          "label": "MSRI"
+        },
+        {
+          "bit": 1,
+          "name": "Lmbcri",
+          "label": "LMBCRI"
+        }
+      ]
+    },
+    "Diagnostic-Info": {
+      "source": "3GPP TS 29.061 V19.1.0 §20.5a.11",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Upfail",
+          "label": "User Plane Failure"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.061 V19.1.0 SGmb Tables 20.5a.9.1 and 20.5a.11.1."
+  ]
+}
