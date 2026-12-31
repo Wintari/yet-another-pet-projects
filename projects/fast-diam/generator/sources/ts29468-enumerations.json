@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "enums": {
+    "MB2U-Security": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.19",
+      "members": [
+        {
+          "name": "NoSecurity",
+          "value": 0,
+          "label": "No security"
+        },
+        {
+          "name": "Security",
+          "value": 1,
+          "label": "Security"
+        }
+      ]
+    },
+    "MBMS-Bearer-Event-Diagnostic-Info": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.35",
+      "members": [
+        {
+          "name": "TmgiExpiry",
+          "value": 0,
+          "label": "TMGI-Expiry"
+        },
+        {
+          "name": "MbmsGwNotEstablishment",
+          "value": 1,
+          "label": "MBMS-GW-Not-Establishment"
+        },
+        {
+          "name": "SgmbTransientPathFailure",
+          "value": 2,
+          "label": "SGmb-Transient-Path-Failure"
+        },
+        {
+          "name": "SgmbNonTransientPathFailure",
+          "value": 3,
+          "label": "SGmb-Non-Transient-Path-Failure"
+        },
+        {
+          "name": "MbmsGwUserPlaneFailure",
+          "value": 4,
+          "label": "MBMS-GW-User-Plane-Failure"
+        },
+        {
+          "name": "MbmsGwPermanentError",
+          "value": 5,
+          "label": "MBMS-GW-Permanent-Error"
+        },
+        {
+          "name": "MbmsGwTransientError",
+          "value": 6,
+          "label": "MBMS-GW-Transient-Error"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.468 V19.0.0 §6.4.19 and §6.4.35."
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "flags": {
+    "MBMS-Bearer-Event": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "BearerTerminated",
+          "label": "Bearer Terminated"
+        },
+        {
+          "bit": 1,
+          "name": "BearerActivated",
+          "label": "Bearer Activated"
+        },
+        {
+          "bit": 2,
+          "name": "UserplaneEvent",
+          "label": "Userplane Event"
+        },
+        {
+          "bit": 3,
+          "name": "BearerActivationFailure",
+          "label": "Bearer Activation Failure"
+        }
+      ]
+    },
+    "MBMS-Bearer-Result": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.8",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Success",
+          "label": "Success"
+        },
+        {
+          "bit": 1,
+          "name": "AuthorizationRejected",
+          "label": "Authorization rejected"
+        },
+        {
+          "bit": 2,
+          "name": "ResourcesExceeded",
+          "label": "Resources exceeded"
+        },
+        {
+          "bit": 3,
+          "name": "UnknownTmgi",
+          "label": "Unknown TMGI"
+        },
+        {
+          "bit": 4,
+          "name": "TmgiNotInUse",
+          "label": "TMGI not in use"
+        },
+        {
+          "bit": 5,
+          "name": "OverlappingMbmsServiceArea",
+          "label": "Overlapping MBMSServiceArea"
+        },
+        {
+          "bit": 6,
+          "name": "UnknownFlowIdentifier",
+          "label": "Unknown Flow Identifier"
+        },
+        {
+          "bit": 7,
+          "name": "QosAuthorizationRejected",
+          "label": "QoS Authorization Rejected"
+        },
+        {
+          "bit": 8,
+          "name": "UnknownMbmsServiceArea",
+          "label": "Unknown MBMSServiceArea"
+        },
+        {
+          "bit": 9,
+          "name": "MbmsServiceAreaAuthorizationRejected",
+          "label": "MBMSServiceArea Authorization Rejected"
+        },
+        {
+          "bit": 10,
+          "name": "MbmsStartTime",
+          "label": "MBMSStartTime"
+        },
+        {
+          "bit": 11,
+          "name": "InvalidAvpCombination",
+          "label": "Invalid AVP combination"
+        },
+        {
+          "bit": 12,
+          "name": "SystemError",
+          "label": "System error"
+        },
+        {
+          "bit": 13,
+          "name": "ActivationOngoing",
+          "label": "Activation ongoing"
+        }
+      ]
+    },
+    "TMGI-Allocation-Result": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.13",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Success",
+          "label": "Success"
+        },
+        {
+          "bit": 1,
+          "name": "AuthorizationRejected",
+          "label": "Authorization rejected"
+        },
+        {
+          "bit": 2,
+          "name": "ResourcesExceeded",
+          "label": "Resources exceeded"
+        },
+        {
+          "bit": 3,
+          "name": "UnknownTmgi",
+          "label": "Unknown TMGI"
+        },
+        {
+          "bit": 4,
+          "name": "TooManyTmgisRequested",
+          "label": "Too many TMGIs requested"
+        },
+        {
+          "bit": 5,
+          "name": "SystemError",
+          "label": "System error"
+        }
+      ]
+    },
+    "TMGI-Deallocation-Result": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.16",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Success",
+          "label": "Success"
+        },
+        {
+          "bit": 1,
+          "name": "AuthorizationRejected",
+          "label": "Authorization rejected"
+        },
+        {
+          "bit": 2,
+          "name": "UnknownTmgi",
+          "label": "Unknown TMGI"
+        },
+        {
+          "bit": 3,
+          "name": "SystemError",
+          "label": "System error"
+        }
+      ]
+    },
+    "ROHC-Result": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.32",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Success",
+          "label": "Success"
+        },
+        {
+          "bit": 1,
+          "name": "Trying",
+          "label": "Trying"
+        },
+        {
+          "bit": 2,
+          "name": "AuthorizationRejected",
+          "label": "Authorization rejected"
+        },
+        {
+          "bit": 3,
+          "name": "ResourcesExceeded",
+          "label": "Resources exceeded"
+        },
+        {
+          "bit": 4,
+          "name": "UnknownProfile",
+          "label": "Unknown Profile"
+        },
+        {
+          "bit": 5,
+          "name": "SystemError",
+          "label": "System error"
+        },
+        {
+          "bit": 6,
+          "name": "NoTraffic",
+          "label": "No Traffic"
+        }
+      ]
+    },
+    "FEC-Result": {
+      "source": "3GPP TS 29.468 V19.0.0 §6.4.33",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "Success",
+          "label": "Success"
+        },
+        {
+          "bit": 1,
+          "name": "Trying",
+          "label": "Trying"
+        },
+        {
+          "bit": 2,
+          "name": "AuthorizationRejected",
+          "label": "Authorization rejected"
+        },
+        {
+          "bit": 3,
+          "name": "ResourcesExceeded",
+          "label": "Resources exceeded"
+        },
+        {
+          "bit": 4,
+          "name": "UnknownConfiguration",
+          "label": "Unknown Configuration"
+        },
+        {
+          "bit": 5,
+          "name": "InvalidSdp",
+          "label": "Invalid SDP"
+        },
+        {
+          "bit": 6,
+          "name": "SystemError",
+          "label": "System error"
+        },
+        {
+          "bit": 7,
+          "name": "NoTraffic",
+          "label": "No Traffic"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.468 V19.0.0 Table 6.4.4-1, 6.4.8-1, 6.4.13-1, 6.4.16-1, 6.4.32-1, 6.4.33-1."
+  ]
+}

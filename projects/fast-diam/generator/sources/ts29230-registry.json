@@ -2971,7 +2971,7 @@
     {
       "code": 904,
       "name": "MBMS-Session-Duration",
-      "dataType": "Unsigned32",
+      "dataType": "OctetString",
       "vendor": 10415
     },
     {
