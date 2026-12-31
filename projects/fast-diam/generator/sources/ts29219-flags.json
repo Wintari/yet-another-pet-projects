@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "flags": {
+    "SN-Request-Type": {
+      "source": "3GPP TS 29.219 V19.0.0 §5.3.7",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NormalRequest",
+          "label": "Normal Request"
+        },
+        {
+          "bit": 1,
+          "name": "AbortSessionRequest",
+          "label": "Abort Session Request"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.219 V19.0.0 Sy bitmask catalog."
+  ]
+}

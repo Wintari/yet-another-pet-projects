@@ -7711,7 +7711,7 @@
     {
       "code": 2901,
       "name": "Policy-Counter-Identifier",
-      "dataType": "Grouped",
+      "dataType": "UTF8String",
       "vendor": 10415
     },
     {
