@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "flags": {
+    "Event-Configuration-State": {
+      "source": "3GPP TS 29.154 V19.0.0 §A.6.3.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "FinalReport",
+          "label": "Final report"
+        }
+      ]
+    },
+    "Event-Reporting-Results": {
+      "source": "3GPP TS 29.154 V19.0.0 §A.6.3.6",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "FinalReport",
+          "label": "Final report"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.154 V19.0.0 Table A.6.3.4-1 and A.6.3.6-1: bit 0 Final report."
+  ]
+}
