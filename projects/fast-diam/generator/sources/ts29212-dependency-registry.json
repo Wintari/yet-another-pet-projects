@@ -142,6 +142,12 @@
       "name": "TWAN-Identifier",
       "dataType": "OctetString",
       "vendor": 10415
+    },
+    {
+      "code": 12,
+      "name": "3GPP-Selection-Mode",
+      "dataType": "UTF8String",
+      "vendor": 10415
     }
   ]
 }

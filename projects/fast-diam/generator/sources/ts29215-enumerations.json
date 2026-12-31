@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "enums": {
+    "Subsession-Operation": {
+      "source": "3GPP TS 29.215 V19.0.0 §5.3.4",
+      "members": [
+        {
+          "name": "Termination",
+          "value": 0,
+          "label": "TERMINATION"
+        },
+        {
+          "name": "Establishment",
+          "value": 1,
+          "label": "ESTABLISHMENT"
+        },
+        {
+          "name": "Modification",
+          "value": 2,
+          "label": "MODIFICATION"
+        }
+      ]
+    },
+    "Multiple-BBERF-Action": {
+      "source": "3GPP TS 29.215 V19.0.0 §5.3.6",
+      "members": [
+        {
+          "name": "Establishment",
+          "value": 0,
+          "label": "ESTABLISHMENT"
+        },
+        {
+          "name": "Termination",
+          "value": 1,
+          "label": "TERMINATION"
+        }
+      ]
+    },
+    "DRA-Deployment": {
+      "source": "3GPP TS 29.215 V19.0.0 §5.3.7",
+      "members": [
+        {
+          "name": "DraDeployed",
+          "value": 0,
+          "label": "DRA_Deployed"
+        }
+      ]
+    },
+    "DRA-Binding": {
+      "source": "3GPP TS 29.215 V19.0.0 §5.3.8",
+      "members": [
+        {
+          "name": "DraBindingDeletion",
+          "value": 0,
+          "label": "DRA_BINDING_DELETION"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.215 V19.0.0 S9/S9a own enum catalogs."
+  ]
+}
