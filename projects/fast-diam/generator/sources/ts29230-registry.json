@@ -6715,13 +6715,13 @@
     {
       "code": 2311,
       "name": "AoC-Service",
-      "dataType": "Enumerated",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
       "code": 2312,
       "name": "AoC-Service-Obligatory-Type",
-      "dataType": "Grouped",
+      "dataType": "Enumerated",
       "vendor": 10415
     },
     {
@@ -8784,8 +8784,8 @@
     },
     {
       "code": 3416,
-      "name": "ISUP-Release-Cause",
-      "dataType": "Unsigned32",
+      "name": "ISUP-Cause",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
@@ -10522,7 +10522,7 @@
     {
       "code": 4401,
       "name": "Access-Network-Info-Change",
-      "dataType": "Enumerated",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {

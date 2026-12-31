@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "Dependencies for TS 32.299 Rf/Ro",
+  "title": "TS 32.299 dependency AVP codes",
+  "version": "2026-12-31",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 363,
+      "name": "Accounting-Input-Octets",
+      "dataType": "Unsigned64",
+      "vendor": 0
+    },
+    {
+      "code": 364,
+      "name": "Accounting-Output-Octets",
+      "dataType": "Unsigned64",
+      "vendor": 0
+    },
+    {
+      "code": 411,
+      "name": "CC-Correlation-Id",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 413,
+      "name": "CC-Money",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 417,
+      "name": "CC-Service-Specific-Units",
+      "dataType": "Unsigned64",
+      "vendor": 0
+    },
+    {
+      "code": 418,
+      "name": "CC-Session-Failover",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 419,
+      "name": "CC-Sub-Session-Id",
+      "dataType": "Unsigned64",
+      "vendor": 0
+    },
+    {
+      "code": 420,
+      "name": "CC-Time",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 454,
+      "name": "CC-Unit-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 422,
+      "name": "Check-Balance-Result",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 423,
+      "name": "Cost-Information",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 424,
+      "name": "Cost-Unit",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 426,
+      "name": "Credit-Control",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 427,
+      "name": "Credit-Control-Failure-Handling",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 425,
+      "name": "Currency-Code",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 428,
+      "name": "Direct-Debiting-Failure-Handling",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 429,
+      "name": "Exponent",
+      "dataType": "Integer32",
+      "vendor": 0
+    },
+    {
+      "code": 11,
+      "name": "Filter-Id",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 453,
+      "name": "G-S-U-Pool-Identifier",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 457,
+      "name": "G-S-U-Pool-Reference",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 456,
+      "name": "Multiple-Services-Credit-Control",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 455,
+      "name": "Multiple-Services-Indicator",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 434,
+      "name": "Redirect-Server",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 436,
+      "name": "Requested-Action",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 437,
+      "name": "Requested-Service-Unit",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 438,
+      "name": "Restriction-Filter-Rule",
+      "dataType": "IPFilterRule",
+      "vendor": 0
+    },
+    {
+      "code": 461,
+      "name": "Service-Context-Id",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 440,
+      "name": "Service-Parameter-Info",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 441,
+      "name": "Service-Parameter-Type",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 442,
+      "name": "Service-Parameter-Value",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 452,
+      "name": "Tariff-Change-Usage",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 451,
+      "name": "Tariff-Time-Change",
+      "dataType": "Time",
+      "vendor": 0
+    },
+    {
+      "code": 445,
+      "name": "Unit-Value",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 459,
+      "name": "User-Equipment-Info-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 460,
+      "name": "User-Equipment-Info-Value",
+      "dataType": "OctetString",
+      "vendor": 0
+    },
+    {
+      "code": 447,
+      "name": "Value-Digits",
+      "dataType": "Integer64",
+      "vendor": 0
+    },
+    {
+      "code": 2,
+      "name": "3GPP-Charging-Id",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 9,
+      "name": "3GPP-GGSN-MCC-MNC",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 1,
+      "name": "3GPP-IMSI",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 8,
+      "name": "3GPP-IMSI-MCC-MNC",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 10,
+      "name": "3GPP-NSAPI",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 3,
+      "name": "3GPP-PDP-Type",
+      "dataType": "Enumerated",
+      "vendor": 10415
+    },
+    {
+      "code": 11,
+      "name": "3GPP-Session-Stop-Indicator",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 1325,
+      "name": "Nr-Cgi",
+      "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 1324,
+      "name": "PSCell-Info",
+      "dataType": "Grouped",
+      "vendor": 10415
+    }
+  ]
+}
