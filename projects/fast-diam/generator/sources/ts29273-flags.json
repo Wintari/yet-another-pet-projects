@@ -145,6 +145,36 @@
           "label": "WLAN-Location-Info-Request"
         }
       ]
+    },
+    "High-Priority-Access-Info": {
+      "source": "3GPP TS 29.273 V19.2.0 §5.2.3.36",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "HpaConfigured",
+          "label": "HPA_Configured"
+        }
+      ]
+    },
+    "Emergency-Services": {
+      "source": "3GPP TS 29.273 V19.2.0 §7.2.3.4",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "EmergencyIndication",
+          "label": "Emergency-Indication"
+        }
+      ]
+    },
+    "AAA-Failure-Indication": {
+      "source": "3GPP TS 29.273 V19.2.0 §8.2.3.21",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "AaaFailure",
+          "label": "AAA Failure"
+        }
+      ]
     }
   }
 }

@@ -2,7 +2,7 @@
   "schema": 1,
   "enums": {
     "Auth-Session-State": {
-      "source": "IETF RFC 6733 \u0412\u00a78.11",
+      "source": "IETF RFC 6733 В§8.11",
       "members": [
         {
           "name": "StateMaintained",
@@ -17,7 +17,7 @@
       ]
     },
     "Disconnect-Cause": {
-      "source": "IETF RFC 6733 \u0412\u00a75.4.3",
+      "source": "IETF RFC 6733 В§5.4.3",
       "members": [
         {
           "name": "Rebooting",
@@ -37,7 +37,7 @@
       ]
     },
     "Redirect-Host-Usage": {
-      "source": "IETF RFC 6733 \u0412\u00a76.13",
+      "source": "IETF RFC 6733 В§6.13",
       "members": [
         {
           "name": "DontCache",
@@ -77,7 +77,7 @@
       ]
     },
     "Auth-Request-Type": {
-      "source": "IETF RFC 6733 \u0412\u00a78.7",
+      "source": "IETF RFC 6733 В§8.7",
       "members": [
         {
           "name": "AuthenticateOnly",
@@ -97,7 +97,7 @@
       ]
     },
     "Re-Auth-Request-Type": {
-      "source": "IETF RFC 6733 \u0412\u00a78.12",
+      "source": "IETF RFC 6733 В§8.12",
       "members": [
         {
           "name": "AuthorizeOnly",
@@ -112,7 +112,7 @@
       ]
     },
     "Termination-Cause": {
-      "source": "IETF RFC 6733 \u0412\u00a78.15",
+      "source": "IETF RFC 6733 В§8.15",
       "members": [
         {
           "name": "DiameterLogout",
@@ -157,7 +157,7 @@
       ]
     },
     "Session-Server-Failover": {
-      "source": "IETF RFC 6733 \u0412\u00a78.18",
+      "source": "IETF RFC 6733 В§8.18",
       "members": [
         {
           "name": "RefuseService",
@@ -182,7 +182,7 @@
       ]
     },
     "Accounting-Record-Type": {
-      "source": "IETF RFC 6733 \u0412\u00a79.8.1",
+      "source": "IETF RFC 6733 В§9.8.1",
       "members": [
         {
           "name": "EventRecord",
@@ -207,7 +207,7 @@
       ]
     },
     "Accounting-Realtime-Required": {
-      "source": "IETF RFC 6733 \u0412\u00a79.8.7",
+      "source": "IETF RFC 6733 В§9.8.7",
       "members": [
         {
           "name": "DeliverAndGrant",
@@ -223,6 +223,936 @@
           "name": "GrantAndLose",
           "value": 3,
           "label": "GRANT_AND_LOSE"
+        }
+      ]
+    },
+    "Result-Code": {
+      "source": "IETF RFC 6733 §7.1",
+      "members": [
+        {
+          "name": "DiameterMultiRoundAuth",
+          "value": 1001,
+          "label": "DIAMETER_MULTI_ROUND_AUTH"
+        },
+        {
+          "name": "DiameterSuccess",
+          "value": 2001,
+          "label": "DIAMETER_SUCCESS"
+        },
+        {
+          "name": "DiameterLimitedSuccess",
+          "value": 2002,
+          "label": "DIAMETER_LIMITED_SUCCESS"
+        },
+        {
+          "name": "DiameterCommandUnsupported",
+          "value": 3001,
+          "label": "DIAMETER_COMMAND_UNSUPPORTED"
+        },
+        {
+          "name": "DiameterUnableToDeliver",
+          "value": 3002,
+          "label": "DIAMETER_UNABLE_TO_DELIVER"
+        },
+        {
+          "name": "DiameterRealmNotServed",
+          "value": 3003,
+          "label": "DIAMETER_REALM_NOT_SERVED"
+        },
+        {
+          "name": "DiameterTooBusy",
+          "value": 3004,
+          "label": "DIAMETER_TOO_BUSY"
+        },
+        {
+          "name": "DiameterLoopDetected",
+          "value": 3005,
+          "label": "DIAMETER_LOOP_DETECTED"
+        },
+        {
+          "name": "DiameterRedirectIndication",
+          "value": 3006,
+          "label": "DIAMETER_REDIRECT_INDICATION"
+        },
+        {
+          "name": "DiameterApplicationUnsupported",
+          "value": 3007,
+          "label": "DIAMETER_APPLICATION_UNSUPPORTED"
+        },
+        {
+          "name": "DiameterInvalidHdrBits",
+          "value": 3008,
+          "label": "DIAMETER_INVALID_HDR_BITS"
+        },
+        {
+          "name": "DiameterInvalidAvpBits",
+          "value": 3009,
+          "label": "DIAMETER_INVALID_AVP_BITS"
+        },
+        {
+          "name": "DiameterUnknownPeer",
+          "value": 3010,
+          "label": "DIAMETER_UNKNOWN_PEER"
+        },
+        {
+          "name": "DiameterAuthenticationRejected",
+          "value": 4001,
+          "label": "DIAMETER_AUTHENTICATION_REJECTED"
+        },
+        {
+          "name": "DiameterOutOfSpace",
+          "value": 4002,
+          "label": "DIAMETER_OUT_OF_SPACE"
+        },
+        {
+          "name": "ElectionLost",
+          "value": 4003,
+          "label": "ELECTION_LOST"
+        },
+        {
+          "name": "DiameterAvpUnsupported",
+          "value": 5001,
+          "label": "DIAMETER_AVP_UNSUPPORTED"
+        },
+        {
+          "name": "DiameterUnknownSessionId",
+          "value": 5002,
+          "label": "DIAMETER_UNKNOWN_SESSION_ID"
+        },
+        {
+          "name": "DiameterAuthorizationRejected",
+          "value": 5003,
+          "label": "DIAMETER_AUTHORIZATION_REJECTED"
+        },
+        {
+          "name": "DiameterInvalidAvpValue",
+          "value": 5004,
+          "label": "DIAMETER_INVALID_AVP_VALUE"
+        },
+        {
+          "name": "DiameterMissingAvp",
+          "value": 5005,
+          "label": "DIAMETER_MISSING_AVP"
+        },
+        {
+          "name": "DiameterResourcesExceeded",
+          "value": 5006,
+          "label": "DIAMETER_RESOURCES_EXCEEDED"
+        },
+        {
+          "name": "DiameterContradictingAvps",
+          "value": 5007,
+          "label": "DIAMETER_CONTRADICTING_AVPS"
+        },
+        {
+          "name": "DiameterAvpNotAllowed",
+          "value": 5008,
+          "label": "DIAMETER_AVP_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterAvpOccursTooManyTimes",
+          "value": 5009,
+          "label": "DIAMETER_AVP_OCCURS_TOO_MANY_TIMES"
+        },
+        {
+          "name": "DiameterNoCommonApplication",
+          "value": 5010,
+          "label": "DIAMETER_NO_COMMON_APPLICATION"
+        },
+        {
+          "name": "DiameterUnsupportedVersion",
+          "value": 5011,
+          "label": "DIAMETER_UNSUPPORTED_VERSION"
+        },
+        {
+          "name": "DiameterUnableToComply",
+          "value": 5012,
+          "label": "DIAMETER_UNABLE_TO_COMPLY"
+        },
+        {
+          "name": "DiameterInvalidBitInHeader",
+          "value": 5013,
+          "label": "DIAMETER_INVALID_BIT_IN_HEADER"
+        },
+        {
+          "name": "DiameterInvalidAvpLength",
+          "value": 5014,
+          "label": "DIAMETER_INVALID_AVP_LENGTH"
+        },
+        {
+          "name": "DiameterInvalidMessageLength",
+          "value": 5015,
+          "label": "DIAMETER_INVALID_MESSAGE_LENGTH"
+        },
+        {
+          "name": "DiameterInvalidAvpBitCombo",
+          "value": 5016,
+          "label": "DIAMETER_INVALID_AVP_BIT_COMBO"
+        },
+        {
+          "name": "DiameterNoCommonSecurity",
+          "value": 5017,
+          "label": "DIAMETER_NO_COMMON_SECURITY"
+        }
+      ]
+    },
+    "Experimental-Result-Code": {
+      "source": "3GPP TS 29.230 V19.3.0 §8.1",
+      "members": [
+        {
+          "name": "DiameterFirstRegistration",
+          "value": 2001,
+          "label": "DIAMETER_FIRST_REGISTRATION"
+        },
+        {
+          "name": "DiameterSubsequentRegistration",
+          "value": 2002,
+          "label": "DIAMETER_SUBSEQUENT_REGISTRATION"
+        },
+        {
+          "name": "DiameterUnregisteredService",
+          "value": 2003,
+          "label": "DIAMETER_UNREGISTERED_SERVICE"
+        },
+        {
+          "name": "DiameterSuccessServerNameNotStored",
+          "value": 2004,
+          "label": "DIAMETER_SUCCESS_SERVER_NAME_NOT_STORED"
+        },
+        {
+          "name": "DiameterPdpContextDeletionIndication",
+          "value": 2021,
+          "label": "DIAMETER_PDP_CONTEXT_DELETION_INDICATION"
+        },
+        {
+          "name": "DiameterQosFlowDeletionIndication",
+          "value": 2421,
+          "label": "DIAMETER_QOS_FLOW_DELETION_INDICATION"
+        },
+        {
+          "name": "DiameterUserDataNotAvailable",
+          "value": 4100,
+          "label": "DIAMETER_USER_DATA_NOT_AVAILABLE"
+        },
+        {
+          "name": "DiameterPriorUpdateInProgress",
+          "value": 4101,
+          "label": "DIAMETER_PRIOR_UPDATE_IN_PROGRESS"
+        },
+        {
+          "name": "DiameterErrorOutOfResources",
+          "value": 4121,
+          "label": "DIAMETER_ERROR_OUT_OF_RESOURCES"
+        },
+        {
+          "name": "DiameterPccBearerEvent",
+          "value": 4141,
+          "label": "DIAMETER_PCC_BEARER_EVENT"
+        },
+        {
+          "name": "DiameterBearerEvent",
+          "value": 4142,
+          "label": "DIAMETER_BEARER_EVENT"
+        },
+        {
+          "name": "DiameterAnGwFailed",
+          "value": 4143,
+          "label": "DIAMETER_AN_GW_FAILED"
+        },
+        {
+          "name": "DiameterPendingTransaction",
+          "value": 4144,
+          "label": "DIAMETER_PENDING_TRANSACTION"
+        },
+        {
+          "name": "DiameterUeStatusSuspend",
+          "value": 4145,
+          "label": "DIAMETER_UE_STATUS_SUSPEND"
+        },
+        {
+          "name": "DiameterAuthenticationDataUnavailable",
+          "value": 4181,
+          "label": "DIAMETER_AUTHENTICATION_DATA_UNAVAILABLE"
+        },
+        {
+          "name": "DiameterErrorCamelSubscriptionPresent",
+          "value": 4182,
+          "label": "DIAMETER_ERROR_CAMEL_SUBSCRIPTION_PRESENT"
+        },
+        {
+          "name": "DiameterErrorAbsentUser",
+          "value": 4201,
+          "label": "DIAMETER_ERROR_ABSENT_USER"
+        },
+        {
+          "name": "DiameterErrorUnreachableUser",
+          "value": 4221,
+          "label": "DIAMETER_ERROR_UNREACHABLE_USER"
+        },
+        {
+          "name": "DiameterErrorSuspendedUser",
+          "value": 4222,
+          "label": "DIAMETER_ERROR_SUSPENDED_USER"
+        },
+        {
+          "name": "DiameterErrorDetachedUser",
+          "value": 4223,
+          "label": "DIAMETER_ERROR_DETACHED_USER"
+        },
+        {
+          "name": "DiameterErrorPositioningDenied",
+          "value": 4224,
+          "label": "DIAMETER_ERROR_POSITIONING_DENIED"
+        },
+        {
+          "name": "DiameterErrorPositioningFailed",
+          "value": 4225,
+          "label": "DIAMETER_ERROR_POSITIONING_FAILED"
+        },
+        {
+          "name": "DiameterErrorUnknownUnreachableLcsClient",
+          "value": 4226,
+          "label": "DIAMETER_ERROR_UNKNOWN_UNREACHABLE_LCS_CLIENT"
+        },
+        {
+          "name": "DiameterErrorNoAvailablePolicyCounters",
+          "value": 4241,
+          "label": "DIAMETER_ERROR_NO_AVAILABLE_POLICY_COUNTERS"
+        },
+        {
+          "name": "RequestedServiceTemporarilyNotAuthorized",
+          "value": 4261,
+          "label": "REQUESTED_SERVICE_TEMPORARILY_NOT_AUTHORIZED"
+        },
+        {
+          "name": "PcefFailure",
+          "value": 4262,
+          "label": "PCEF_FAILURE"
+        },
+        {
+          "name": "DiameterErrorUserUnknown",
+          "value": 5001,
+          "label": "DIAMETER_ERROR_USER_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorIdentitiesDontMatch",
+          "value": 5002,
+          "label": "DIAMETER_ERROR_IDENTITIES_DONT_MATCH"
+        },
+        {
+          "name": "DiameterErrorIdentityNotRegistered",
+          "value": 5003,
+          "label": "DIAMETER_ERROR_IDENTITY_NOT_REGISTERED"
+        },
+        {
+          "name": "DiameterErrorRoamingNotAllowed",
+          "value": 5004,
+          "label": "DIAMETER_ERROR_ROAMING_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorIdentityAlreadyRegistered",
+          "value": 5005,
+          "label": "DIAMETER_ERROR_IDENTITY_ALREADY_REGISTERED"
+        },
+        {
+          "name": "DiameterErrorAuthSchemeNotSupported",
+          "value": 5006,
+          "label": "DIAMETER_ERROR_AUTH_SCHEME_NOT_SUPPORTED"
+        },
+        {
+          "name": "DiameterErrorInAssignmentType",
+          "value": 5007,
+          "label": "DIAMETER_ERROR_IN_ASSIGNMENT_TYPE"
+        },
+        {
+          "name": "DiameterErrorTooMuchData",
+          "value": 5008,
+          "label": "DIAMETER_ERROR_TOO_MUCH_DATA"
+        },
+        {
+          "name": "DiameterErrorNotSupportedUserData",
+          "value": 5009,
+          "label": "DIAMETER_ERROR_NOT_SUPPORTED_USER_DATA"
+        },
+        {
+          "name": "DiameterErrorFeatureUnsupported",
+          "value": 5011,
+          "label": "DIAMETER_ERROR_FEATURE_UNSUPPORTED"
+        },
+        {
+          "name": "DiameterErrorServingNodeFeatureUnsupPorted",
+          "value": 5012,
+          "label": "DIAMETER_ERROR_SERVING_NODE_FEATURE_UNSUP_PORTED"
+        },
+        {
+          "name": "DiameterErrorUserNoWlanSubscription",
+          "value": 5041,
+          "label": "DIAMETER_ERROR_USER_NO_WLAN_SUBSCRIPTION"
+        },
+        {
+          "name": "DiameterErrorWApnUnusedByUser",
+          "value": 5042,
+          "label": "DIAMETER_ERROR_W-APN_UNUSED_BY_USER"
+        },
+        {
+          "name": "DiameterErrorNoAccessIndependentSubsCription",
+          "value": 5043,
+          "label": "DIAMETER_ERROR_NO_ACCESS_INDEPENDENT_SUBS_CRIPTION"
+        },
+        {
+          "name": "DiameterErrorUserNoWApnSubscription",
+          "value": 5044,
+          "label": "DIAMETER_ERROR_USER_NO_W-APN_SUBSCRIPTION"
+        },
+        {
+          "name": "DiameterErrorUnsuitableNetwork",
+          "value": 5045,
+          "label": "DIAMETER_ERROR_UNSUITABLE_NETWORK"
+        },
+        {
+          "name": "InvalidServiceInformation",
+          "value": 5061,
+          "label": "INVALID_SERVICE_INFORMATION"
+        },
+        {
+          "name": "FilterRestrictions",
+          "value": 5062,
+          "label": "FILTER_RESTRICTIONS"
+        },
+        {
+          "name": "RequestedServiceNotAuthorized",
+          "value": 5063,
+          "label": "REQUESTED_SERVICE_NOT_AUTHORIZED"
+        },
+        {
+          "name": "DuplicatedAfSession",
+          "value": 5064,
+          "label": "DUPLICATED_AF_SESSION"
+        },
+        {
+          "name": "IpCanSessionNotAvailable",
+          "value": 5065,
+          "label": "IP-CAN_SESSION_NOT_AVAILABLE"
+        },
+        {
+          "name": "UnauthorizedNonEmergencySession",
+          "value": 5066,
+          "label": "UNAUTHORIZED_NON_EMERGENCY_SESSION"
+        },
+        {
+          "name": "UnauthorizedSponsoredDataConnectivity",
+          "value": 5067,
+          "label": "UNAUTHORIZED_SPONSORED_DATA_CONNECTIVITY"
+        },
+        {
+          "name": "TemporaryNetworkFailure",
+          "value": 5068,
+          "label": "TEMPORARY_NETWORK_FAILURE"
+        },
+        {
+          "name": "DiameterErrorUserDataNotRecognized",
+          "value": 5100,
+          "label": "DIAMETER_ERROR_USER_DATA_NOT_RECOGNIZED"
+        },
+        {
+          "name": "DiameterErrorOperationNotAllowed",
+          "value": 5101,
+          "label": "DIAMETER_ERROR_OPERATION_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorUserDataCannotBeRead",
+          "value": 5102,
+          "label": "DIAMETER_ERROR_USER_DATA_CANNOT_BE_READ"
+        },
+        {
+          "name": "DiameterErrorUserDataCannotBeModifiEd",
+          "value": 5103,
+          "label": "DIAMETER_ERROR_USER_DATA_CANNOT_BE_MODIFI_ED"
+        },
+        {
+          "name": "DiameterErrorUserDataCannotBeNotifieD",
+          "value": 5104,
+          "label": "DIAMETER_ERROR_USER_DATA_CANNOT_BE_NOTIFIE_D"
+        },
+        {
+          "name": "DiameterErrorTransparentDataOutOfSync",
+          "value": 5105,
+          "label": "DIAMETER_ERROR_TRANSPARENT_DATA_OUT_OF_SYNC"
+        },
+        {
+          "name": "DiameterErrorSubsDataAbsent",
+          "value": 5106,
+          "label": "DIAMETER_ERROR_SUBS_DATA_ABSENT"
+        },
+        {
+          "name": "DiameterErrorNoSubscriptionToData",
+          "value": 5107,
+          "label": "DIAMETER_ERROR_NO_SUBSCRIPTION_TO_DATA"
+        },
+        {
+          "name": "DiameterErrorDsaiNotAvailable",
+          "value": 5108,
+          "label": "DIAMETER_ERROR_DSAI_NOT_AVAILABLE"
+        },
+        {
+          "name": "DiameterErrorStartIndication",
+          "value": 5120,
+          "label": "DIAMETER_ERROR_START_INDICATION"
+        },
+        {
+          "name": "DiameterErrorStopIndication",
+          "value": 5121,
+          "label": "DIAMETER_ERROR_STOP_INDICATION"
+        },
+        {
+          "name": "DiameterErrorUnknownMbmsBearerServiCe",
+          "value": 5122,
+          "label": "DIAMETER_ERROR_UNKNOWN_MBMS_BEARER_SERVI_CE"
+        },
+        {
+          "name": "DiameterErrorServiceArea",
+          "value": 5123,
+          "label": "DIAMETER_ERROR_SERVICE_AREA"
+        },
+        {
+          "name": "DiameterErrorInitialParameters",
+          "value": 5140,
+          "label": "DIAMETER_ERROR_INITIAL_PARAMETERS"
+        },
+        {
+          "name": "DiameterErrorTriggerEvent",
+          "value": 5141,
+          "label": "DIAMETER_ERROR_TRIGGER_EVENT"
+        },
+        {
+          "name": "DiameterPccRuleEvent",
+          "value": 5142,
+          "label": "DIAMETER_PCC_RULE_EVENT"
+        },
+        {
+          "name": "DiameterErrorBearerNotAuthorized",
+          "value": 5143,
+          "label": "DIAMETER_ERROR_BEARER_NOT_AUTHORIZED"
+        },
+        {
+          "name": "DiameterErrorTrafficMappingInfoRejectEd",
+          "value": 5144,
+          "label": "DIAMETER_ERROR_TRAFFIC_MAPPING_INFO_REJECT_ED"
+        },
+        {
+          "name": "DiameterQosRuleEvent",
+          "value": 5145,
+          "label": "DIAMETER_QOS_RULE_EVENT"
+        },
+        {
+          "name": "DiameterErrorConflictingRequest",
+          "value": 5147,
+          "label": "DIAMETER_ERROR_CONFLICTING_REQUEST"
+        },
+        {
+          "name": "DiameterAdcRuleEvent",
+          "value": 5148,
+          "label": "DIAMETER_ADC_RULE_EVENT"
+        },
+        {
+          "name": "DiameterErrorNbifomNotAuthorizedEtsiEtsiTs",
+          "value": 5149,
+          "label": "DIAMETER_ERROR_NBIFOM_NOT_AUTHORIZED_ETSI_ETSI_TS"
+        },
+        {
+          "name": "DiameterErrorImpiUnknown",
+          "value": 5401,
+          "label": "DIAMETER_ERROR_IMPI_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorNotAuthorized",
+          "value": 5402,
+          "label": "DIAMETER_ERROR_NOT_AUTHORIZED"
+        },
+        {
+          "name": "DiameterErrorTransactionIdentifierInvaliD",
+          "value": 5403,
+          "label": "DIAMETER_ERROR_TRANSACTION_IDENTIFIER_INVALI_D"
+        },
+        {
+          "name": "DiameterErrorUnknownEpsSubscription",
+          "value": 5420,
+          "label": "DIAMETER_ERROR_UNKNOWN_EPS_SUBSCRIPTION"
+        },
+        {
+          "name": "DiameterErrorRatNotAllowed",
+          "value": 5421,
+          "label": "DIAMETER_ERROR_RAT_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorEquipmentUnknown",
+          "value": 5422,
+          "label": "DIAMETER_ERROR_EQUIPMENT_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorUnknownServingNode",
+          "value": 5423,
+          "label": "DIAMETER_ERROR_UNKNOWN_SERVING_NODE"
+        },
+        {
+          "name": "DiameterErrorUserNoNon3gppSubscriptIon",
+          "value": 5450,
+          "label": "DIAMETER_ERROR_USER_NO_NON_3GPP_SUBSCRIPT_ION"
+        },
+        {
+          "name": "DiameterErrorUserNoApnSubscription",
+          "value": 5451,
+          "label": "DIAMETER_ERROR_USER_NO_APN_SUBSCRIPTION"
+        },
+        {
+          "name": "DiameterErrorRatTypeNotAllowed",
+          "value": 5452,
+          "label": "DIAMETER_ERROR_RAT_TYPE_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorLateOverlappingRequest",
+          "value": 5453,
+          "label": "DIAMETER_ERROR_LATE_OVERLAPPING_REQUEST"
+        },
+        {
+          "name": "DiameterErrorTimedOutRequest",
+          "value": 5454,
+          "label": "DIAMETER_ERROR_TIMED_OUT_REQUEST"
+        },
+        {
+          "name": "DiameterErrorTrustedNon3gppAccessNOtAllowed",
+          "value": 5455,
+          "label": "DIAMETER_ERROR_TRUSTED_NON_3GPP_ACCESS_N_OT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorUntrustedNon3gppAccess",
+          "value": 5456,
+          "label": "DIAMETER_ERROR_UNTRUSTED_NON_3GPP_ACCESS"
+        },
+        {
+          "name": "DiameterErrorSubsession",
+          "value": 5470,
+          "label": "DIAMETER_ERROR_SUBSESSION"
+        },
+        {
+          "name": "DiameterErrorOngoingSessionEstablishmEnt",
+          "value": 5471,
+          "label": "DIAMETER_ERROR_ONGOING_SESSION_ESTABLISHM_ENT"
+        },
+        {
+          "name": "DiameterErrorUnauthorizedRequestingNeTwork",
+          "value": 5490,
+          "label": "DIAMETER_ERROR_UNAUTHORIZED_REQUESTING_NE_TWORK"
+        },
+        {
+          "name": "DiameterErrorUnauthorizedRequestingEnTity",
+          "value": 5510,
+          "label": "DIAMETER_ERROR_UNAUTHORIZED_REQUESTING_EN_TITY"
+        },
+        {
+          "name": "DiameterErrorUnauthorizedService",
+          "value": 5511,
+          "label": "DIAMETER_ERROR_UNAUTHORIZED_SERVICE"
+        },
+        {
+          "name": "DiameterErrorRequestedRangeIsNotAllowed",
+          "value": 5512,
+          "label": "DIAMETER_ERROR_REQUESTED_RANGE_IS_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorConfigurationEventStoragENotSuccessful",
+          "value": 5513,
+          "label": "DIAMETER_ERROR_CONFIGURATION_EVENT_STORAG_E_NOT_SUCCESSFUL"
+        },
+        {
+          "name": "DiameterErrorConfigurationEventNonExiStant",
+          "value": 5514,
+          "label": "DIAMETER_ERROR_CONFIGURATION_EVENT_NON_EXI_STANT"
+        },
+        {
+          "name": "DiameterErrorScefReferenceIdUnknown",
+          "value": 5515,
+          "label": "DIAMETER_ERROR_SCEF_REFERENCE_ID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorUnauthorizedMtcProvider",
+          "value": 5516,
+          "label": "DIAMETER_ERROR_UNAUTHORIZED_MTC_PROVIDER"
+        },
+        {
+          "name": "DiameterErrorInvalidSmeAddress",
+          "value": 5530,
+          "label": "DIAMETER_ERROR_INVALID_SME_ADDRESS"
+        },
+        {
+          "name": "DiameterErrorScCongestion",
+          "value": 5531,
+          "label": "DIAMETER_ERROR_SC_CONGESTION"
+        },
+        {
+          "name": "DiameterErrorSmProtocol",
+          "value": 5532,
+          "label": "DIAMETER_ERROR_SM_PROTOCOL"
+        },
+        {
+          "name": "DiameterErrorTriggerReplaceFailure",
+          "value": 5533,
+          "label": "DIAMETER_ERROR_TRIGGER_REPLACE_FAILURE"
+        },
+        {
+          "name": "DiameterErrorTriggerRecallFailure",
+          "value": 5534,
+          "label": "DIAMETER_ERROR_TRIGGER_RECALL_FAILURE"
+        },
+        {
+          "name": "DiameterErrorOriginalMessageNotPendiNg",
+          "value": 5535,
+          "label": "DIAMETER_ERROR_ORIGINAL_MESSAGE_NOT_PENDI_NG"
+        },
+        {
+          "name": "DiameterErrorAbsentUser5550",
+          "value": 5550,
+          "label": "DIAMETER_ERROR_ABSENT_USER"
+        },
+        {
+          "name": "DiameterErrorUserBusyForMtSms",
+          "value": 5551,
+          "label": "DIAMETER_ERROR_USER_BUSY_FOR_MT_SMS"
+        },
+        {
+          "name": "DiameterErrorFacilityNotSupported",
+          "value": 5552,
+          "label": "DIAMETER_ERROR_FACILITY_NOT_SUPPORTED"
+        },
+        {
+          "name": "DiameterErrorIllegalUser",
+          "value": 5553,
+          "label": "DIAMETER_ERROR_ILLEGAL_USER"
+        },
+        {
+          "name": "DiameterErrorIllegalEquipment",
+          "value": 5554,
+          "label": "DIAMETER_ERROR_ILLEGAL_EQUIPMENT"
+        },
+        {
+          "name": "DiameterErrorSmDeliveryFailure",
+          "value": 5555,
+          "label": "DIAMETER_ERROR_SM_DELIVERY_FAILURE"
+        },
+        {
+          "name": "DiameterErrorServiceNotSubscribed",
+          "value": 5556,
+          "label": "DIAMETER_ERROR_SERVICE_NOT_SUBSCRIBED"
+        },
+        {
+          "name": "DiameterErrorServiceBarred",
+          "value": 5557,
+          "label": "DIAMETER_ERROR_SERVICE_BARRED"
+        },
+        {
+          "name": "DiameterErrorMwdListFull",
+          "value": 5558,
+          "label": "DIAMETER_ERROR_MWD_LIST_FULL"
+        },
+        {
+          "name": "DiameterErrorUnknownPolicyCounters",
+          "value": 5570,
+          "label": "DIAMETER_ERROR_UNKNOWN_POLICY_COUNTERS"
+        },
+        {
+          "name": "DiameterErrorOriginAluidUnknown",
+          "value": 5590,
+          "label": "DIAMETER_ERROR_ORIGIN_ALUID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorTargetAluidUnknown",
+          "value": 5591,
+          "label": "DIAMETER_ERROR_TARGET_ALUID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorPfidUnknown",
+          "value": 5592,
+          "label": "DIAMETER_ERROR_PFID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorAppRegisterRejectEtsiEtsiTs",
+          "value": 5593,
+          "label": "DIAMETER_ERROR_APP_REGISTER_REJECT_ETSI_ETSI_TS"
+        },
+        {
+          "name": "DiameterErrorProseMapRequestDisalloWed",
+          "value": 5594,
+          "label": "DIAMETER_ERROR_PROSE_MAP_REQUEST_DISALLO_WED"
+        },
+        {
+          "name": "DiameterErrorMapRequestReject",
+          "value": 5595,
+          "label": "DIAMETER_ERROR_MAP_REQUEST_REJECT"
+        },
+        {
+          "name": "DiameterErrorRequestingRpauidUnknown",
+          "value": 5596,
+          "label": "DIAMETER_ERROR_REQUESTING_RPAUID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorUnknownOrInvalidTargetSet",
+          "value": 5597,
+          "label": "DIAMETER_ERROR_UNKNOWN_OR_INVALID_TARGET__SET"
+        },
+        {
+          "name": "DiameterErrorMissingApplicationData",
+          "value": 5598,
+          "label": "DIAMETER_ERROR_MISSING_APPLICATION_DATA"
+        },
+        {
+          "name": "DiameterErrorAuthorizationReject",
+          "value": 5599,
+          "label": "DIAMETER_ERROR_AUTHORIZATION_REJECT"
+        },
+        {
+          "name": "DiameterErrorDiscoveryNotPermitted",
+          "value": 5600,
+          "label": "DIAMETER_ERROR_DISCOVERY_NOT_PERMITTED"
+        },
+        {
+          "name": "DiameterErrorTargetRpauidUnknown",
+          "value": 5601,
+          "label": "DIAMETER_ERROR_TARGET_RPAUID_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorInvalidApplicationData",
+          "value": 5602,
+          "label": "DIAMETER_ERROR_INVALID_APPLICATION_DATA"
+        },
+        {
+          "name": "DiameterErrorUnknownProseSubscriptio",
+          "value": 5610,
+          "label": "DIAMETER_ERROR_UNKNOWN_PROSE_SUBSCRIPTIO"
+        },
+        {
+          "name": "DiameterErrorProseNotAllowed",
+          "value": 5611,
+          "label": "DIAMETER_ERROR_PROSE_NOT_ALLOWED"
+        },
+        {
+          "name": "DiameterErrorUeLocationUnknown",
+          "value": 5612,
+          "label": "DIAMETER_ERROR_UE_LOCATION_UNKNOWN"
+        },
+        {
+          "name": "DiameterErrorNoAssociatedDiscoveryFilTer",
+          "value": 5630,
+          "label": "DIAMETER_ERROR_NO_ASSOCIATED_DISCOVERY_FIL_TER"
+        },
+        {
+          "name": "DiameterErrorAnnouncingUnauthorizedIn",
+          "value": 5631,
+          "label": "DIAMETER_ERROR_ANNOUNCING_UNAUTHORIZED_IN"
+        },
+        {
+          "name": "DiameterErrorInvalidApplicationCode",
+          "value": 5632,
+          "label": "DIAMETER_ERROR_INVALID_APPLICATION_CODE"
+        },
+        {
+          "name": "DiameterErrorProximityUnauthorized",
+          "value": 5633,
+          "label": "DIAMETER_ERROR_PROXIMITY_UNAUTHORIZED"
+        },
+        {
+          "name": "DiameterErrorProximityRejected",
+          "value": 5634,
+          "label": "DIAMETER_ERROR_PROXIMITY_REJECTED"
+        },
+        {
+          "name": "DiameterErrorNoProximityRequest",
+          "value": 5635,
+          "label": "DIAMETER_ERROR_NO_PROXIMITY_REQUEST"
+        },
+        {
+          "name": "DiameterErrorUnauthorizedServiceInThiSPlmn",
+          "value": 5636,
+          "label": "DIAMETER_ERROR_UNAUTHORIZED_SERVICE_IN_THI_S_PLMN"
+        },
+        {
+          "name": "DiameterErrorProximityCancelled",
+          "value": 5637,
+          "label": "DIAMETER_ERROR_PROXIMITY_CANCELLED"
+        },
+        {
+          "name": "DiameterErrorInvalidTargetPduid",
+          "value": 5638,
+          "label": "DIAMETER_ERROR_INVALID_TARGET_PDUID"
+        },
+        {
+          "name": "DiameterErrorInvalidTargetRpauid",
+          "value": 5639,
+          "label": "DIAMETER_ERROR_INVALID_TARGET_RPAUID"
+        },
+        {
+          "name": "DiameterErrorNoAssociatedRestrictedCOde",
+          "value": 5640,
+          "label": "DIAMETER_ERROR_NO_ASSOCIATED_RESTRICTED_C_ODE"
+        },
+        {
+          "name": "DiameterErrorInvalidDiscoveryType",
+          "value": 5641,
+          "label": "DIAMETER_ERROR_INVALID_DISCOVERY_TYPE"
+        },
+        {
+          "name": "DiameterErrorRequestedLocationNotSerVed",
+          "value": 5650,
+          "label": "DIAMETER_ERROR_REQUESTED_LOCATION_NOT_SER_VED"
+        },
+        {
+          "name": "DiameterErrorInvalidEpsBearer",
+          "value": 5651,
+          "label": "DIAMETER_ERROR_INVALID_EPS_BEARER"
+        },
+        {
+          "name": "DiameterErrorNiddConfigurationNotAvaiLable",
+          "value": 5652,
+          "label": "DIAMETER_ERROR_NIDD_CONFIGURATION_NOT_AVAI_LABLE"
+        },
+        {
+          "name": "DiameterErrorUserTemporarilyUnreachaBle",
+          "value": 5653,
+          "label": "DIAMETER_ERROR_USER_TEMPORARILY_UNREACHA_BLE"
+        },
+        {
+          "name": "DiameterErrorUnknkownData",
+          "value": 5670,
+          "label": "DIAMETER_ERROR_UNKNKOWN_DATA"
+        },
+        {
+          "name": "DiameterErrorRequiredKeyNotProvided",
+          "value": 5671,
+          "label": "DIAMETER_ERROR_REQUIRED_KEY_NOT_PROVIDED"
+        },
+        {
+          "name": "DiameterErrorUnknownV2xSubscription",
+          "value": 5690,
+          "label": "DIAMETER_ERROR_UNKNOWN_V2X_SUBSCRIPTION"
+        },
+        {
+          "name": "DiameterErrorV2xNotAllowed",
+          "value": 5691,
+          "label": "DIAMETER_ERROR_V2X_NOT_ALLOWED"
+        }
+      ]
+    },
+    "Inband-Security-Id": {
+      "source": "IETF RFC 6733 §6.10",
+      "members": [
+        {
+          "name": "NoInbandSecurity",
+          "value": 0,
+          "label": "NO_INBAND_SECURITY"
+        },
+        {
+          "name": "Tls",
+          "value": 1,
+          "label": "TLS"
         }
       ]
     }

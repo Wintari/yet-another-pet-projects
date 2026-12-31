@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "flags": {
+    "Session-Binding": {
+      "source": "IETF RFC 6733 §8.17",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "ReAuth",
+          "label": "RE_AUTH"
+        },
+        {
+          "bit": 1,
+          "name": "Str",
+          "label": "STR"
+        },
+        {
+          "bit": 2,
+          "name": "Accounting",
+          "label": "ACCOUNTING"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "RFC 6733 Session-Binding bit mask."
+  ]
+}
