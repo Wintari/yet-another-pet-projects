@@ -3920,7 +3920,10 @@
       "code": 1211,
       "name": "Message-Type",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Charging-Message-Type"
+      ]
     },
     {
       "code": 1212,
@@ -3932,7 +3935,10 @@
       "code": 1213,
       "name": "Message-Class",
       "dataType": "Grouped",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Charging-Message-Class"
+      ]
     },
     {
       "code": 1214,

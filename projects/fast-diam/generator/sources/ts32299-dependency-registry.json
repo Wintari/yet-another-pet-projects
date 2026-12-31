@@ -5,7 +5,15 @@
   "title": "TS 32.299 dependency AVP codes",
   "version": "2026-12-31",
   "vendorId": 0,
-  "applicationIds": [],
+  "applicationIds": [
+    {
+      "value": 4,
+      "name": "Diameter Credit-Control Application",
+      "references": [
+        "RFC 4006"
+      ]
+    }
+  ],
   "commandCodes": [],
   "avpCodes": [
     {
