@@ -371,7 +371,7 @@ def load_flags(path: pathlib.Path) -> tuple[FlagSpec, ...]:
             raise GrammarError(f"{path}: flag {avp_name} has no source")
         _check_source(source, f"{path}: flag {avp_name}")
         raw_bits = entry.get("bits")
-        if not isinstance(raw_bits, list) or not raw_bits:
+        if not isinstance(raw_bits, list):
             raise GrammarError(f"{path}: flag {avp_name} has no bits")
         bits: list[FlagBitSpec] = []
         for raw in raw_bits:
@@ -552,8 +552,6 @@ def validate(grammar: Grammar, source_label: str) -> tuple[list[AvpSpec], tuple[
         if avp.wire_type not in ("Unsigned32", "Unsigned64"):
             raise GrammarError(f"{source_label}: flag catalog entry {flag.name} is not an Unsigned32/Unsigned64 AVP")
         _check_source(flag.source, f"{source_label}: flag {flag.name}")
-        if not flag.bits:
-            raise GrammarError(f"{source_label}: flag {flag.name} has no bits")
         width = 32 if avp.wire_type == "Unsigned32" else 64
         bit_names: set[str] = set()
         bit_values: set[int] = set()
