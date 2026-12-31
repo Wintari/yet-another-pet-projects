@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "flags": {
+    "Congestion-Level-Range": {
+      "source": "3GPP TS 29.217 V19.0.0 §5.3.5",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "NoCongestion",
+          "label": "No congestion"
+        },
+        {
+          "bit": 1,
+          "name": "CongestionLevel1",
+          "label": "Congestion level 1"
+        },
+        {
+          "bit": 2,
+          "name": "CongestionLevel2",
+          "label": "Congestion level 2"
+        },
+        {
+          "bit": 3,
+          "name": "CongestionLevel3",
+          "label": "Congestion level 3"
+        },
+        {
+          "bit": 4,
+          "name": "CongestionLevel4",
+          "label": "Congestion level 4"
+        },
+        {
+          "bit": 5,
+          "name": "CongestionLevel5",
+          "label": "Congestion level 5"
+        },
+        {
+          "bit": 6,
+          "name": "CongestionLevel6",
+          "label": "Congestion level 6"
+        },
+        {
+          "bit": 7,
+          "name": "CongestionLevel7",
+          "label": "Congestion level 7"
+        },
+        {
+          "bit": 8,
+          "name": "CongestionLevel8",
+          "label": "Congestion level 8"
+        },
+        {
+          "bit": 9,
+          "name": "CongestionLevel9",
+          "label": "Congestion level 9"
+        },
+        {
+          "bit": 10,
+          "name": "CongestionLevel10",
+          "label": "Congestion level 10"
+        },
+        {
+          "bit": 11,
+          "name": "CongestionLevel11",
+          "label": "Congestion level 11"
+        },
+        {
+          "bit": 12,
+          "name": "CongestionLevel12",
+          "label": "Congestion level 12"
+        },
+        {
+          "bit": 13,
+          "name": "CongestionLevel13",
+          "label": "Congestion level 13"
+        },
+        {
+          "bit": 14,
+          "name": "CongestionLevel14",
+          "label": "Congestion level 14"
+        },
+        {
+          "bit": 15,
+          "name": "CongestionLevel15",
+          "label": "Congestion level 15"
+        },
+        {
+          "bit": 16,
+          "name": "CongestionLevel16",
+          "label": "Congestion level 16"
+        },
+        {
+          "bit": 17,
+          "name": "CongestionLevel17",
+          "label": "Congestion level 17"
+        },
+        {
+          "bit": 18,
+          "name": "CongestionLevel18",
+          "label": "Congestion level 18"
+        },
+        {
+          "bit": 19,
+          "name": "CongestionLevel19",
+          "label": "Congestion level 19"
+        },
+        {
+          "bit": 20,
+          "name": "CongestionLevel20",
+          "label": "Congestion level 20"
+        },
+        {
+          "bit": 21,
+          "name": "CongestionLevel21",
+          "label": "Congestion level 21"
+        },
+        {
+          "bit": 22,
+          "name": "CongestionLevel22",
+          "label": "Congestion level 22"
+        },
+        {
+          "bit": 23,
+          "name": "CongestionLevel23",
+          "label": "Congestion level 23"
+        },
+        {
+          "bit": 24,
+          "name": "CongestionLevel24",
+          "label": "Congestion level 24"
+        },
+        {
+          "bit": 25,
+          "name": "CongestionLevel25",
+          "label": "Congestion level 25"
+        },
+        {
+          "bit": 26,
+          "name": "CongestionLevel26",
+          "label": "Congestion level 26"
+        },
+        {
+          "bit": 27,
+          "name": "CongestionLevel27",
+          "label": "Congestion level 27"
+        },
+        {
+          "bit": 28,
+          "name": "CongestionLevel28",
+          "label": "Congestion level 28"
+        },
+        {
+          "bit": 29,
+          "name": "CongestionLevel29",
+          "label": "Congestion level 29"
+        },
+        {
+          "bit": 30,
+          "name": "CongestionLevel30",
+          "label": "Congestion level 30"
+        },
+        {
+          "bit": 31,
+          "name": "CongestionLevel31",
+          "label": "Congestion level 31"
+        }
+      ]
+    },
+    "Conditional-Restriction": {
+      "source": "3GPP TS 29.217 V19.0.0 §5.3.9",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeLocationInfoNotIncludedInRuci",
+          "label": "UE location info not included in RUCI"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.217 V19.0.0 Np own bitmask catalogs. Congestion-Level-Range covers 32-bit mask: bit 0 No congestion + levels 1..31."
+  ]
+}
