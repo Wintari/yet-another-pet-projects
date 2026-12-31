@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "flags": {
+    "Feature-Supported-In-Final-Target": {
+      "source": "3GPP TS 29.368 V19.0.0 §6.4.13",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "DeviceTriggerRecallReplace",
+          "label": "Device-Trigger-Recall-Replace supported in SMS-SC"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.368 V19.0.0 §6.4.13 Table 6.4.13.1: bit 0 indicates Device-Trigger-Recall-Replace supported in SMS-SC.",
+    "Tsp Feature-List bits (§6.5.2.2; Feature-List-ID 1) are per-application definitions on the shared Supported-Features/Feature-List AVP and are not a global flags catalog."
+  ]
+}
