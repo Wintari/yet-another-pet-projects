@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "Dependencies for TS 29.212 Gx/Gxx/Sd/S15/St",
+  "title": "TS 29.212 dependency AVP codes",
+  "version": "2026-12-31",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [
+    {
+      "value": 272,
+      "name": "Credit-Control-Request/-Answer",
+      "abbreviation": "CCR/CCA",
+      "references": [
+        "29.212"
+      ]
+    }
+  ],
+  "avpCodes": [
+    {
+      "code": 6,
+      "name": "3GPP-SGSN-Address",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 7,
+      "name": "3GPP-GGSN-Address",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 15,
+      "name": "3GPP-SGSN-IPv6-Address",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 16,
+      "name": "3GPP-GGSN-IPv6-Address",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 430,
+      "name": "Final-Unit-Indication",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 431,
+      "name": "Granted-Service-Unit",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 433,
+      "name": "Redirect-Address-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 435,
+      "name": "Redirect-Server-Address",
+      "dataType": "UTF8String",
+      "vendor": 0
+    },
+    {
+      "code": 439,
+      "name": "Service-Identifier",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 446,
+      "name": "Used-Service-Unit",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 449,
+      "name": "Final-Unit-Action",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 313,
+      "name": "Physical-Access-ID",
+      "dataType": "UTF8String",
+      "vendor": 13019
+    },
+    {
+      "code": 9010,
+      "name": "3GPP2-BSID",
+      "dataType": "UTF8String",
+      "vendor": 5535
+    },
+    {
+      "code": 416,
+      "name": "CC-Request-Type",
+      "dataType": "Enumerated",
+      "vendor": 0
+    },
+    {
+      "code": 415,
+      "name": "CC-Request-Number",
+      "dataType": "Unsigned32",
+      "vendor": 0
+    },
+    {
+      "code": 21,
+      "name": "3GPP-RAT-Type",
+      "dataType": "OctetString",
+      "vendor": 10415
+    },
+    {
+      "code": 458,
+      "name": "User-Equipment-Info",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 653,
+      "name": "User-Equipment-Info-Extension",
+      "dataType": "Grouped",
+      "vendor": 0
+    },
+    {
+      "code": 30,
+      "name": "Called-Station-Id",
+      "dataType": "UTF8String",
+      "vendor": 0
+    }
+  ]
+}

@@ -1510,7 +1510,7 @@
     {
       "code": 531,
       "name": "Sponsor-Identity",
-      "dataType": "OctetString",
+      "dataType": "UTF8String",
       "vendor": 10415
     },
     {
@@ -3408,7 +3408,7 @@
     },
     {
       "code": 1044,
-      "name": "Rule-DeActivation-Time",
+      "name": "Rule-Deactivation-Time",
       "dataType": "Time",
       "vendor": 10415
     },
@@ -3678,7 +3678,7 @@
     },
     {
       "code": 1091,
-      "name": "TDF-IP-address",
+      "name": "TDF-IP-Address",
       "dataType": "Address",
       "vendor": 10415
     },
@@ -7459,7 +7459,7 @@
     {
       "code": 2813,
       "name": "CS-Service-Resource-Report",
-      "dataType": "Time",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
@@ -10724,6 +10724,12 @@
       "code": 4515,
       "name": "MCData-ID",
       "dataType": "UTF8String",
+      "vendor": 10415
+    },
+    {
+      "code": 2855,
+      "name": "Presence-Reporting-Area-Node",
+      "dataType": "Unsigned32",
       "vendor": 10415
     }
   ],

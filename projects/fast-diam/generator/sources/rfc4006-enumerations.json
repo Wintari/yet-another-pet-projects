@@ -30,6 +30,41 @@
           "label": "END_USER_PRIVATE"
         }
       ]
+    },
+    "Final-Unit-Action": {
+      "source": "RFC 4006 §8.35",
+      "open": true,
+      "members": []
+    },
+    "Redirect-Address-Type": {
+      "source": "RFC 4006 §8.38",
+      "open": true,
+      "members": []
+    },
+    "CC-Request-Type": {
+      "source": "RFC 4006 §8.3",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 1,
+          "label": "INITIAL_REQUEST"
+        },
+        {
+          "name": "UpdateRequest",
+          "value": 2,
+          "label": "UPDATE_REQUEST"
+        },
+        {
+          "name": "TerminationRequest",
+          "value": 3,
+          "label": "TERMINATION_REQUEST"
+        },
+        {
+          "name": "EventRequest",
+          "value": 4,
+          "label": "EVENT_REQUEST"
+        }
+      ]
     }
   }
 }
