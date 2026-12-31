@@ -2,7 +2,7 @@
   "schema": 1,
   "flags": {
     "UDR-Flags": {
-      "source": "3GPP TS 29.329 V18.0.0 §6.3.28",
+      "source": "3GPP TS 29.329 V19.1.0 §6.3.28",
       "bits": [
         {
           "bit": 0,
