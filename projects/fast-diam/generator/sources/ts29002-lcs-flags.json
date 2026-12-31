@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "flags": {
+    "LCS-Capabilities-Sets": {
+      "source": "3GPP TS 29.002 V19.1.0 §17.7.1",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "LcsCapabilitySet1",
+          "label": "Core network signalling capability set1: LCS Release98 or Release99 version"
+        },
+        {
+          "bit": 1,
+          "name": "LcsCapabilitySet2",
+          "label": "Core network signalling capability set2: LCS Release4"
+        },
+        {
+          "bit": 2,
+          "name": "LcsCapabilitySet3",
+          "label": "Core network signalling capability set3: LCS Release5"
+        },
+        {
+          "bit": 3,
+          "name": "LcsCapabilitySet4",
+          "label": "Core network signalling capability set4: LCS Release6"
+        },
+        {
+          "bit": 4,
+          "name": "LcsCapabilitySet5",
+          "label": "Core network signalling capability set5: LCS Release7 or later version"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS29.002 V19.1.0 dependency-only bits for the TS29.173 AVP LCS-Capabilities-Sets. SupportedLCS-CapabilitySets is a BIT STRING of SIZE (2..16); defined named bits are 0..4; other bits shall be discarded."
+  ]
+}
