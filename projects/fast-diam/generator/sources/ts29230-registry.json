@@ -9700,7 +9700,7 @@
     {
       "code": 3847,
       "name": "ProSe-Restricted-Code-Suffix-Range",
-      "dataType": "OctetString",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
@@ -9820,7 +9820,7 @@
     {
       "code": 3867,
       "name": "ProSe-App-Code-Suffix-Range",
-      "dataType": "OctetString",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {

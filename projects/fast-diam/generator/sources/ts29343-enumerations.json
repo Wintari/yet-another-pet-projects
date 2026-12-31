@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "enums": {
+    "ProSe-Request-Type": {
+      "source": "3GPP TS 29.343 V19.0.0 §6.4.5",
+      "members": [
+        {
+          "name": "ApplicationRegistrationForProse",
+          "value": 0,
+          "label": "APPLICATION_REGISTRATION_FOR_PROSE"
+        },
+        {
+          "name": "ProseMapRequest",
+          "value": 1,
+          "label": "PROSE_MAP_REQUEST"
+        },
+        {
+          "name": "AuthorizationAnnounce",
+          "value": 2,
+          "label": "AUTHORIZATION_ANNOUNCE"
+        },
+        {
+          "name": "AuthorizationAnnounceAce",
+          "value": 3,
+          "label": "AUTHORIZATION_ANNOUNCE_ACE"
+        },
+        {
+          "name": "AuthorizationMonitor",
+          "value": 4,
+          "label": "AUTHORIZATION_MONITOR"
+        },
+        {
+          "name": "AuthorizationMonitorAce",
+          "value": 5,
+          "label": "AUTHORIZATION_MONITOR_ACE"
+        },
+        {
+          "name": "MonitorPermission",
+          "value": 6,
+          "label": "MONITOR_PERMISSION"
+        },
+        {
+          "name": "AuthorizationResponse",
+          "value": 7,
+          "label": "AUTHORIZATION_RESPONSE"
+        },
+        {
+          "name": "AuthorizationQuery",
+          "value": 8,
+          "label": "AUTHORIZATION_QUERY"
+        },
+        {
+          "name": "AuthorizationMatchReport",
+          "value": 9,
+          "label": "AUTHORIZATION_MATCH_REPORT"
+        },
+        {
+          "name": "QueryPermission",
+          "value": 10,
+          "label": "QUERY_PERMISSION"
+        },
+        {
+          "name": "AuthorizationUpdate",
+          "value": 11,
+          "label": "AUTHORIZATION_UPDATE"
+        },
+        {
+          "name": "AuthorizationAnnounceAceOpen",
+          "value": 12,
+          "label": "AUTHORIZATION_ANNOUNCE_ACE_OPEN"
+        },
+        {
+          "name": "AuthorizationMonitorAceOpen",
+          "value": 13,
+          "label": "AUTHORIZATION_MONITOR_ACE_OPEN"
+        }
+      ]
+    },
+    "Metadata-Indicator": {
+      "source": "3GPP TS 29.343 V19.0.0 §6.4.18",
+      "members": [
+        {
+          "name": "NoMetadata",
+          "value": 0,
+          "label": "NO_METADATA"
+        },
+        {
+          "name": "MetadataUpdateDisallowed",
+          "value": 1,
+          "label": "METADATA_UPDATE_DISALLOWED"
+        },
+        {
+          "name": "MetadataUpdateAllowed",
+          "value": 2,
+          "label": "METADATA_UPDATE_ALLOWED"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.343 V19.0.0 §6.4.5 ProSe-Request-Type (0..13) and §6.4.18 Metadata-Indicator (0..2)."
+  ]
+}
