@@ -1,6 +1,86 @@
 {
   "schema": 1,
   "enums": {
+    "SM-Delivery-Outcome-T4": {
+      "source": "3GPP TS 29.337 V19.0.0 §6.3.1",
+      "members": [
+        {
+          "name": "AbsentSubscriber",
+          "value": 0,
+          "label": "ABSENT_SUBSCRIBER"
+        },
+        {
+          "name": "UeMemoryCapacityExceeded",
+          "value": 1,
+          "label": "UE_MEMORY_CAPACITY_EXCEEDED"
+        },
+        {
+          "name": "SuccessfulTransfer",
+          "value": 2,
+          "label": "SUCCESSFUL_TRANSFER"
+        },
+        {
+          "name": "ValidityTimeExpired",
+          "value": 3,
+          "label": "VALIDITY_TIME_EXPIRED"
+        }
+      ]
+    },
+    "Absent-Subscriber-Diagnostic-T4": {
+      "source": "3GPP TS 29.337 V19.0.0 §6.3.2",
+      "members": [
+        {
+          "name": "NoPagingResponse",
+          "value": 0,
+          "label": "NO_PAGING_RESPONSE"
+        },
+        {
+          "name": "UeDetached",
+          "value": 1,
+          "label": "UE_DETACHED"
+        },
+        {
+          "name": "UeDeregistered",
+          "value": 2,
+          "label": "UE_DEREGISTERED"
+        },
+        {
+          "name": "UePurged",
+          "value": 3,
+          "label": "UE_PURGED"
+        },
+        {
+          "name": "RoamingRestriction",
+          "value": 4,
+          "label": "ROAMING_RESTRICTION"
+        },
+        {
+          "name": "UnidentifiedSubscriber",
+          "value": 5,
+          "label": "UNIDENTIFIED_SUBSCRIBER"
+        }
+      ]
+    },
+    "Trigger-Action": {
+      "source": "3GPP TS 29.337 V19.0.0 §6.3.6",
+      "members": [
+        {
+          "name": "Trigger",
+          "value": 0,
+          "label": "TRIGGER"
+        },
+        {
+          "name": "Recall",
+          "value": 1,
+          "label": "RECALL"
+        },
+        {
+          "name": "Replace",
+          "value": 2,
+          "label": "REPLACE"
+        }
+      ]
+    },
     "MTC-Error-Diagnostic": {
       "source": "3GPP TS 29.337 V19.0.0 §6.3.7",
       "members": [
@@ -18,6 +98,6 @@
     }
   },
   "notes": [
-    "TS 29.337 V19.0.0 §6.3.7 MTC-Error-Diagnostic values."
+    "TS 29.337 V19.0.0 AVP enum/name catalogs for T4."
   ]
 }
