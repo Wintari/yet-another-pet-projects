@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "flags": {
+    "V2X-Permission-in-VPLMN": {
+      "source": "3GPP TS 29.389 V19.0.0 §6.3.3",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "V2xCommunicationOverPc5Allowed",
+          "label": "V2X communication over PC5 Allowed"
+        },
+        {
+          "bit": 1,
+          "name": "V2xCommunicationOverMbmsAllowed",
+          "label": "V2X communication over MBMS Allowed"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.389 V19.0.0 Table 6.3.3-1."
+  ]
+}
