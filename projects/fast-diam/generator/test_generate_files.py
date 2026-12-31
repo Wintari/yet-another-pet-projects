@@ -201,18 +201,22 @@ class GenerateFilesTests(unittest.TestCase):
             "Execution-Time",
             "Fixed-User-Location-Info",
             "IP-CAN-Session-Charging-Scope",
+            "MA-Information",
+            "MA-Information-Action",
             "MCData-ID",
             "MCPTT-ID",
             "MCVideo-ID",
             "Monitoring-Time",
             "Multi-Round-Time-Out",
+            "PC-Session-Recovery-Status",
             "PDN-Connection-ID",
             "Physical-Access-ID",
-            "RAN-NAS-Release-Cause",
             "Removal-Of-Access",
+            "Retry-Interval",
             "Routing-Filter",
             "Routing-Rule-Definition",
             "Routing-Rule-Remove",
+            "Service-Authorization-Info",
             "Session-Binding",
             "Session-Linking-Indicator",
             "Session-Server-Failover",
@@ -380,8 +384,8 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 69)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 243)
+        self.assertEqual(len(flags), 72)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 250)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 
