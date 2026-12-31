@@ -55,6 +55,121 @@
           "label": "LAWFUL_INTERCEPT_SERVICES"
         }
       ]
+    },
+    "Charging-Characteristics-Selection-Mode": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.39A",
+      "members": [
+        {
+          "name": "ServingNodeSupplied",
+          "value": 0,
+          "label": "Serving-Node-Supplied"
+        },
+        {
+          "name": "SubscriptionSpecific",
+          "value": 1,
+          "label": "Subscription-specific"
+        },
+        {
+          "name": "ApnSpecific",
+          "value": 2,
+          "label": "APN-specific"
+        },
+        {
+          "name": "HomeDefault",
+          "value": 3,
+          "label": "Home-Default"
+        },
+        {
+          "name": "RoamingDefault",
+          "value": 4,
+          "label": "Roaming-Default"
+        },
+        {
+          "name": "VisitingDefault",
+          "value": 5,
+          "label": "Visiting-Default"
+        }
+      ]
+    },
+    "Local-GW-Inserted-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.92A",
+      "members": [
+        {
+          "name": "LocalGwNotInserted",
+          "value": 0,
+          "label": "Local GW Not Inserted"
+        },
+        {
+          "name": "LocalGwInserted",
+          "value": 1,
+          "label": "Local GW Inserted"
+        }
+      ]
+    },
+    "IP-Realm-Default-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.80A",
+      "members": [
+        {
+          "name": "DefaultIpRealmNotUsed",
+          "value": 0,
+          "label": "Default IP Realm Not used"
+        },
+        {
+          "name": "DefaultIpRealmUsed",
+          "value": 1,
+          "label": "Default IP realm used"
+        }
+      ]
+    },
+    "Transcoder-Inserted-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.233A",
+      "members": [
+        {
+          "name": "TranscoderNotInserted",
+          "value": 0,
+          "label": "Transcoder Not Inserted"
+        },
+        {
+          "name": "TranscoderInserted",
+          "value": 1,
+          "label": "Transcoder Inserted"
+        }
+      ]
+    },
+    "PoC-Change-Condition": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.139",
+      "members": [
+        {
+          "name": "ServiceChange",
+          "value": 0,
+          "label": "ServiceChange"
+        },
+        {
+          "name": "VolumeLimit",
+          "value": 1,
+          "label": "VolumeLimit"
+        },
+        {
+          "name": "TimeLimit",
+          "value": 2,
+          "label": "TimeLimit"
+        },
+        {
+          "name": "NumberOfTalkBurstLimit",
+          "value": 3,
+          "label": "NumberofTalkBurstLimit"
+        },
+        {
+          "name": "NumberOfActiveParticipants",
+          "value": 4,
+          "label": "NumberofActiveParticipants"
+        },
+        {
+          "name": "TariffTime",
+          "value": 5,
+          "label": "TariffTime"
+        }
+      ]
     }
   }
 }
