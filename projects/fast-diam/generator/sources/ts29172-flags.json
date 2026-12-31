@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "flags": {
+    "LRR-Flags": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.35",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "LgdSlgIndicator",
+          "label": "Lgd/SLg-Indicator"
+        },
+        {
+          "bit": 1,
+          "name": "MoLrShortCircuitIndicator",
+          "label": "MO-LR-ShortCircuit-Indicator"
+        },
+        {
+          "bit": 2,
+          "name": "MoLrShortCircuitRequested",
+          "label": "MO-LR-ShortCircuit-Requested"
+        }
+      ]
+    },
+    "Deferred-Location-Type": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.36",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "UeAvailable",
+          "label": "UE-Available"
+        },
+        {
+          "bit": 1,
+          "name": "EnteringIntoArea",
+          "label": "Entering-Into-Area"
+        },
+        {
+          "bit": 2,
+          "name": "LeavingFromArea",
+          "label": "Leaving-From-Area"
+        },
+        {
+          "bit": 3,
+          "name": "BeingInsideArea",
+          "label": "Being-Inside-Area"
+        },
+        {
+          "bit": 4,
+          "name": "PeriodicLdr",
+          "label": "Periodic-LDR"
+        },
+        {
+          "bit": 5,
+          "name": "MotionEvent",
+          "label": "Motion-Event"
+        },
+        {
+          "bit": 6,
+          "name": "LdrActivated",
+          "label": "LDR-Activated"
+        },
+        {
+          "bit": 7,
+          "name": "MaximumIntervalExpiration",
+          "label": "Maximum-Interval-Expiration"
+        }
+      ]
+    },
+    "Supported-GAD-Shapes": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.12",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "EllipsoidPoint",
+          "label": "ellipsoidPoint"
+        },
+        {
+          "bit": 1,
+          "name": "EllipsoidPointWithUncertaintyCircle",
+          "label": "ellipsoidPointWithUncertaintyCircle"
+        },
+        {
+          "bit": 2,
+          "name": "EllipsoidPointWithUncertaintyEllipse",
+          "label": "ellipsoidPointWithUncertaintyEllipse"
+        },
+        {
+          "bit": 3,
+          "name": "Polygon",
+          "label": "polygon"
+        },
+        {
+          "bit": 4,
+          "name": "EllipsoidPointWithAltitude",
+          "label": "ellipsoidPointWithAltitude"
+        },
+        {
+          "bit": 5,
+          "name": "EllipsoidPointWithAltitudeAndUncertaintyEllipsoid",
+          "label": "ellipsoidPointWithAltitudeAndUncertaintyElipsoid"
+        },
+        {
+          "bit": 6,
+          "name": "EllipsoidArc",
+          "label": "ellipsoidArc"
+        },
+        {
+          "bit": 7,
+          "name": "HighAccuracyEllipsoidPointWithUncertaintyEllipse",
+          "label": "highAccuracyEllipsoidPointWithUncertaintyEllipse"
+        },
+        {
+          "bit": 8,
+          "name": "HighAccuracyEllipsoidPointWithAltitudeAndUncertaintyEllipsoid",
+          "label": "highAccuracyEllipsoidPointWithAltitudeAndUncertaintyEllipsoid"
+        },
+        {
+          "bit": 9,
+          "name": "HighAccuracyEllipsoidPointWithScalableUncertaintyEllipse",
+          "label": "highAccuracyEllipsoidPointWithScalableUncertaintyEllipse"
+        },
+        {
+          "bit": 10,
+          "name": "HighAccuracyEllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid",
+          "label": "highAccuracyEllipsoidPointWithAltitudeAndScalableUncertaintyEllipsoid"
+        }
+      ]
+    },
+    "PLR-Flags": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.52",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MoLrShortCircuitIndicator",
+          "label": "MO-LR-ShortCircuit-Indicator"
+        },
+        {
+          "bit": 1,
+          "name": "OptimizedLcsProcReq",
+          "label": "Optimized-LCS-Proc-Req"
+        },
+        {
+          "bit": 2,
+          "name": "DelayedLocationReportingSupportIndicator",
+          "label": "Delayed-Location-Reporting-Support-Indicator"
+        }
+      ]
+    },
+    "PLA-Flags": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.53",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "DeferredMtLrResponseIndicator",
+          "label": "Deferred-MT-LR-Response-Indicator"
+        },
+        {
+          "bit": 1,
+          "name": "MoLrShortCircuitIndicator",
+          "label": "MO-LR-ShortCircuit-Indicator"
+        },
+        {
+          "bit": 2,
+          "name": "OptimizedLcsProcPerformed",
+          "label": "Optimized-LCS-Proc-Performed"
+        },
+        {
+          "bit": 3,
+          "name": "UeTransientlyNotReachableIndicator",
+          "label": "UE-Transiently-Not-Reachable-Indicator"
+        }
+      ]
+    },
+    "LRA-Flags": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.56",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MoLrShortCircuitIndicator",
+          "label": "MO-LR-ShortCircuit-Indicator"
+        }
+      ]
+    },
+    "Reporting-Location-Requirements": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.69",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "LocationEstimate",
+          "label": "Location-Estimate"
+        }
+      ]
+    }
+  }
+}

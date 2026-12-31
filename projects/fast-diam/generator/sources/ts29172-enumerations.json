@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "enums": {
+    "SLg-Location-Type": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.2",
+      "members": [
+        {
+          "name": "CurrentLocation",
+          "value": 0,
+          "label": "CURRENT_LOCATION"
+        },
+        {
+          "name": "CurrentOrLastKnownLocation",
+          "value": 1,
+          "label": "CURRENT_OR_LAST_KNOWN_LOCATION"
+        },
+        {
+          "name": "InitialLocation",
+          "value": 2,
+          "label": "INITIAL_LOCATION"
+        },
+        {
+          "name": "ActivateDeferredLocation",
+          "value": 3,
+          "label": "ACTIVATE_DEFERRED_LOCATION"
+        },
+        {
+          "name": "CancelDeferredLocation",
+          "value": 4,
+          "label": "CANCEL_DEFERRED_LOCATION"
+        },
+        {
+          "name": "NotificationVerificationOnly",
+          "value": 5,
+          "label": "NOTIFICATION_VERIFICATION_ONLY"
+        }
+      ]
+    },
+    "Vertical-Requested": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.9",
+      "members": [
+        {
+          "name": "VerticalCoordinateIsNotRequested",
+          "value": 0,
+          "label": "VERTICAL_COORDINATE_IS_NOT_REQUESTED"
+        },
+        {
+          "name": "VerticalCoordinateIsRequested",
+          "value": 1,
+          "label": "VERTICAL_COORDINATE_IS_REQUESTED"
+        }
+      ]
+    },
+    "Velocity-Requested": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.10",
+      "members": [
+        {
+          "name": "VelocityIsNotRequested",
+          "value": 0,
+          "label": "VELOCITY_IS_NOT_REQUESTED"
+        },
+        {
+          "name": "VelocityIsRequested",
+          "value": 1,
+          "label": "VELOCITY_IS_REQUESTED"
+        }
+      ]
+    },
+    "Response-Time": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.11",
+      "members": [
+        {
+          "name": "LowDelay",
+          "value": 0,
+          "label": "LOW_DELAY"
+        },
+        {
+          "name": "DelayTolerant",
+          "value": 1,
+          "label": "DELAY_TOLERANT"
+        }
+      ]
+    },
+    "LCS-Privacy-Check": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.14",
+      "members": [
+        {
+          "name": "AllowedWithoutNotification",
+          "value": 0,
+          "label": "ALLOWED_WITHOUT_NOTIFICATION"
+        },
+        {
+          "name": "AllowedWithNotification",
+          "value": 1,
+          "label": "ALLOWED_WITH_NOTIFICATION"
+        },
+        {
+          "name": "AllowedIfNoResponse",
+          "value": 2,
+          "label": "ALLOWED_IF_NO_RESPONSE"
+        },
+        {
+          "name": "RestrictedIfNoResponse",
+          "value": 3,
+          "label": "RESTRICTED_IF_NO_RESPONSE"
+        },
+        {
+          "name": "NotAllowed",
+          "value": 4,
+          "label": "NOT_ALLOWED"
+        }
+      ]
+    },
+    "Accuracy-Fulfilment-Indicator": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.15",
+      "members": [
+        {
+          "name": "RequestedAccuracyFulfilled",
+          "value": 0,
+          "label": "REQUESTED_ACCURACY_FULFILLED"
+        },
+        {
+          "name": "RequestedAccuracyNotFulfilled",
+          "value": 1,
+          "label": "REQUESTED_ACCURACY_NOT_FULFILLED"
+        }
+      ]
+    },
+    "Location-Event": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.20",
+      "members": [
+        {
+          "name": "EmergencyCallOrigination",
+          "value": 0,
+          "label": "EMERGENCY_CALL_ORIGINATION"
+        },
+        {
+          "name": "EmergencyCallRelease",
+          "value": 1,
+          "label": "EMERGENCY_CALL_RELEASE"
+        },
+        {
+          "name": "MoLr",
+          "value": 2,
+          "label": "MO_LR"
+        },
+        {
+          "name": "EmergencyCallHandover",
+          "value": 3,
+          "label": "EMERGENCY_CALL_HANDOVER"
+        },
+        {
+          "name": "DeferredMtLrResponse",
+          "value": 4,
+          "label": "DEFERRED_MT_LR_RESPONSE"
+        },
+        {
+          "name": "DeferredMoLrTttpInitiation",
+          "value": 5,
+          "label": "DEFERRED_MO_LR_TTTP_INITIATION"
+        },
+        {
+          "name": "DelayedLocationReporting",
+          "value": 6,
+          "label": "DELAYED_LOCATION_REPORTING"
+        },
+        {
+          "name": "HandoverTo5gc",
+          "value": 7,
+          "label": "HANDOVER_TO_5GC"
+        }
+      ]
+    },
+    "Pseudonym-Indicator": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.21",
+      "members": [
+        {
+          "name": "PseudonymNotRequested",
+          "value": 0,
+          "label": "PSEUDONYM_NOT_REQUESTED"
+        },
+        {
+          "name": "PseudonymRequested",
+          "value": 1,
+          "label": "PSEUDONYM_REQUESTED"
+        }
+      ]
+    },
+    "LCS-QoS-Class": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.27",
+      "members": [
+        {
+          "name": "Assured",
+          "value": 0,
+          "label": "ASSURED"
+        },
+        {
+          "name": "BestEffort",
+          "value": 1,
+          "label": "BEST EFFORT"
+        }
+      ]
+    },
+    "Occurrence-Info": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.43",
+      "members": [
+        {
+          "name": "OneTimeEvent",
+          "value": 0,
+          "label": "ONE_TIME_EVENT"
+        },
+        {
+          "name": "MultipleTimeEvent",
+          "value": 1,
+          "label": "MULTIPLE_TIME_EVENT"
+        }
+      ]
+    },
+    "Periodic-Location-Support-Indicator": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.50",
+      "members": [
+        {
+          "name": "NotSupported",
+          "value": 0,
+          "label": "NOT_SUPPORTED"
+        },
+        {
+          "name": "Supported",
+          "value": 1,
+          "label": "SUPPORTED"
+        }
+      ]
+    },
+    "Prioritized-List-Indicator": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.51",
+      "members": [
+        {
+          "name": "NotPrioritized",
+          "value": 0,
+          "label": "NOT_PRIORITIZED"
+        },
+        {
+          "name": "Prioritized",
+          "value": 1,
+          "label": "PRIORITIZED"
+        }
+      ]
+    },
+    "Area-Type": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.41",
+      "members": [
+        {
+          "name": "CountryCode",
+          "value": 0,
+          "label": "Country Code"
+        },
+        {
+          "name": "PlmnId",
+          "value": 1,
+          "label": "PLMN ID"
+        },
+        {
+          "name": "LocationAreaId",
+          "value": 2,
+          "label": "Location Area ID"
+        },
+        {
+          "name": "RoutingAreaId",
+          "value": 3,
+          "label": "Routing Area ID"
+        },
+        {
+          "name": "CellGlobalId",
+          "value": 4,
+          "label": "Cell Global ID"
+        },
+        {
+          "name": "UtranCellId",
+          "value": 5,
+          "label": "UTRAN Cell ID"
+        },
+        {
+          "name": "TrackingAreaId",
+          "value": 6,
+          "label": "Tracking Area ID"
+        },
+        {
+          "name": "EUtranCellGlobalId",
+          "value": 7,
+          "label": "E-UTRAN Cell Global ID"
+        }
+      ]
+    },
+    "SLg-Termination-Cause": {
+      "source": "3GPP TS 29.172 V19.0.0 §7.4.55",
+      "open": true,
+      "members": [
+        {
+          "name": "Normal",
+          "value": 0,
+          "label": "Normal"
+        },
+        {
+          "name": "ErrorUndefined",
+          "value": 1,
+          "label": "Error Undefined"
+        },
+        {
+          "name": "InternalTimeout",
+          "value": 2,
+          "label": "Internal Timeout"
+        },
+        {
+          "name": "Congestion",
+          "value": 3,
+          "label": "Congestion"
+        },
+        {
+          "name": "MtLrRestart",
+          "value": 4,
+          "label": "MT_LR_Restart"
+        },
+        {
+          "name": "PrivacyViolation",
+          "value": 5,
+          "label": "Privacy Violation"
+        },
+        {
+          "name": "ShapeOfLocationEstimateNotSupported",
+          "value": 6,
+          "label": "Shape of Location Estimate Not Supported"
+        },
+        {
+          "name": "SubscriberTermination",
+          "value": 7,
+          "label": "Subscriber Termination"
+        },
+        {
+          "name": "UeTermination",
+          "value": 8,
+          "label": "UE Termination"
+        },
+        {
+          "name": "NetworkTermination",
+          "value": 9,
+          "label": "Network Termination"
+        }
+      ]
+    }
+  }
+}
