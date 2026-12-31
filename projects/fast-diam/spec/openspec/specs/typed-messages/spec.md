@@ -8,15 +8,15 @@
 
 ### Requirement: Typed message type
 
-`Message<DataT, ApplicationIdT, CommandCodeT, MessageType>` SHALL наследовать `BaseMessage` и `DataT`. `DataT` SHALL удовлетворять concept `GroupedValue`; `ApplicationIdT` SHALL удовлетворять `ApplicationIdType` и быть `ApplicationId<Id>` либо `AnyApplicationId`; `CommandCodeT` SHALL удовлетворять `CommandCodeType` и быть `CommandCode<Id>` либо `AnyCommandCode`. `AnyCommandCode` SHALL допускаться только с `AnyApplicationId` — через constraint шаблона `Message`. `MessageInfo` SHALL предоставлять `hasFixedApplicationId`, `hasFixedCommandCode`, `commandCode`, kind и matches(header), который игнорирует applicationId для `AnyApplicationId` и commandCode для `AnyCommandCode`. `MessageType` SHALL различать Request (R=1,E=0), Answer (0,0), Error (0,1). `Message::createWithApplicationIdAndCommandCode` SHALL создавать сообщение с переданными app-id и command-code; для `CommandCode<Id>` SHALL требоваться равенство Id.
+`Message<DataT, ApplicationIdT, CommandCodeT, MessageType>` SHALL наследовать `BaseMessage` и `DataT`. `DataT` SHALL удовлетворять concept `GroupedValue`; `ApplicationIdT` SHALL удовлетворять `ApplicationIdType` и быть `ApplicationId<Id>` либо `AnyApplicationId`; `CommandCodeT` SHALL удовлетворять `CommandCodeType` и быть `CommandCode<Id>` либо `AnyCommandCode`. `AnyCommandCode` SHALL допускаться только с `AnyApplicationId` — через constraint шаблона `Message`. `Message` SHALL предоставлять публичные статические члены `hasFixedApplicationId`, `hasFixedCommandCode`, `applicationId`, `commandCode`, `kind`, `isRequest`, `isError`, `proxiableAllowed` и `matches(header)`, который игнорирует applicationId для `AnyApplicationId` и commandCode для `AnyCommandCode`. `MessageType` SHALL различать Request (R=1,E=0), Answer (0,0), Error (0,1). `Message::createWithApplicationIdAndCommandCode` SHALL создавать сообщение с переданными app-id и command-code; для `CommandCode<Id>` SHALL требоваться равенство Id.
 
 #### Scenario: Type parameters define the message key
 - **WHEN** объявлен `using UpdateLocationRequest = Message<UpdateLocationRequestData, ApplicationId<16777251>, CommandCode<316>, MessageType::Request>`
-- **THEN** `MessageInfo<Ulr>` содержит applicationId=16777251, commandCode=316 и kind=Request
+- **THEN** `Ulr` содержит applicationId=16777251, commandCode=316 и kind=Request
 
 #### Scenario: AnyApplicationId matches any application
 - **WHEN** объявлен `Message<ReAuthRequestData, AnyApplicationId, CommandCode<258>, MessageType::Request>` и заголовок имеет commandCode=258, R=1
-- **THEN** `MessageInfo` имеет hasFixedApplicationId=false и matches принимает любой applicationId заголовка
+- **THEN** `Message` имеет hasFixedApplicationId=false и matches принимает любой applicationId заголовка
 
 #### Scenario: AnyCommandCode matches any command
 - **WHEN** объявлен `Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, ProxiablePolicy::Allowed>` и заголовок имеет E=1 с произвольными app-id и command-code
@@ -28,10 +28,10 @@
 
 ### Requirement: as<TypedMessage> checks full key
 
-Successful decode SHALL return `BaseMessage`, inheriting `DiamHeader` and `RefCounted<BaseMessage>`. `as<TypedMessage>()` SHALL использовать `MessageInfo<TypedMessage>::matches`, которое сравнивает фиксированные измерения полного ключа `(applicationId, commandCode, R, E)` и игнорирует wildcard-измерения; при несовпадении возвращается nullptr. RTTI is not used.
+Successful decode SHALL return `BaseMessage`, inheriting `DiamHeader` and `RefCounted<BaseMessage>`. `as<TypedMessage>()` SHALL использовать `TypedMessage::matches`, которое сравнивает фиксированные измерения полного ключа `(applicationId, commandCode, R, E)` и игнорирует wildcard-измерения; при несовпадении возвращается nullptr. RTTI is not used.
 
 #### Scenario: Matching message type
-- **WHEN** ключ заголовка совпадает с ключом `MessageInfo<TypedMessage>`
+- **WHEN** ключ заголовка совпадает с ключом `TypedMessage`
 - **THEN** as<TypedMessage>() возвращает указатель на TypedMessage
 
 #### Scenario: Wildcard ErrorAnswer matches E=1 answer
@@ -39,7 +39,7 @@ Successful decode SHALL return `BaseMessage`, inheriting `DiamHeader` and `RefCo
 - **THEN** `as<fastdiam::any::ErrorAnswer>()` возвращает ненулевой указатель
 
 #### Scenario: Mismatched message type
-- **WHEN** ключ заголовка не совпадает с ключом `MessageInfo<TypedMessage>`
+- **WHEN** ключ заголовка не совпадает с ключом `TypedMessage`
 - **THEN** as<TypedMessage>() возвращает nullptr
 
 ### Requirement: Owned message arena
@@ -175,7 +175,7 @@ Grouped-значение SHALL быть сгенерированным агре�
 `MessageRegistry<MessageTs...>` SHALL строить compile-time staticHash exact-маршрутов по ключу `(applicationId << 32) | (commandCode << 2) | kind`, any-application-маршрутов по `(commandCode, kind)` и any-app+any-command-маршрутов по `(kind)`. `decode<Registry>` SHALL искать в порядке exact → any-app → any-app+any-command, используя одно чтение заголовка и одну арену; при отсутствии всех трёх SHALL возвращаться `UnknownMessageTypeError`. Отдельный fixed-app+any-command маршрут SHALL NOT существовать. Регистрация и глобальный список SHALL отсутствовать: типы поставляет пользователь.
 
 #### Scenario: Registered message is routed
-- **WHEN** a wire message matches one `MessageInfo<MessageT>` in the active registry
+- **WHEN** a wire message matches one `MessageT` in the active registry
 - **THEN** `decode<Registry>` returns a `BaseMessagePtr` whose `as<MessageT>()` is non-null
 
 #### Scenario: Unknown message key
@@ -336,11 +336,11 @@ AVP-декодер SHALL проверять присутствие всех `Req
 
 ### Requirement: Message factories fill the header
 
-`Message::create(hopByHopId, endToEndId, proxiable = false, retransmitted = false, ArenaPtr arena = {})` SHALL создавать fixed-сообщение с applicationId/commandCode/R/E из `MessageInfo`. `Message::createWithApplicationId(applicationId, hopByHopId, endToEndId, ...)` SHALL использоваться для any-сообщений и брать applicationId из аргумента. Арена SHALL быть последним необязательным аргументом; при пустом ArenaPtr фабрика создаёт её сама. Message-Length SHALL NOT храниться в DTO.
+`Message::create(hopByHopId, endToEndId, proxiable = false, retransmitted = false, ArenaPtr arena = {})` SHALL создавать fixed-сообщение с applicationId/commandCode/R/E из `Message`. `Message::createWithApplicationId(applicationId, hopByHopId, endToEndId, ...)` SHALL использоваться для any-сообщений и брать applicationId из аргумента. Арена SHALL быть последним необязательным аргументом; при пустом ArenaPtr фабрика создаёт её сама. Message-Length SHALL NOT храниться в DTO.
 
 #### Scenario: Message factory fills the header
 - **WHEN** вызывается `Ulr::create(hopByHopId, endToEndId, proxiable, retransmitted)`
-- **THEN** version=1, applicationId, commandCode и R/E-биты взяты из MessageInfo, P/T-биты и оба ID — из аргументов, а Message-Length не хранится в DTO
+- **THEN** version=1, applicationId, commandCode и R/E-биты взяты из Message, P/T-биты и оба ID — из аргументов, а Message-Length не хранится в DTO
 
 #### Scenario: Any-application factory fills the supplied id
 - **WHEN** вызывается `Rar::createWithApplicationId(16777251, hopByHopId, endToEndId)`
@@ -348,7 +348,7 @@ AVP-декодер SHALL проверять присутствие всех `Req
 
 ### Requirement: Message is created only through static factories
 
-`Message<DataT, ...>` SHALL не иметь публичного конструктора и свободная `makeMessage` SHALL отсутствовать. Публичное создание SHALL идти только через перегрузки `Message::create(...)`; арена SHALL быть последним необязательным `ArenaPtr`-аргументом со значением `{}` по умолчанию. `Message::create(header, arena = {})` SHALL проверить `MessageInfo<Message>::matches(header)`, затем при пустой арене создать новую `Arena::create()` или использовать переданную, создать Message в арене и проверить материализацию required-групп. При несовпадении header или отказе аллокации SHALL вернуть пустой `MessagePtr`. Конструктор `BaseMessage` SHALL оставаться protected.
+`Message<DataT, ...>` SHALL не иметь публичного конструктора и свободная `makeMessage` SHALL отсутствовать. Публичное создание SHALL идти только через перегрузки `Message::create(...)`; арена SHALL быть последним необязательным `ArenaPtr`-аргументом со значением `{}` по умолчанию. `Message::create(header, arena = {})` SHALL проверить `Message::matches(header)`, затем при пустой арене создать новую `Arena::create()` или использовать переданную, создать Message в арене и проверить материализацию required-групп. При несовпадении header или отказе аллокации SHALL вернуть пустой `MessagePtr`. Конструктор `BaseMessage` SHALL оставаться protected.
 
 #### Scenario: Direct Message construction is unavailable
 - **WHEN** проверяется `std::is_constructible_v<Message<...>, const DiamHeader&, const ArenaPtr&>`
@@ -363,7 +363,7 @@ AVP-декодер SHALL проверять присутствие всех `Req
 - **THEN** при совпадающем header первыми двумя вызовами фабрика создаёт арену сама, а в третьем использует переданную; возвращается непустой `MessagePtr` и required-группы готовы к encode.
 
 #### Scenario: Factory constructs valid message and materializes required groups
-- **WHEN** header совпадает с `MessageInfo<Message>` и арена доступна
+- **WHEN** header совпадает с `Message` и арена доступна
 - **THEN** `Message::create` возвращает непустой `MessagePtr`, а required-группы готовы к encode.
 
 ### Requirement: String and octet values copy into the arena
@@ -460,7 +460,7 @@ Data-агрегат MAY оканчиваться явным полем `Repeated
 
 ### Requirement: Message PXY metadata
 
-`Message` SHALL принимать пятый параметр шаблона `ProxiablePolicy proxiablePolicy` (по умолчанию `ProxiablePolicy::NotAllowed`), доступный как `MessageInfo<MessageT>::proxiableAllowed`. Generated message SHALL передавать `ProxiablePolicy::Allowed` ровно тогда, когда его CCF содержит PXY. Decoding a header with P=1 for a message where proxiableAllowed is false SHALL fail with InvalidHeaderFlagsError; Message::create/factory SHALL refuse proxiable=true in that case. PXY-allowed messages accept both P values.
+`Message` SHALL принимать пятый параметр шаблона `ProxiablePolicy proxiablePolicy` (по умолчанию `ProxiablePolicy::NotAllowed`), доступный как `MessageT::proxiableAllowed`. Generated message SHALL передавать `ProxiablePolicy::Allowed` ровно тогда, когда его CCF содержит PXY. Decoding a header with P=1 for a message where proxiableAllowed is false SHALL fail with InvalidHeaderFlagsError; Message::create/factory SHALL refuse proxiable=true in that case. PXY-allowed messages accept both P values.
 
 #### Scenario: PXY allows P bit
 - **WHEN** a generated Request has PXY in its CCF and is created with proxiable=true
