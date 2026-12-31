@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "diameter-code-registry",
+  "specification": "External dependencies for TS 29.368",
+  "title": "TS 29.368 external AVP codes",
+  "version": "2026-12-31",
+  "vendorId": 0,
+  "applicationIds": [],
+  "commandCodes": [],
+  "avpCodes": [
+    {
+      "code": 448,
+      "name": "Validity-Time",
+      "dataType": "Unsigned32",
+      "vendor": 0,
+      "source": "RFC 4006 §8.33"
+    }
+  ]
+}

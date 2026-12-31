@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "enums": {
+    "Action-Type": {
+      "source": "3GPP TS 29.368 V19.0.0 §6.4.6",
+      "members": [
+        {
+          "name": "DeviceTriggerRequest",
+          "value": 1,
+          "label": "Device Trigger Request"
+        },
+        {
+          "name": "DeliveryReport",
+          "value": 2,
+          "label": "Delivery Report"
+        },
+        {
+          "name": "DeviceTriggerRecall",
+          "value": 3,
+          "label": "Device Trigger Recall"
+        },
+        {
+          "name": "DeviceTriggerReplace",
+          "value": 4,
+          "label": "Device Trigger Replace"
+        },
+        {
+          "name": "MsisdnLessMoSmsDelivery",
+          "value": 5,
+          "label": "MSISDN-less MO-SMS Delivery"
+        }
+      ]
+    },
+    "Request-Status": {
+      "source": "3GPP TS 29.368 V19.0.0 §6.4.9",
+      "members": [
+        {
+          "name": "Success",
+          "value": 0,
+          "label": "SUCCESS"
+        },
+        {
+          "name": "TemporaryError",
+          "value": 201,
+          "label": "TEMPORARYERROR"
+        },
+        {
+          "name": "InvalidPayload",
+          "value": 101,
+          "label": "INVPAYLOAD"
+        },
+        {
+          "name": "InvalidExternalId",
+          "value": 102,
+          "label": "INVEXTID"
+        },
+        {
+          "name": "InvalidScsId",
+          "value": 103,
+          "label": "INVSCSID"
+        },
+        {
+          "name": "InvalidPeriod",
+          "value": 104,
+          "label": "INVPERIOD"
+        },
+        {
+          "name": "NotAuthorized",
+          "value": 105,
+          "label": "NOTAUTHORIZED"
+        },
+        {
+          "name": "ServiceUnavailable",
+          "value": 106,
+          "label": "SERVICEUNAVAILABLE"
+        },
+        {
+          "name": "PermanentError",
+          "value": 107,
+          "label": "PERMANENTERROR"
+        },
+        {
+          "name": "QuotaExceeded",
+          "value": 108,
+          "label": "QUOTAEXCEEDED"
+        },
+        {
+          "name": "RateExceeded",
+          "value": 109,
+          "label": "RATEEXCEEDED"
+        },
+        {
+          "name": "ReplaceFail",
+          "value": 110,
+          "label": "REPLACEFAIL"
+        },
+        {
+          "name": "RecallFail",
+          "value": 111,
+          "label": "RECALLFAIL"
+        },
+        {
+          "name": "OriginalMessageSent",
+          "value": 112,
+          "label": "ORIGINALMESSAGESENT"
+        }
+      ]
+    },
+    "Delivery-Outcome": {
+      "source": "3GPP TS 29.368 V19.0.0 §6.4.10",
+      "members": [
+        {
+          "name": "Success",
+          "value": 0,
+          "label": "SUCCESS"
+        },
+        {
+          "name": "Expired",
+          "value": 1,
+          "label": "EXPIRED"
+        },
+        {
+          "name": "TemporaryError",
+          "value": 2,
+          "label": "TEMPORARYERROR"
+        },
+        {
+          "name": "Undeliverable",
+          "value": 3,
+          "label": "UNDELIVERABLE"
+        },
+        {
+          "name": "Unconfirmed",
+          "value": 4,
+          "label": "UNCONFIRMED"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.368 V19.0.0 own Enumerated AVPs: Action-Type §6.4.6, Request-Status §6.4.9, Delivery-Outcome §6.4.10.",
+    "Priority-Indication (3006) is already cataloged in ts29336-enumerations.json; the AVP and its enum values are shared with TS 29.336."
+  ]
+}

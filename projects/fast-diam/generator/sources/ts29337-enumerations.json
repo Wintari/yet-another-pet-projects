@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "enums": {
+    "MTC-Error-Diagnostic": {
+      "source": "3GPP TS 29.337 V19.0.0 §6.3.7",
+      "members": [
+        {
+          "name": "OriginalMessageNotDeleted",
+          "value": 0,
+          "label": "ORIGINAL_MESSAGE_NOT_DELETED"
+        },
+        {
+          "name": "NewMessageNotStored",
+          "value": 1,
+          "label": "NEW_MESSAGE_NOT_STORED"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "TS 29.337 V19.0.0 §6.3.7 MTC-Error-Diagnostic values."
+  ]
+}
