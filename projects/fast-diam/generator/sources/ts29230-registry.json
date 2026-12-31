@@ -3920,7 +3920,10 @@
       "code": 1211,
       "name": "Message-Type",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Charging-Message-Type"
+      ]
     },
     {
       "code": 1212,
@@ -3932,7 +3935,10 @@
       "code": 1213,
       "name": "Message-Class",
       "dataType": "Grouped",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Charging-Message-Class"
+      ]
     },
     {
       "code": 1214,
@@ -4034,7 +4040,10 @@
       "code": 1230,
       "name": "Deferred-Location-Even-Type",
       "dataType": "UTF8String",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Deferred-Location-Event-Type"
+      ]
     },
     {
       "code": 1231,
@@ -4214,7 +4223,10 @@
       "code": 1261,
       "name": "PoC-Change-Conditions",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PoC-Change-Condition"
+      ]
     },
     {
       "code": 1262,
@@ -4388,7 +4400,10 @@
       "code": 1301,
       "name": "RAN-End-Time",
       "dataType": "Time",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "RAN-End-Timestamp"
+      ]
     },
     {
       "code": 1302,
@@ -4400,7 +4415,10 @@
       "code": 1303,
       "name": "RAN-Start-Time",
       "dataType": "Time",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "RAN-Start-Timestamp"
+      ]
     },
     {
       "code": 1304,
@@ -6158,7 +6176,10 @@
       "code": 2008,
       "name": "Originating-SCCP-Address",
       "dataType": "Address",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Originator-SCCP-Address"
+      ]
     },
     {
       "code": 2009,
@@ -6506,7 +6527,10 @@
       "code": 2066,
       "name": "Charging-Characteristic-Selection-Mode",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Charging-Characteristics-Selection-Mode"
+      ]
     },
     {
       "code": 2067,
@@ -6715,13 +6739,13 @@
     {
       "code": 2311,
       "name": "AoC-Service",
-      "dataType": "Enumerated",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
       "code": 2312,
       "name": "AoC-Service-Obligatory-Type",
-      "dataType": "Grouped",
+      "dataType": "Enumerated",
       "vendor": 10415
     },
     {
@@ -7277,19 +7301,28 @@
       "code": 2603,
       "name": "IP-Realm-Default-Indicator",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "IP-Realm-Default-Indication"
+      ]
     },
     {
       "code": 2604,
       "name": "Local-GW-Inserted-Indicator",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Local-GW-Inserted-Indication"
+      ]
     },
     {
       "code": 2605,
       "name": "Transcoder-Inserted-Indicator",
       "dataType": "Enumerated",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "Transcoder-Inserted-Indication"
+      ]
     },
     {
       "code": 2606,
@@ -8784,8 +8817,8 @@
     },
     {
       "code": 3416,
-      "name": "ISUP-Release-Cause",
-      "dataType": "Unsigned32",
+      "name": "ISUP-Cause",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {
@@ -8894,13 +8927,19 @@
       "code": 3434,
       "name": "ProSe-PC3-Control-Protocol-Cause",
       "dataType": "Integer32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PC3-Control-Protocol-Cause"
+      ]
     },
     {
       "code": 3435,
       "name": "ProSe-PC3-EPC-Control-Protocol-Cause",
       "dataType": "Integer32",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PC3-EPC-Control-Protocol-Cause"
+      ]
     },
     {
       "code": 3436,
@@ -8966,7 +9005,10 @@
       "code": 3446,
       "name": "ProSe-Group-IP-Multicast-Addresses",
       "dataType": "Address",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "ProSe-Group-IP-Multicast-Address"
+      ]
     },
     {
       "code": 3447,
@@ -9458,7 +9500,10 @@
       "code": 3805,
       "name": "Filter-Id",
       "dataType": "OctetString",
-      "vendor": 10415
+      "vendor": 10415,
+      "aliases": [
+        "PC6PC7-Filter-Id"
+      ]
     },
     {
       "code": 3806,
@@ -10522,7 +10567,7 @@
     {
       "code": 4401,
       "name": "Access-Network-Info-Change",
-      "dataType": "Enumerated",
+      "dataType": "Grouped",
       "vendor": 10415
     },
     {

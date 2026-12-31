@@ -55,6 +55,2486 @@
           "label": "LAWFUL_INTERCEPT_SERVICES"
         }
       ]
+    },
+    "Charging-Characteristics-Selection-Mode": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.39A",
+      "members": [
+        {
+          "name": "ServingNodeSupplied",
+          "value": 0,
+          "label": "Serving-Node-Supplied"
+        },
+        {
+          "name": "SubscriptionSpecific",
+          "value": 1,
+          "label": "Subscription-specific"
+        },
+        {
+          "name": "ApnSpecific",
+          "value": 2,
+          "label": "APN-specific"
+        },
+        {
+          "name": "HomeDefault",
+          "value": 3,
+          "label": "Home-Default"
+        },
+        {
+          "name": "RoamingDefault",
+          "value": 4,
+          "label": "Roaming-Default"
+        },
+        {
+          "name": "VisitingDefault",
+          "value": 5,
+          "label": "Visiting-Default"
+        }
+      ]
+    },
+    "Local-GW-Inserted-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.92A",
+      "members": [
+        {
+          "name": "LocalGwNotInserted",
+          "value": 0,
+          "label": "Local GW Not Inserted"
+        },
+        {
+          "name": "LocalGwInserted",
+          "value": 1,
+          "label": "Local GW Inserted"
+        }
+      ]
+    },
+    "IP-Realm-Default-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.80A",
+      "members": [
+        {
+          "name": "DefaultIpRealmNotUsed",
+          "value": 0,
+          "label": "Default IP Realm Not used"
+        },
+        {
+          "name": "DefaultIpRealmUsed",
+          "value": 1,
+          "label": "Default IP realm used"
+        }
+      ]
+    },
+    "Transcoder-Inserted-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.233A",
+      "members": [
+        {
+          "name": "TranscoderNotInserted",
+          "value": 0,
+          "label": "Transcoder Not Inserted"
+        },
+        {
+          "name": "TranscoderInserted",
+          "value": 1,
+          "label": "Transcoder Inserted"
+        }
+      ]
+    },
+    "PoC-Change-Condition": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.139",
+      "members": [
+        {
+          "name": "ServiceChange",
+          "value": 0,
+          "label": "ServiceChange"
+        },
+        {
+          "name": "VolumeLimit",
+          "value": 1,
+          "label": "VolumeLimit"
+        },
+        {
+          "name": "TimeLimit",
+          "value": 2,
+          "label": "TimeLimit"
+        },
+        {
+          "name": "NumberOfTalkBurstLimit",
+          "value": 3,
+          "label": "NumberofTalkBurstLimit"
+        },
+        {
+          "name": "NumberOfActiveParticipants",
+          "value": 4,
+          "label": "NumberofActiveParticipants"
+        },
+        {
+          "name": "TariffTime",
+          "value": 5,
+          "label": "TariffTime"
+        }
+      ]
+    },
+    "Credit-Control": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Threshold",
+          "value": 0,
+          "label": "THRESHOLD"
+        },
+        {
+          "name": "Qht",
+          "value": 1,
+          "label": "QHT"
+        },
+        {
+          "name": "Final",
+          "value": 2,
+          "label": "FINAL"
+        },
+        {
+          "name": "QuotaExhausted",
+          "value": 3,
+          "label": "QUOTA_EXHAUSTED"
+        },
+        {
+          "name": "ValidityTime",
+          "value": 4,
+          "label": "VALIDITY_TIME"
+        },
+        {
+          "name": "OtherQuotaType",
+          "value": 5,
+          "label": "OTHER_QUOTA_TYPE"
+        },
+        {
+          "name": "RatingConditionChange",
+          "value": 6,
+          "label": "RATING_CONDITION_CHANGE"
+        },
+        {
+          "name": "ForcedReauthorisation",
+          "value": 7,
+          "label": "FORCED_REAUTHORISATION"
+        },
+        {
+          "name": "PoolExhausted",
+          "value": 8,
+          "label": "POOL_EXHAUSTED"
+        },
+        {
+          "name": "UnusedQuotaTimer",
+          "value": 9,
+          "label": "UNUSED_QUOTA_TIMER"
+        }
+      ]
+    },
+    "Access-Transfer-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "PsToCsTransfer",
+          "value": 0,
+          "label": "PS to CS Transfer"
+        },
+        {
+          "name": "CsToPsTransfer",
+          "value": 1,
+          "label": "CS to PS Transfer"
+        },
+        {
+          "name": "PsToPsTransfer",
+          "value": 2,
+          "label": "PS to PS Transfer"
+        },
+        {
+          "name": "CsToCsTransfer",
+          "value": 3,
+          "label": "CS to CS Transfer"
+        }
+      ]
+    },
+    "Adaptations": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Yes",
+          "value": 0,
+          "label": "Yes"
+        },
+        {
+          "name": "No",
+          "value": 1,
+          "label": "No"
+        }
+      ]
+    },
+    "Additional-Exception-Reports": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NotAllowed",
+          "value": 0,
+          "label": "Not allowed"
+        },
+        {
+          "name": "Allowed",
+          "value": 1,
+          "label": "Allowed"
+        }
+      ]
+    },
+    "Addressee-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "To",
+          "value": 0,
+          "label": "TO"
+        },
+        {
+          "name": "Cc",
+          "value": 1,
+          "label": "CC"
+        },
+        {
+          "name": "Bcc",
+          "value": 2,
+          "label": "BCC"
+        }
+      ]
+    },
+    "Address-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "EMailAddress",
+          "value": 0,
+          "label": "e-mail address"
+        },
+        {
+          "name": "Msisdn",
+          "value": 1,
+          "label": "MSISDN"
+        },
+        {
+          "name": "Ipv4Address",
+          "value": 2,
+          "label": "IPv4 Address"
+        },
+        {
+          "name": "Ipv6Address",
+          "value": 3,
+          "label": "IPv6 Address"
+        },
+        {
+          "name": "NumericShortcode",
+          "value": 4,
+          "label": "Numeric Shortcode"
+        },
+        {
+          "name": "AlphanumericShortcode",
+          "value": 5,
+          "label": "Alphanumeric Shortcode"
+        },
+        {
+          "name": "Other",
+          "value": 6,
+          "label": "Other"
+        },
+        {
+          "name": "Imsi",
+          "value": 7,
+          "label": "IMSI"
+        }
+      ]
+    },
+    "AoC-Format": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Monetary",
+          "value": 0,
+          "label": "MONETARY"
+        },
+        {
+          "name": "NonMonetary",
+          "value": 1,
+          "label": "NON_MONETARY"
+        },
+        {
+          "name": "Cai",
+          "value": 2,
+          "label": "CAI"
+        }
+      ]
+    },
+    "AoC-Service-Obligatory-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NonBinding",
+          "value": 0,
+          "label": "NON_BINDING"
+        },
+        {
+          "name": "Binding",
+          "value": 1,
+          "label": "BINDING"
+        }
+      ]
+    },
+    "AoC-Service-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "None",
+          "value": 0,
+          "label": "NONE"
+        },
+        {
+          "name": "AocS",
+          "value": 1,
+          "label": "AOC-S"
+        },
+        {
+          "name": "AocD",
+          "value": 2,
+          "label": "AOC-D"
+        },
+        {
+          "name": "AocE",
+          "value": 3,
+          "label": "AOC-E"
+        }
+      ]
+    },
+    "API-Direction": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Invocation",
+          "value": 0,
+          "label": "invocation"
+        },
+        {
+          "name": "Notification",
+          "value": 1,
+          "label": "notification"
+        }
+      ]
+    },
+    "API-Network-Service-Node": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Mme",
+          "value": 0,
+          "label": "MME"
+        },
+        {
+          "name": "Sgsn",
+          "value": 1,
+          "label": "SGSN"
+        },
+        {
+          "name": "Hss",
+          "value": 2,
+          "label": "HSS"
+        },
+        {
+          "name": "Pcrf",
+          "value": 3,
+          "label": "PCRF"
+        },
+        {
+          "name": "Pfdf",
+          "value": 4,
+          "label": "PFDF"
+        },
+        {
+          "name": "Bmsc",
+          "value": 5,
+          "label": "BMSC"
+        },
+        {
+          "name": "Cscf",
+          "value": 6,
+          "label": "CSCF"
+        },
+        {
+          "name": "Rcaf",
+          "value": 7,
+          "label": "RCAF"
+        }
+      ]
+    },
+    "Charge-Reason-Code": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Unknown",
+          "value": 0,
+          "label": "UNKNOWN"
+        },
+        {
+          "name": "Usage",
+          "value": 1,
+          "label": "USAGE"
+        },
+        {
+          "name": "CommunicationAttemptCharge",
+          "value": 2,
+          "label": "COMMUNICATION-ATTEMPT-CHARGE"
+        },
+        {
+          "name": "SetupCharge",
+          "value": 3,
+          "label": "SETUP-CHARGE"
+        },
+        {
+          "name": "AddOnCharge",
+          "value": 4,
+          "label": "ADD-ON-CHARGE"
+        }
+      ]
+    },
+    "Class-Identifier": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Personal",
+          "value": 0,
+          "label": "Personal"
+        },
+        {
+          "name": "Advertisement",
+          "value": 1,
+          "label": "Advertisement"
+        },
+        {
+          "name": "Informational",
+          "value": 2,
+          "label": "Informational"
+        },
+        {
+          "name": "Auto",
+          "value": 3,
+          "label": "Auto"
+        }
+      ]
+    },
+    "CN-Operator-Selection-Entity": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "TheServingNetworkHasBeenSelectedByTheUe",
+          "value": 0,
+          "label": "The Serving Network has been selected by the UE"
+        },
+        {
+          "name": "TheServingNetworkHasBeenSelectedByTheNetwork",
+          "value": 1,
+          "label": "The Serving Network has been selected by the network"
+        }
+      ]
+    },
+    "Content-Class": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Text",
+          "value": 0,
+          "label": "text"
+        },
+        {
+          "name": "ImageBasic",
+          "value": 1,
+          "label": "image-basic"
+        },
+        {
+          "name": "ImageRich",
+          "value": 2,
+          "label": "image-rich"
+        },
+        {
+          "name": "VideoBasic",
+          "value": 3,
+          "label": "video-basic"
+        },
+        {
+          "name": "VideoRich",
+          "value": 4,
+          "label": "video-rich"
+        },
+        {
+          "name": "Megapixel",
+          "value": 5,
+          "label": "megapixel"
+        },
+        {
+          "name": "ContentBasic",
+          "value": 6,
+          "label": "content-basic"
+        },
+        {
+          "name": "ContentRich",
+          "value": 7,
+          "label": "content-rich"
+        }
+      ]
+    },
+    "Coverage-Status": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "OutOfCoverage",
+          "value": 0,
+          "label": "Out of coverage"
+        },
+        {
+          "name": "InCoverage",
+          "value": 1,
+          "label": "In coverage"
+        }
+      ]
+    },
+    "CP-CIoT-EPS-Optimisation-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NotApply",
+          "value": 0,
+          "label": "Not Apply"
+        },
+        {
+          "name": "Apply",
+          "value": 1,
+          "label": "Apply"
+        }
+      ]
+    },
+    "Delivery-Report-Requested": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    "DRM-Content": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    "Envelope-Reporting": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "DoNotReportEnvelopes",
+          "value": 0,
+          "label": "DO_NOT_REPORT_ENVELOPES"
+        },
+        {
+          "name": "ReportEnvelopes",
+          "value": 1,
+          "label": "REPORT_ENVELOPES"
+        },
+        {
+          "name": "ReportEnvelopesWithVolume",
+          "value": 2,
+          "label": "REPORT_ENVELOPES_WITH_VOLUME"
+        },
+        {
+          "name": "ReportEnvelopesWithEvents",
+          "value": 3,
+          "label": "REPORT_ENVELOPES_WITH_EVENTS"
+        },
+        {
+          "name": "ReportEnvelopesWithVolumeAndEvents",
+          "value": 4,
+          "label": "REPORT_ENVELOPES_WITH_VOLUME_AND_EVENTS"
+        }
+      ]
+    },
+    "File-Repair-Supported": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Supported",
+          "value": 1,
+          "label": "SUPPORTED"
+        },
+        {
+          "name": "NotSupported",
+          "value": 2,
+          "label": "NOT_SUPPORTED"
+        }
+      ]
+    },
+    "Forwarding-Pending": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ForwardingNotPending",
+          "value": 0,
+          "label": "Forwarding not pending"
+        },
+        {
+          "name": "ForwardingPending",
+          "value": 1,
+          "label": "Forwarding pending"
+        }
+      ]
+    },
+    "IMS-Emergency-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NonEmergency",
+          "value": 0,
+          "label": "Non Emergency"
+        },
+        {
+          "name": "Emergency",
+          "value": 1,
+          "label": "Emergency"
+        }
+      ]
+    },
+    "IMSI-Unauthenticated-Flag": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Authenticated",
+          "value": 0,
+          "label": "Authenticated"
+        },
+        {
+          "name": "Unauthenticated",
+          "value": 1,
+          "label": "Unauthenticated"
+        }
+      ]
+    },
+    "Interface-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Unknown",
+          "value": 0,
+          "label": "Unknown"
+        },
+        {
+          "name": "MobileOriginating",
+          "value": 1,
+          "label": "MOBILE_ORIGINATING"
+        },
+        {
+          "name": "MobileTerminating",
+          "value": 2,
+          "label": "MOBILE_TERMINATING"
+        },
+        {
+          "name": "ApplicationOriginating",
+          "value": 3,
+          "label": "APPLICATION_ORIGINATING"
+        },
+        {
+          "name": "ApplicationTermination",
+          "value": 4,
+          "label": "APPLICATION_TERMINATION"
+        }
+      ]
+    },
+    "Inter-UE-Transfer": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "IntraUeTransfer",
+          "value": 0,
+          "label": "Intra-UE transfer"
+        },
+        {
+          "name": "InterUeTransfer",
+          "value": 1,
+          "label": "Inter-UE transfer"
+        }
+      ]
+    },
+    "Location-Estimate-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "CurrentLocation",
+          "value": 0,
+          "label": "CURRENT_LOCATION"
+        },
+        {
+          "name": "CurrentLastKnownLocation",
+          "value": 1,
+          "label": "CURRENT_LAST_KNOWN_LOCATION"
+        },
+        {
+          "name": "InitialLocation",
+          "value": 2,
+          "label": "INITIAL_LOCATION"
+        },
+        {
+          "name": "ActivateDeferredLocation",
+          "value": 3,
+          "label": "ACTIVATE_DEFERRED_LOCATION"
+        },
+        {
+          "name": "CancelDeferredLocation",
+          "value": 4,
+          "label": "CANCEL_DEFERRED_LOCATION"
+        }
+      ]
+    },
+    "Low-Balance-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NotApplicable",
+          "value": 0,
+          "label": "NOT-APPLICABLE"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "YES"
+        }
+      ]
+    },
+    "Low-Priority-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "NO"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "YES"
+        }
+      ]
+    },
+    "MBMS-Charged-Party": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ContentProvider",
+          "value": 0,
+          "label": "Content Provider"
+        },
+        {
+          "name": "Subscriber",
+          "value": 1,
+          "label": "Subscriber"
+        }
+      ]
+    },
+    "MBMS-User-Service-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "DownloadtheMbmsUserServiceOfTypeDownload",
+          "value": 1,
+          "label": "DOWNLOADThe MBMS user service of type: download."
+        },
+        {
+          "name": "StreamingtheMbmsUserServiceIsOfTypeStreaming",
+          "value": 2,
+          "label": "STREAMINGThe MBMS user service is of type: streaming."
+        }
+      ]
+    },
+    "Media-Initiator-Flag": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "CalledParty",
+          "value": 0,
+          "label": "called party"
+        },
+        {
+          "name": "CallingParty",
+          "value": 1,
+          "label": "calling party"
+        },
+        {
+          "name": "Unknown",
+          "value": 2,
+          "label": "unknown"
+        }
+      ]
+    },
+    "NNI-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NonRoaming",
+          "value": 0,
+          "label": "non-roaming"
+        },
+        {
+          "name": "RoamingWithoutLoopback",
+          "value": 1,
+          "label": "roaming without loopback"
+        },
+        {
+          "name": "RoamingWithLoopback",
+          "value": 2,
+          "label": "roaming with loopback"
+        }
+      ]
+    },
+    "Node-Functionality": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "SCscf1pCscf2iCscf3mrfc4mgcf5bgcf6as7ibcf8sGw9pGw",
+          "value": 0,
+          "label": "S-CSCF1P-CSCF2I-CSCF3MRFC4MGCF5BGCF6AS7IBCF8S-GW9P-GW"
+        },
+        {
+          "name": "Hsgw11eCscf",
+          "value": 10,
+          "label": "HSGW11E-CSCF"
+        },
+        {
+          "name": "Mme",
+          "value": 12,
+          "label": "MME"
+        },
+        {
+          "name": "Trf",
+          "value": 13,
+          "label": "TRF"
+        },
+        {
+          "name": "Tf",
+          "value": 14,
+          "label": "TF"
+        },
+        {
+          "name": "Atcf",
+          "value": 15,
+          "label": "ATCF"
+        },
+        {
+          "name": "ProxyFunction",
+          "value": 16,
+          "label": "Proxy Function"
+        },
+        {
+          "name": "Epdg",
+          "value": 17,
+          "label": "ePDG"
+        },
+        {
+          "name": "Tdf19twag",
+          "value": 18,
+          "label": "TDF19TWAG"
+        },
+        {
+          "name": "Scef",
+          "value": 20,
+          "label": "SCEF"
+        },
+        {
+          "name": "IwkScef",
+          "value": 21,
+          "label": "IWK-SCEF"
+        }
+      ]
+    },
+    "Online-Charging-Flag": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "EcfAddressNotProvided",
+          "value": 0,
+          "label": "ECF address not provided"
+        },
+        {
+          "name": "EcfAddressProvided",
+          "value": 1,
+          "label": "ECF address provided"
+        }
+      ]
+    },
+    "Originator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "CallingParty",
+          "value": 0,
+          "label": "Calling Party"
+        },
+        {
+          "name": "CalledParty",
+          "value": 1,
+          "label": "Called Party"
+        }
+      ]
+    },
+    "Participant-Access-Priority": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "PreEmptivePriority",
+          "value": 1,
+          "label": "Pre-emptive priority:"
+        },
+        {
+          "name": "HighPriorityLowerThanPreEmptivePriority",
+          "value": 2,
+          "label": "High priority: Lower than Pre-emptive priority"
+        },
+        {
+          "name": "NormalPriorityNormalLevelLowerThanHighPriority",
+          "value": 3,
+          "label": "Normal priority: Normal level. Lower than High priority"
+        },
+        {
+          "name": "LowPriorityLowestLevelPriority",
+          "value": 4,
+          "label": "Low priority: Lowest level priority"
+        }
+      ]
+    },
+    "Participant-Action-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "CreateConf",
+          "value": 0,
+          "label": "CREATE_CONF"
+        },
+        {
+          "name": "JoinConf",
+          "value": 1,
+          "label": "JOIN_CONF"
+        },
+        {
+          "name": "InviteIntoConf",
+          "value": 2,
+          "label": "INVITE_INTO_CONF"
+        },
+        {
+          "name": "QuitConf",
+          "value": 3,
+          "label": "QUIT_CONF"
+        }
+      ]
+    },
+    "PC5-Radio-Technology": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Eutra",
+          "value": 0,
+          "label": "EUTRA"
+        },
+        {
+          "name": "Wlan",
+          "value": 1,
+          "label": "WLAN"
+        },
+        {
+          "name": "BothEutraAndWlan",
+          "value": 2,
+          "label": "Both EUTRA and WLAN"
+        }
+      ]
+    },
+    "PDP-Context-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Primary",
+          "value": 0,
+          "label": "Primary"
+        },
+        {
+          "name": "Secondary",
+          "value": 1,
+          "label": "Secondary"
+        }
+      ]
+    },
+    "Play-Alternative": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ServedParty",
+          "value": 0,
+          "label": "served party"
+        },
+        {
+          "name": "RemoteParty",
+          "value": 1,
+          "label": "remote party"
+        }
+      ]
+    },
+    "PoC-Event-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Normal",
+          "value": 0,
+          "label": "Normal;"
+        },
+        {
+          "name": "InstantPpersonalAalertEvent",
+          "value": 1,
+          "label": "Instant Ppersonal Aalert event;"
+        },
+        {
+          "name": "PocGroupAdvertisementEvent",
+          "value": 2,
+          "label": "PoC Group Advertisement event;"
+        },
+        {
+          "name": "EarlySsessionSettingUpEvent",
+          "value": 3,
+          "label": "Early Ssession Setting-up event;"
+        },
+        {
+          "name": "PocTalkBurst",
+          "value": 4,
+          "label": "PoC Talk Burst"
+        }
+      ]
+    },
+    "PoC-Server-Role": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ParticipatingPocServer",
+          "value": 0,
+          "label": "Participating PoC Server"
+        },
+        {
+          "name": "ControllingPocServer",
+          "value": 1,
+          "label": "Controlling PoC Server"
+        },
+        {
+          "name": "InterworkingFunction",
+          "value": 2,
+          "label": "Interworking function"
+        },
+        {
+          "name": "InterworkingSelectionFunction",
+          "value": 3,
+          "label": "Interworking selection function"
+        }
+      ]
+    },
+    "PoC-Session-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "To1PocSession",
+          "value": 1,
+          "label": "to 1 PoC session"
+        },
+        {
+          "name": "PreArrangedPocGroupSession",
+          "value": 2,
+          "label": "Pre-arranged PoC group session"
+        },
+        {
+          "name": "AdHocPocGroupSession",
+          "value": 3,
+          "label": "Ad-hoc PoC group session"
+        }
+      ]
+    },
+    "Priority": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "NO"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "YES"
+        }
+      ]
+    },
+    "Privacy-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NotPrivate",
+          "value": 0,
+          "label": "NOT_PRIVATE"
+        },
+        {
+          "name": "Private",
+          "value": 1,
+          "label": "PRIVATE"
+        }
+      ]
+    },
+    "ProSe-Event-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Annoucing",
+          "value": 0,
+          "label": "Annoucing"
+        },
+        {
+          "name": "Monitoring",
+          "value": 1,
+          "label": "Monitoring"
+        },
+        {
+          "name": "MatchReport",
+          "value": 2,
+          "label": "Match Report"
+        }
+      ]
+    },
+    "ProSe-Functionality": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "DirectDiscovery",
+          "value": 0,
+          "label": "Direct discovery"
+        },
+        {
+          "name": "EpcLevelDiscovery",
+          "value": 1,
+          "label": "EPC-level discovery"
+        },
+        {
+          "name": "DirectCommunication",
+          "value": 2,
+          "label": "Direct communication"
+        }
+      ]
+    },
+    "ProSe-Range-Class": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Reserved",
+          "value": 0,
+          "label": "Reserved"
+        },
+        {
+          "name": "M",
+          "value": 150,
+          "label": "m"
+        },
+        {
+          "name": "Value2100X",
+          "value": 2100,
+          "label": "m"
+        },
+        {
+          "name": "Value3200X",
+          "value": 3200,
+          "label": "m"
+        },
+        {
+          "name": "Value4500X",
+          "value": 4500,
+          "label": "m"
+        },
+        {
+          "name": "Value51000X",
+          "value": 51000,
+          "label": "m"
+        },
+        {
+          "name": "Value6",
+          "value": 6,
+          "label": "255Unused"
+        }
+      ]
+    },
+    "ProSe-Reason-For-Cancellation": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ProximityAlertSent",
+          "value": 0,
+          "label": "Proximity Alert sent"
+        },
+        {
+          "name": "TimeExpiredWithNoRenewal",
+          "value": 1,
+          "label": "Time expired with no renewal"
+        },
+        {
+          "name": "RequestorCancellation",
+          "value": 2,
+          "label": "Requestor cancellation"
+        }
+      ]
+    },
+    "Proximity-Alert-Indication": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Alert",
+          "value": 0,
+          "label": "Alert"
+        },
+        {
+          "name": "NoAlert",
+          "value": 1,
+          "label": "No Alert"
+        }
+      ]
+    },
+    "Quota-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "QuotaIsNotUsedDuringPlayback",
+          "value": 0,
+          "label": "QUOTA_IS_NOT_USED_DURING_PLAYBACK"
+        },
+        {
+          "name": "QuotaIsUsedDuringPlayback",
+          "value": 1,
+          "label": "QUOTA_IS_USED_DURING_PLAYBACK"
+        }
+      ]
+    },
+    "Read-Reply-Report-Requested": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    "Relationship-Mode": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Trusted",
+          "value": 0,
+          "label": "trusted"
+        },
+        {
+          "name": "NonTrusted",
+          "value": 1,
+          "label": "non-trusted"
+        }
+      ]
+    },
+    "Reply-Path-Requested": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NoReplyPathSet",
+          "value": 0,
+          "label": "No Reply Path Set"
+        },
+        {
+          "name": "ReplyPathSet",
+          "value": 1,
+          "label": "Reply path Set"
+        }
+      ]
+    },
+    "Reporting-Reason": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Threshold",
+          "value": 0,
+          "label": "THRESHOLD"
+        },
+        {
+          "name": "Qht",
+          "value": 1,
+          "label": "QHT"
+        },
+        {
+          "name": "Final",
+          "value": 2,
+          "label": "FINAL"
+        },
+        {
+          "name": "QuotaExhausted",
+          "value": 3,
+          "label": "QUOTA_EXHAUSTED"
+        },
+        {
+          "name": "ValidityTime",
+          "value": 4,
+          "label": "VALIDITY_TIME"
+        },
+        {
+          "name": "OtherQuotaType",
+          "value": 5,
+          "label": "OTHER_QUOTA_TYPE"
+        },
+        {
+          "name": "RatingConditionChange",
+          "value": 6,
+          "label": "RATING_CONDITION_CHANGE"
+        },
+        {
+          "name": "ForcedReauthorisation",
+          "value": 7,
+          "label": "FORCED_REAUTHORISATION"
+        },
+        {
+          "name": "PoolExhausted",
+          "value": 8,
+          "label": "POOL_EXHAUSTED"
+        },
+        {
+          "name": "UnusedQuotaTimer",
+          "value": 9,
+          "label": "UNUSED_QUOTA_TIMER"
+        }
+      ]
+    },
+    "Role-Of-ProSe-Function": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Hplmn",
+          "value": 0,
+          "label": "HPLMN"
+        },
+        {
+          "name": "Vplmn",
+          "value": 1,
+          "label": "VPLMN"
+        },
+        {
+          "name": "LocalPlmn",
+          "value": 2,
+          "label": "Local PLMN"
+        }
+      ]
+    },
+    "SDP-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "SdpOffer",
+          "value": 0,
+          "label": "SDP Offer"
+        },
+        {
+          "name": "SdpAnswer",
+          "value": 1,
+          "label": "SDP Answer"
+        }
+      ]
+    },
+    "Serving-Node-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Sgsn",
+          "value": 0,
+          "label": "SGSN"
+        },
+        {
+          "name": "Pmipsgw",
+          "value": 1,
+          "label": "PMIPSGW"
+        },
+        {
+          "name": "Gtpsgw",
+          "value": 2,
+          "label": "GTPSGW"
+        },
+        {
+          "name": "Epdg",
+          "value": 3,
+          "label": "ePDG"
+        },
+        {
+          "name": "Hsgw",
+          "value": 4,
+          "label": "hSGW"
+        },
+        {
+          "name": "Mme",
+          "value": 5,
+          "label": "MME"
+        },
+        {
+          "name": "Twan",
+          "value": 6,
+          "label": "TWAN"
+        }
+      ]
+    },
+    "Session-Direction": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Inbound",
+          "value": 0,
+          "label": "inbound"
+        },
+        {
+          "name": "Outbound",
+          "value": 1,
+          "label": "outbound"
+        }
+      ]
+    },
+    "SGi-PtP-Tunnelling-Method": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "UdpIpBased",
+          "value": 0,
+          "label": "UDP_IP_based"
+        },
+        {
+          "name": "Others",
+          "value": 1,
+          "label": "Others"
+        }
+      ]
+    },
+    "SGW-Change": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "AcrStartNotDueToSgwChange",
+          "value": 0,
+          "label": "ACR_Start_NOT_due_to_SGW_Change"
+        },
+        {
+          "name": "AcrStartDueToSgwChange",
+          "value": 1,
+          "label": "ACR_Start_due_to_SGW_Change"
+        }
+      ]
+    },
+    "SM-Device-Trigger-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "NotDevicetrigger",
+          "value": 0,
+          "label": "Not DeviceTrigger"
+        },
+        {
+          "name": "DeviceTriggerRequest",
+          "value": 1,
+          "label": "Device Trigger request"
+        },
+        {
+          "name": "DeviceTriggerReplace",
+          "value": 2,
+          "label": "Device Trigger replace"
+        },
+        {
+          "name": "DeviceTriggerRecall",
+          "value": 3,
+          "label": "Device Trigger recall"
+        }
+      ]
+    },
+    "SM-Message-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Submission",
+          "value": 0,
+          "label": "SUBMISSION"
+        },
+        {
+          "name": "DeliveryReport",
+          "value": 1,
+          "label": "DELIVERY_REPORT"
+        },
+        {
+          "name": "SmServiceRequest",
+          "value": 2,
+          "label": "SM Service Request"
+        },
+        {
+          "name": "T4DeviceTrigger",
+          "value": 3,
+          "label": "T4 Device Trigger"
+        },
+        {
+          "name": "SmDeviceTrigger",
+          "value": 4,
+          "label": "SM Device Trigger"
+        },
+        {
+          "name": "MoSmsT4Submission",
+          "value": 5,
+          "label": "MO-SMS T4 submission"
+        }
+      ]
+    },
+    "SM-Service-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Vas4smsShortMessageContentProcessing",
+          "value": 0,
+          "label": "VAS4SMS Short Message content processing"
+        },
+        {
+          "name": "Vas4smsShortMessageForwarding",
+          "value": 1,
+          "label": "VAS4SMS Short Message forwarding"
+        },
+        {
+          "name": "Vas4smsShortMessageForwardingMultipleSubscriptions",
+          "value": 2,
+          "label": "VAS4SMS Short Message Forwarding multiple subscriptions"
+        },
+        {
+          "name": "Vas4smsShortMessageFiltering",
+          "value": 3,
+          "label": "VAS4SMS Short Message filtering"
+        },
+        {
+          "name": "Vas4smsShortMessageReceipt",
+          "value": 4,
+          "label": "VAS4SMS Short Message receipt"
+        },
+        {
+          "name": "Vas4smsShortMessageNetworkStorage",
+          "value": 5,
+          "label": "VAS4SMS Short Message Network Storage"
+        },
+        {
+          "name": "Vas4smsShortMessageToMultipleDestinations",
+          "value": 6,
+          "label": "VAS4SMS Short Message to multiple destinations"
+        },
+        {
+          "name": "Vas4smsShortMessageVirtualPrivateNetworkVpn",
+          "value": 7,
+          "label": "VAS4SMS Short Message Virtual Private Network (VPN)"
+        },
+        {
+          "name": "Vas4smsShortMessageAutoReply",
+          "value": 8,
+          "label": "VAS4SMS Short Message Auto Reply"
+        },
+        {
+          "name": "Vas4smsShortMessagePersonalSignature",
+          "value": 9,
+          "label": "VAS4SMS Short Message Personal Signature"
+        },
+        {
+          "name": "Vas4smsShortMessageDeferredDelivery",
+          "value": 10,
+          "label": "VAS4SMS Short Message Deferred Delivery"
+        },
+        {
+          "name": "Value11",
+          "value": 11,
+          "label": ". 99Reserved for 3GPP defined SM services"
+        },
+        {
+          "name": "Value100",
+          "value": 100,
+          "label": ". 199Vendor specific SM services"
+        }
+      ]
+    },
+    "SMS-Node": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "SmsRouter",
+          "value": 0,
+          "label": "SMS Router"
+        },
+        {
+          "name": "IpSmGw",
+          "value": 1,
+          "label": "IP-SM-GW"
+        },
+        {
+          "name": "SmsRouterAndIpSmGw",
+          "value": 2,
+          "label": "SMS Router and IP-SM-GW"
+        },
+        {
+          "name": "SmsSc",
+          "value": 3,
+          "label": "SMS-SC"
+        }
+      ]
+    },
+    "Status-AS-Code": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Value0",
+          "value": 0,
+          "label": "4xx;"
+        },
+        {
+          "name": "Value1",
+          "value": 1,
+          "label": "5xx;"
+        },
+        {
+          "name": "Timeout",
+          "value": 2,
+          "label": "Timeout"
+        }
+      ]
+    },
+    "Subscriber-Role": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Originating",
+          "value": 0,
+          "label": "Originating"
+        },
+        {
+          "name": "Terminating",
+          "value": 1,
+          "label": "Terminating"
+        }
+      ]
+    },
+    "TAD-Identifier": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Cs",
+          "value": 0,
+          "label": "CS"
+        },
+        {
+          "name": "Ps",
+          "value": 1,
+          "label": "PS"
+        }
+      ]
+    },
+    "Time-Quota-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "DiscreteTimePeriod",
+          "value": 0,
+          "label": "DISCRETE_TIME_PERIOD"
+        },
+        {
+          "name": "ContinuousTimePeriod",
+          "value": 1,
+          "label": "CONTINUOUS_TIME_PERIOD"
+        }
+      ]
+    },
+    "Trigger-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "ChangeInSgsnIpAddress",
+          "value": 1,
+          "label": "CHANGE_IN_SGSN_IP_ADDRESS"
+        },
+        {
+          "name": "ChangeInQos",
+          "value": 2,
+          "label": "CHANGE_IN_QOS"
+        },
+        {
+          "name": "ChangeInLocation",
+          "value": 3,
+          "label": "CHANGE_IN_LOCATION"
+        },
+        {
+          "name": "ChangeInRat",
+          "value": 4,
+          "label": "CHANGE_IN_RAT"
+        },
+        {
+          "name": "ChangeInUeTimezone",
+          "value": 5,
+          "label": "CHANGE_IN_UE_TIMEZONE"
+        },
+        {
+          "name": "ChangeinqosTrafficClass",
+          "value": 10,
+          "label": "CHANGEINQOS_TRAFFIC_CLASS"
+        },
+        {
+          "name": "ChangeinqosReliabilityClass",
+          "value": 11,
+          "label": "CHANGEINQOS_RELIABILITY_CLASS"
+        },
+        {
+          "name": "ChangeinqosDelayClass",
+          "value": 12,
+          "label": "CHANGEINQOS_DELAY_CLASS"
+        },
+        {
+          "name": "ChangeinqosPeakThroughput",
+          "value": 13,
+          "label": "CHANGEINQOS_PEAK_THROUGHPUT"
+        },
+        {
+          "name": "ChangeinqosPrecedenceClass",
+          "value": 14,
+          "label": "CHANGEINQOS_PRECEDENCE_CLASS"
+        },
+        {
+          "name": "ChangeinqosMeanThroughput",
+          "value": 15,
+          "label": "CHANGEINQOS_MEAN_THROUGHPUT"
+        },
+        {
+          "name": "ChangeinqosMaximumBitRateForUplink",
+          "value": 16,
+          "label": "CHANGEINQOS_MAXIMUM_BIT_RATE_FOR_UPLINK"
+        },
+        {
+          "name": "ChangeinqosMaximumBitRateForDownlink",
+          "value": 17,
+          "label": "CHANGEINQOS_MAXIMUM_BIT_RATE_FOR_DOWNLINK"
+        },
+        {
+          "name": "ChangeinqosResidualBer",
+          "value": 18,
+          "label": "CHANGEINQOS_RESIDUAL_BER"
+        },
+        {
+          "name": "ChangeinqosSduErrorRatio",
+          "value": 19,
+          "label": "CHANGEINQOS_SDU_ERROR_RATIO"
+        },
+        {
+          "name": "ChangeinqosTransferDelay",
+          "value": 20,
+          "label": "CHANGEINQOS_TRANSFER_DELAY"
+        },
+        {
+          "name": "ChangeinqosTrafficHandlingPriority",
+          "value": 21,
+          "label": "CHANGEINQOS_TRAFFIC_HANDLING_PRIORITY"
+        },
+        {
+          "name": "ChangeinqosGuaranteedBitRateForUplink",
+          "value": 22,
+          "label": "CHANGEINQOS_GUARANTEED_BIT_RATE_FOR_UPLINK"
+        },
+        {
+          "name": "ChangeinqosGuaranteedBitRateForDownlink",
+          "value": 23,
+          "label": "CHANGEINQOS_GUARANTEED_BIT_RATE_FOR_DOWNLINK"
+        },
+        {
+          "name": "ChangeinqosApnAggregateMaximumBitRate",
+          "value": 24,
+          "label": "CHANGEINQOS_APN_AGGREGATE_MAXIMUM_BIT_RATE"
+        },
+        {
+          "name": "ChangeinlocationMcc",
+          "value": 30,
+          "label": "CHANGEINLOCATION_MCC"
+        },
+        {
+          "name": "ChangeinlocationMnc",
+          "value": 31,
+          "label": "CHANGEINLOCATION_MNC"
+        },
+        {
+          "name": "ChangeinlocationRac",
+          "value": 32,
+          "label": "CHANGEINLOCATION_RAC"
+        },
+        {
+          "name": "ChangeinlocationLac",
+          "value": 33,
+          "label": "CHANGEINLOCATION_LAC"
+        },
+        {
+          "name": "ChangeinlocationCellid",
+          "value": 34,
+          "label": "CHANGEINLOCATION_CellId"
+        },
+        {
+          "name": "ChangeinlocationTac",
+          "value": 35,
+          "label": "CHANGEINLOCATION_TAC"
+        },
+        {
+          "name": "ChangeinlocationEcgi",
+          "value": 36,
+          "label": "CHANGEINLOCATION_ECGI"
+        },
+        {
+          "name": "ChangeInMediaComposition",
+          "value": 40,
+          "label": "CHANGE_IN_MEDIA_COMPOSITION"
+        },
+        {
+          "name": "ChangeInParticipantsNmb",
+          "value": 50,
+          "label": "CHANGE_IN_PARTICIPANTS_NMB"
+        },
+        {
+          "name": "ChangeInThrshldOfParticipantsNmb",
+          "value": 51,
+          "label": "CHANGE_IN_ THRSHLD_OF_PARTICIPANTS_NMB"
+        },
+        {
+          "name": "ChangeInUserParticipatingType",
+          "value": 52,
+          "label": "CHANGE_IN_USER_PARTICIPATING_TYPE"
+        },
+        {
+          "name": "ChangeInServiceCondition",
+          "value": 60,
+          "label": "CHANGE_IN_SERVICE_CONDITION"
+        },
+        {
+          "name": "ChangeInServingNode",
+          "value": 61,
+          "label": "CHANGE_IN_SERVING_NODE"
+        },
+        {
+          "name": "ChangeInAccessForAServiceDataFlow",
+          "value": 62,
+          "label": "CHANGE_IN_ACCESS_FOR_A_SERVICE_DATA_FLOW"
+        },
+        {
+          "name": "ChangeInUserCsgInformation",
+          "value": 70,
+          "label": "CHANGE_IN_USER_CSG_INFORMATION"
+        },
+        {
+          "name": "ChangeInHybridSubscribedUserCsgInformation",
+          "value": 71,
+          "label": "CHANGE_IN_HYBRID_SUBSCRIBED_USER_CSG_INFORMATION"
+        },
+        {
+          "name": "ChangeInHybridUnsubscribedUserCsgInformation",
+          "value": 72,
+          "label": "CHANGE_IN_HYBRID_UNSUBSCRIBED_USER_CSG_INFORMATION"
+        },
+        {
+          "name": "ChangeOfUePresenceInPresenceReportingArea",
+          "value": 73,
+          "label": "CHANGE_OF_UE_PRESENCE_IN_PRESENCE_REPORTING_AREA"
+        },
+        {
+          "name": "ChangeInApnRateControl",
+          "value": 75,
+          "label": "CHANGE_IN_APN_RATE_CONTROL"
+        },
+        {
+          "name": "ChangeIn3gppPsDataOff",
+          "value": 76,
+          "label": "CHANGE_IN_3GPP_PS_DATA_OFF"
+        }
+      ]
+    },
+    "Type-Number": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.238",
+      "open": true,
+      "members": []
+    },
+    "UNI-PDU-CP-Only-Flag": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "UniPduBothUpCp",
+          "value": 0,
+          "label": "UNI-PDU-both-UP-CP"
+        },
+        {
+          "name": "UniPduCpOnly",
+          "value": 1,
+          "label": "UNI-PDU-CP-Only"
+        }
+      ]
+    },
+    "User-Participating-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Normal",
+          "value": 0,
+          "label": "Normal"
+        },
+        {
+          "name": "NwPocBox",
+          "value": 1,
+          "label": "NW PoC Box"
+        },
+        {
+          "name": "UePocBox",
+          "value": 2,
+          "label": "UE PoC Box"
+        }
+      ]
+    },
+    "CC-Session-Failover": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "FailoverNotSupported",
+          "value": 0,
+          "label": "FAILOVER_NOT_SUPPORTED"
+        },
+        {
+          "name": "FailoverSupported",
+          "value": 1,
+          "label": "FAILOVER_SUPPORTED"
+        }
+      ]
+    },
+    "CC-Unit-Type": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "Time",
+          "value": 0,
+          "label": "TIME"
+        },
+        {
+          "name": "Money",
+          "value": 1,
+          "label": "MONEY"
+        },
+        {
+          "name": "TotalOctets",
+          "value": 2,
+          "label": "TOTAL-OCTETS"
+        },
+        {
+          "name": "InputOctets",
+          "value": 3,
+          "label": "INPUT-OCTETS"
+        },
+        {
+          "name": "OutputOctets",
+          "value": 4,
+          "label": "OUTPUT-OCTETS"
+        },
+        {
+          "name": "ServiceSpecificUnits",
+          "value": 5,
+          "label": "SERVICE-SPECIFIC-UNITS"
+        }
+      ]
+    },
+    "Check-Balance-Result": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "EnoughCredit",
+          "value": 0,
+          "label": "ENOUGH_CREDIT"
+        },
+        {
+          "name": "NoCredit",
+          "value": 1,
+          "label": "NO_CREDIT"
+        }
+      ]
+    },
+    "Credit-Control-Failure-Handling": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "Terminate",
+          "value": 0,
+          "label": "TERMINATE"
+        },
+        {
+          "name": "Continue",
+          "value": 1,
+          "label": "CONTINUE"
+        },
+        {
+          "name": "RetryAndTerminate",
+          "value": 2,
+          "label": "RETRY_AND_TERMINATE"
+        }
+      ]
+    },
+    "Direct-Debiting-Failure-Handling": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "TerminateOrBuffer",
+          "value": 0,
+          "label": "TERMINATE_OR_BUFFER"
+        },
+        {
+          "name": "Continue",
+          "value": 1,
+          "label": "CONTINUE"
+        }
+      ]
+    },
+    "Multiple-Services-Indicator": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "MultipleServicesNotSupported",
+          "value": 0,
+          "label": "MULTIPLE_SERVICES_NOT_SUPPORTED"
+        },
+        {
+          "name": "MultipleServicesSupported",
+          "value": 1,
+          "label": "MULTIPLE_SERVICES_SUPPORTED"
+        }
+      ]
+    },
+    "Requested-Action": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "DirectDebiting",
+          "value": 0,
+          "label": "DIRECT_DEBITING"
+        },
+        {
+          "name": "RefundAccount",
+          "value": 1,
+          "label": "REFUND_ACCOUNT"
+        },
+        {
+          "name": "CheckBalance",
+          "value": 2,
+          "label": "CHECK_BALANCE"
+        },
+        {
+          "name": "PriceEnquiry",
+          "value": 3,
+          "label": "PRICE_ENQUIRY"
+        }
+      ]
+    },
+    "Tariff-Change-Usage": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "UnitBeforeTariffChange",
+          "value": 0,
+          "label": "UNIT_BEFORE_TARIFF_CHANGE"
+        },
+        {
+          "name": "UnitAfterTariffChange",
+          "value": 1,
+          "label": "UNIT_AFTER_TARIFF_CHANGE"
+        },
+        {
+          "name": "UnitIndeterminate",
+          "value": 2,
+          "label": "UNIT_INDETERMINATE"
+        }
+      ]
+    },
+    "User-Equipment-Info-Type": {
+      "source": "RFC 4006 §8.",
+      "members": [
+        {
+          "name": "Imeisv",
+          "value": 0,
+          "label": "IMEISV"
+        },
+        {
+          "name": "Mac",
+          "value": 1,
+          "label": "MAC"
+        },
+        {
+          "name": "Eui64",
+          "value": 2,
+          "label": "EUI64"
+        },
+        {
+          "name": "ModifiedEui64",
+          "value": 3,
+          "label": "MODIFIED_EUI64"
+        }
+      ]
+    },
+    "3GPP-OC-Request-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §B.2.2",
+      "members": [
+        {
+          "name": "InitialRequest",
+          "value": 1,
+          "label": "INITIAL_REQUEST"
+        },
+        {
+          "name": "UpdateRequest",
+          "value": 2,
+          "label": "UPDATE_REQUEST"
+        },
+        {
+          "name": "TerminationRequest",
+          "value": 3,
+          "label": "TERMINATION_REQUEST"
+        },
+        {
+          "name": "EventRequest",
+          "value": 4,
+          "label": "EVENT_REQUEST"
+        }
+      ]
+    },
+    "AoC-Request-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.16",
+      "members": [
+        {
+          "name": "AocNotRequested",
+          "value": 0,
+          "label": "AoC_NOT_REQUESTED"
+        },
+        {
+          "name": "AocFull",
+          "value": 1,
+          "label": "AoC_FULL"
+        },
+        {
+          "name": "AocCostOnly",
+          "value": 2,
+          "label": "AoC_COST_ONLY"
+        },
+        {
+          "name": "AocTariffOnly",
+          "value": 3,
+          "label": "AoC_TARIFF_ONLY"
+        }
+      ]
+    },
+    "Charging-Per-IP-CAN-Session-Indicator": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.39B",
+      "members": [
+        {
+          "name": "Inactive",
+          "value": 0,
+          "label": "Inactive"
+        },
+        {
+          "name": "Active",
+          "value": 1,
+          "label": "Active"
+        }
+      ]
+    },
+    "MMBox-Storage-Requested": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.109",
+      "members": [
+        {
+          "name": "No",
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "name": "Yes",
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    "PS-Append-Free-Format-Data": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.155",
+      "members": [
+        {
+          "name": "Append",
+          "value": 0,
+          "label": "Append"
+        },
+        {
+          "name": "Overwrite",
+          "value": 1,
+          "label": "Overwrite"
+        }
+      ]
+    },
+    "ProSe-Direct-Discovery-Model": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.154C",
+      "members": [
+        {
+          "name": "ModelA",
+          "value": 0,
+          "label": "Model A"
+        },
+        {
+          "name": "ModelB",
+          "value": 1,
+          "label": "Model B"
+        }
+      ]
+    },
+    "ProSe-Role-Of-UE": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.154M",
+      "members": [
+        {
+          "name": "AnnouncingUe",
+          "value": 0,
+          "label": "Announcing UE"
+        },
+        {
+          "name": "MonitoringUe",
+          "value": 1,
+          "label": "Monitoring UE"
+        },
+        {
+          "name": "RequestorUe",
+          "value": 2,
+          "label": "Requestor UE"
+        },
+        {
+          "name": "RequestedUe",
+          "value": 3,
+          "label": "Requested UE"
+        }
+      ]
+    },
+    "PoC-Session-Initiation-type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.147",
+      "members": [
+        {
+          "name": "PreEstablished",
+          "value": 0,
+          "label": "Pre-established"
+        },
+        {
+          "name": "OnDemand",
+          "value": 1,
+          "label": "On-demand"
+        }
+      ]
+    },
+    "PoC-User-Role-info-Units": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.151",
+      "members": [
+        {
+          "name": "Moderator",
+          "value": 1,
+          "label": "Moderator"
+        },
+        {
+          "name": "Dispatcher",
+          "value": 2,
+          "label": "Dispatcher"
+        },
+        {
+          "name": "SessionOwner",
+          "value": 3,
+          "label": "Session-Owner"
+        },
+        {
+          "name": "SessionParticipant",
+          "value": 4,
+          "label": "Session-Participant"
+        }
+      ]
+    },
+    "Role-of-Node": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2.177",
+      "members": [
+        {
+          "name": "OriginatingRole",
+          "value": 0,
+          "label": "ORIGINATING_ROLE"
+        },
+        {
+          "name": "TerminatingRole",
+          "value": 1,
+          "label": "TERMINATING_ROLE"
+        },
+        {
+          "name": "ForwardingRole",
+          "value": 2,
+          "label": "FORWARDING_ROLE"
+        }
+      ]
+    },
+    "Application-Service-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Sending",
+          "value": 100,
+          "label": "SENDING"
+        },
+        {
+          "name": "Receiving",
+          "value": 101,
+          "label": "RECEIVING"
+        },
+        {
+          "name": "Retrieval",
+          "value": 102,
+          "label": "RETRIEVAL"
+        },
+        {
+          "name": "Inviting",
+          "value": 103,
+          "label": "INVITING"
+        },
+        {
+          "name": "Leaving",
+          "value": 104,
+          "label": "LEAVING"
+        },
+        {
+          "name": "Joining",
+          "value": 105,
+          "label": "JOINING"
+        }
+      ]
+    },
+    "3GPP-PDP-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "Ipv4",
+          "value": 0,
+          "label": "IPv4"
+        },
+        {
+          "name": "Ppp",
+          "value": 1,
+          "label": "PPP"
+        },
+        {
+          "name": "Ipv6",
+          "value": 2,
+          "label": "IPv6"
+        },
+        {
+          "name": "Ipv4v6",
+          "value": 3,
+          "label": "IPv4v6"
+        }
+      ]
+    },
+    "Charging-Message-Type": {
+      "source": "3GPP TS 32.299 V19.0.0 §7.2",
+      "members": [
+        {
+          "name": "MSendReq",
+          "value": 1,
+          "label": "m-send-req"
+        },
+        {
+          "name": "MSendConf",
+          "value": 2,
+          "label": "m-send-conf"
+        },
+        {
+          "name": "MNotificationInd",
+          "value": 3,
+          "label": "m-notification-ind"
+        },
+        {
+          "name": "MNotifyrespInd",
+          "value": 4,
+          "label": "m-notifyresp-ind"
+        },
+        {
+          "name": "MRetrieveConf",
+          "value": 5,
+          "label": "m-retrieve-conf"
+        },
+        {
+          "name": "MAcknowledgeInd",
+          "value": 6,
+          "label": "m-acknowledge-ind"
+        },
+        {
+          "name": "MDeliveryInd",
+          "value": 7,
+          "label": "m-delivery-ind"
+        },
+        {
+          "name": "MReadRecInd",
+          "value": 8,
+          "label": "m-read-rec-ind"
+        },
+        {
+          "name": "MReadOrigInd",
+          "value": 9,
+          "label": "m-read-orig-ind"
+        },
+        {
+          "name": "MForwardReq",
+          "value": 10,
+          "label": "m-forward-req"
+        },
+        {
+          "name": "MForwardConf",
+          "value": 11,
+          "label": "m-forward-conf"
+        },
+        {
+          "name": "MMboxStoreConf",
+          "value": 12,
+          "label": "m-mbox-store-conf"
+        },
+        {
+          "name": "MMboxViewConf",
+          "value": 13,
+          "label": "m-mbox-view-conf"
+        },
+        {
+          "name": "MMboxUploadConf",
+          "value": 14,
+          "label": "m-mbox-upload-conf"
+        },
+        {
+          "name": "MMboxDeleteConf",
+          "value": 15,
+          "label": "m-mbox-delete-conf"
+        }
+      ]
     }
   }
 }
