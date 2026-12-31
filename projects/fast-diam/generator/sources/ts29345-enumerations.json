@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "enums": {
+    "Report-Cardinality": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.46",
+      "members": [
+        {
+          "name": "Single",
+          "value": 0,
+          "label": "SINGLE"
+        },
+        {
+          "name": "Multiple",
+          "value": 1,
+          "label": "MULTIPLE"
+        }
+      ]
+    },
+    "Discovery-Type": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.5",
+      "members": [
+        {
+          "name": "AnnouncingRequestForOpenProseDirectDiscovery",
+          "value": 0,
+          "label": "ANNOUNCING_REQUEST_FOR_OPEN_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "MonitoringRequestForOpenProseDirectDiscovery",
+          "value": 1,
+          "label": "MONITORING_REQUEST_FOR_OPEN_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "AnnouncingRequestForRestrictedProseDirectDiscovery",
+          "value": 2,
+          "label": "ANNOUNCING_REQUEST_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "MonitoringRequestForRestrictedProseDirectDiscovery",
+          "value": 3,
+          "label": "MONITORING_REQUEST_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "DiscovereeRequestForRestrictedProseDirectDiscovery",
+          "value": 4,
+          "label": "DISCOVEREE_REQUEST_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "DiscovererRequestForRestrictedProseDirectDiscovery",
+          "value": 5,
+          "label": "DISCOVERER_REQUEST_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "DiscovererAnnouncingRequestForRestrictedProseDirectDiscovery",
+          "value": 6,
+          "label": "DISCOVERER_ANNOUNCING_REQUEST_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "MonitoringUpdateForRestrictedProseDirectDiscovery",
+          "value": 7,
+          "label": "MONITORING_UPDATE_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        },
+        {
+          "name": "MonitoringResponseForRestrictedProseDirectDiscovery",
+          "value": 8,
+          "label": "MONITORING_RESPONSE_FOR_RESTRICTED_PROSE_DIRECT_DISCOVERY"
+        }
+      ]
+    },
+    "Location-Update-Event-Type": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.43",
+      "members": [
+        {
+          "name": "UeAvailable",
+          "value": 0,
+          "label": "UE_AVAILABLE"
+        },
+        {
+          "name": "ChangeOfArea",
+          "value": 1,
+          "label": "CHANGE_OF_AREA"
+        },
+        {
+          "name": "PeriodicLocation",
+          "value": 2,
+          "label": "PERIODIC_LOCATION"
+        }
+      ]
+    },
+    "Location-Update-Event-Trigger": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.45",
+      "members": [
+        {
+          "name": "UeEntry",
+          "value": 0,
+          "label": "UE_ENTRY"
+        },
+        {
+          "name": "UeExit",
+          "value": 1,
+          "label": "UE_EXIT"
+        },
+        {
+          "name": "UePresence",
+          "value": 2,
+          "label": "UE_PRESENCE"
+        }
+      ]
+    },
+    "MIC-Check-indicator": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.80",
+      "members": [
+        {
+          "name": "MicCheckByProseFunction",
+          "value": 1,
+          "label": "MIC_CHECK_BY_PROSE_FUNCTION"
+        }
+      ]
+    }
+  }
+}

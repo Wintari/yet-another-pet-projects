@@ -195,6 +195,7 @@ class GenerateFilesTests(unittest.TestCase):
             "MCVideo-ID",
             "Monitoring-Time",
             "Multi-Round-Time-Out",
+            "Match-Timestamp",
             "Session-Binding",
             "Session-Server-Failover",
             "Supported-Applications",
@@ -359,8 +360,8 @@ class GenerateFilesTests(unittest.TestCase):
         base = pathlib.Path(__file__).resolve().parent / "sources"
         grammar = generate.combine_grammars([generate.parse_source(p) for p in sorted(base.glob("*.md"))])
         flags = tuple(flag for path in sorted(base.glob("*-flags.json")) for flag in generate.load_flags(path))
-        self.assertEqual(len(flags), 108)
-        self.assertEqual(sum(len(flag.bits) for flag in flags), 463)
+        self.assertEqual(len(flags), 111)
+        self.assertEqual(sum(len(flag.bits) for flag in flags), 466)
         self.assertIn("SIR-Flags", {flag.name for flag in flags})
         self.assertNotIn("TCP-Flag-Type", {flag.name for flag in flags})
 

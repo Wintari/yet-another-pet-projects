@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "flags": {
+    "P2P-Features": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.15",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "GroupOwnerIndication",
+          "label": "Group Owner Indication"
+        }
+      ]
+    },
+    "PRR-Flags": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.21",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "WlanIndication",
+          "label": "WLAN Indication"
+        }
+      ]
+    },
+    "PMR-Flags": {
+      "source": "3GPP TS 29.345 V19.0.0 §6.3.57",
+      "bits": [
+        {
+          "bit": 0,
+          "name": "MetadataRequested",
+          "label": "Metadata Requested"
+        }
+      ]
+    }
+  }
+}
