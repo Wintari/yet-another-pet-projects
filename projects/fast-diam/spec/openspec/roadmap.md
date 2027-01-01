@@ -1,5 +1,7 @@
 # 3GPP Diameter roadmap: Release 19 full coverage
 
+Общий план развития библиотек и [RFC 6733 coverage ledger](rfc6733-coverage.md) ведутся отдельно; этот файл фиксирует только покрытие 3GPP Release 19.
+
 Этот файл фиксирует цель и порядок полного покрытия 3GPP Diameter на базе **Release 19**.
 Каждый шаг оформляется отдельным OpenSpec change по мере реализации.
 
