@@ -32,11 +32,11 @@ complete, unique enum-value entries, and complete, unique bitmask-flag catalogs 
 writes a deterministic, sorted set of headers directly at their final include-relative paths:
 
 ```text
-fastdiam/avps/common.hpp                  # base (shared across families)
-fastdiam/avps/3gpp/common.hpp             # 3GPP domain common
-fastdiam/avps/3gpp/s6a/common.hpp         # application common
-fastdiam/avps/3gpp/s6a/ulr.hpp            # per-message AVP header / composer
-fastdiam/messages/3gpp/s6a/ulr.hpp       # thin message Data + alias header
+fastdiam/dictionary/avps/common.hpp                  # base (shared across families)
+fastdiam/dictionary/avps/3gpp/common.hpp             # 3GPP domain common
+fastdiam/dictionary/avps/3gpp/s6a/common.hpp         # application common
+fastdiam/dictionary/avps/3gpp/s6a/ulr.hpp            # per-message AVP header / composer
+fastdiam/dictionary/messages/3gpp/s6a/ulr.hpp       # thin message Data + alias header
 ```
 
 AVP headers are grouped by usage, not by TS source. The generator walks every message binding
@@ -49,7 +49,7 @@ remains provenance metadata only.
 A per-message AVP header is generated for every message header, even when the message has no
 local AVPs: it then only composes the app-common header without a namespace block or core/standard includes.
 its per-message AVP header to app common to domain common to base common. A message header is thin: it
-defines only message Data and the message alias, and includes `fastdiam/core/message.hpp` plus
+defines only message Data and the message alias, and includes `fastdiam/codec/message.hpp` plus
 its per-message AVP header.
 
 AVP aliases use an `Avp` suffix (`SessionIdAvp`) and live in the flat `namespace fastdiam`;

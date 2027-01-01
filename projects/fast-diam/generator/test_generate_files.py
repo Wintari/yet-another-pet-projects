@@ -72,9 +72,9 @@ class GenerateFilesTests(unittest.TestCase):
         grammar = make_cross_file_grammar()
         outputs = generate.generate_files(grammar, "test")
         self.assertEqual(set(outputs), {
-            pathlib.Path("fastdiam/avps/common.hpp"),
-            pathlib.Path("fastdiam/avps/ietf/common.hpp"),
-            pathlib.Path("fastdiam/avps/3gpp/common.hpp"),
+            pathlib.Path("fastdiam/dictionary/avps/common.hpp"),
+            pathlib.Path("fastdiam/dictionary/avps/ietf/common.hpp"),
+            pathlib.Path("fastdiam/dictionary/avps/3gpp/common.hpp"),
         })
         all_text = "\n".join(outputs.values())
         self.assertNotIn("using LeafAvp", all_text)
@@ -167,7 +167,7 @@ class GenerateFilesTests(unittest.TestCase):
         )
         grammar = generate.Grammar(avps=(avp,), groups=(), messages=(message,))
         outputs = generate.generate_files(grammar, "test")
-        message_text = next(text for path, text in outputs.items() if path.parts[1] == "messages")
+        message_text = next(text for path, text in outputs.items() if path.parts[2] == "messages")
         avp_text = next(text for text in outputs.values() if "using TestAvp" in text)
         self.assertIn("namespace fastdiam::example\n{", message_text)
         self.assertNotIn("namespace fastdiam\n{", message_text)
@@ -183,12 +183,12 @@ class GenerateFilesTests(unittest.TestCase):
             flags=tuple(e for p in sorted(base.glob("*-flags.json")) for e in generate.load_flags(p)),
         )
         outputs = generate.generate_files(grammar, "test")
-        self.assertIn(pathlib.Path("fastdiam/avps/common.hpp"), outputs)
-        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/common.hpp"), outputs)
-        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/s6m/sir.hpp"), outputs)
-        self.assertIn(pathlib.Path("fastdiam/avps/3gpp/common.hpp"), outputs)
-        self.assertIn(pathlib.Path("fastdiam/avps/ietf/common.hpp"), outputs)
-        self.assertIn(pathlib.Path("fastdiam/avps/etsi/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/3gpp/s6m/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/3gpp/s6m/sir.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/3gpp/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/ietf/common.hpp"), outputs)
+        self.assertIn(pathlib.Path("fastdiam/dictionary/avps/etsi/common.hpp"), outputs)
         self.assertEqual(set(generate.unused_avps(grammar)), {
             "3GPP-OC-Rating-Group",
             "3GPP-OC-Request-Type",
@@ -246,17 +246,17 @@ class GenerateFilesTests(unittest.TestCase):
         messages = [
             path
             for path in outputs
-            if path.parts[1] == "messages" and path.name not in {"errorAnswer.hpp", "errorAnswerData.hpp"}
+            if path.parts[2] == "messages" and path.name not in {"errorAnswer.hpp", "errorAnswerData.hpp"}
         ]
         self.assertTrue(messages)
         for message_path in messages:
-            local_avp = pathlib.Path(*("fastdiam", "avps"), *message_path.parts[2:])
+            local_avp = pathlib.Path(*("fastdiam", "dictionary", "avps"), *message_path.parts[3:])
             self.assertIn(local_avp, outputs)
         self.assertFalse(any(path.name.startswith("ts") for path in outputs))
-        composer = outputs[pathlib.Path("fastdiam/avps/3gpp/cx/maa.hpp")]
+        composer = outputs[pathlib.Path("fastdiam/dictionary/avps/3gpp/cx/maa.hpp")]
         self.assertNotIn("namespace fastdiam", composer)
         self.assertNotIn("#include <cstddef>", composer)
-        self.assertIn("#include <fastdiam/avps/3gpp/cx/common.hpp>", composer)
+        self.assertIn("#include <fastdiam/dictionary/avps/3gpp/cx/common.hpp>", composer)
         all_text = "\n".join(outputs.values())
         self.assertNotIn("Repeated<RawAvp", all_text)
         self.assertIn("using FailedAvpAvp", all_text)
@@ -295,9 +295,9 @@ class GenerateFilesTests(unittest.TestCase):
             flags=tuple(e for p in sorted(base.glob("*-flags.json")) for e in generate.load_flags(p)),
         )
         outputs = generate.generate_files(grammar, "test")
-        error_answer_path = pathlib.Path("fastdiam/messages/ietf/any/errorAnswer.hpp")
+        error_answer_path = pathlib.Path("fastdiam/dictionary/messages/ietf/any/errorAnswer.hpp")
         self.assertIn(error_answer_path, outputs)
-        self.assertNotIn(pathlib.Path("fastdiam/messages/ietf/common/errorAnswerData.hpp"), outputs)
+        self.assertNotIn(pathlib.Path("fastdiam/dictionary/messages/ietf/common/errorAnswerData.hpp"), outputs)
         error_answer = outputs[error_answer_path]
         self.assertIn("namespace fastdiam::any", error_answer)
         self.assertIn("struct ErrorAnswerData", error_answer)
@@ -308,8 +308,8 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn(
             "Message<ErrorAnswerData, AnyApplicationId, AnyCommandCode, MessageType::Error, ProxiablePolicy::Allowed>", error_answer
         )
-        cer = outputs[pathlib.Path("fastdiam/messages/ietf/common/cer.hpp")]
-        cea = outputs[pathlib.Path("fastdiam/messages/ietf/common/cea.hpp")]
+        cer = outputs[pathlib.Path("fastdiam/dictionary/messages/ietf/common/cer.hpp")]
+        cea = outputs[pathlib.Path("fastdiam/dictionary/messages/ietf/common/cea.hpp")]
         self.assertNotIn("CapabilitiesExchangeError", cer)
         self.assertNotIn("CapabilitiesExchangeError", cea)
         self.assertNotIn("ErrorAnswerData", cea)
@@ -420,7 +420,7 @@ class GenerateFilesTests(unittest.TestCase):
         self.assertIn("Enabled = 1U << 0, // Enabled", output)
         self.assertIn("Feature = 1U << 2, // Feature", output)
         self.assertIn("BitMask<TestFlags>", output)
-        self.assertIn("#include <fastdiam/core/bitMask.hpp>", output)
+        self.assertIn("#include <fastdiam/codec/bitMask.hpp>", output)
 
     def test_missing_flag_catalog_is_rejected(self) -> None:
         grammar = self._flag_grammar()
