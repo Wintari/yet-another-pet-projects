@@ -138,7 +138,7 @@ ERROR_ANSWER_FIELDS = (
     FieldSpec("Proxy-Info", "repeated", 0, None, 0),
 )
 
-ERROR_ANSWER_PATH = pathlib.Path("fastdiam/messages/ietf/any/errorAnswer.hpp")
+ERROR_ANSWER_PATH = pathlib.Path("fastdiam/dictionary/messages/ietf/any/errorAnswer.hpp")
 
 
 def _check_source(source: str, where: str) -> None:
@@ -741,15 +741,15 @@ def _source_family(source: str, where: str) -> str:
 
 
 def _avp_output_path(avp: AvpSpec) -> pathlib.Path:
-    return pathlib.Path("fastdiam/avps") / _source_family(avp.source, avp.name) / (_source_slug(avp.source, avp.name) + ".hpp")
+    return pathlib.Path("fastdiam/dictionary/avps") / _source_family(avp.source, avp.name) / (_source_slug(avp.source, avp.name) + ".hpp")
 
 
 def _message_data_output_path(message: MessageSpec) -> pathlib.Path:
-    return pathlib.Path("fastdiam/avps") / _source_family(message.source, message.name) / (_source_slug(message.source, message.name) + ".hpp")
+    return pathlib.Path("fastdiam/dictionary/avps") / _source_family(message.source, message.name) / (_source_slug(message.source, message.name) + ".hpp")
 
 
 def _message_output_path(message: MessageSpec, interface: str) -> pathlib.Path:
-    return pathlib.Path("fastdiam/messages") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
+    return pathlib.Path("fastdiam/dictionary/messages") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
 
 
 def _output_path(relative: pathlib.Path, out: pathlib.Path) -> pathlib.Path:
@@ -799,7 +799,7 @@ def _open_generated_file(relative: pathlib.Path,
 
 
 def _message_avp_output_path(message: MessageSpec, interface: str) -> pathlib.Path:
-    return pathlib.Path("fastdiam/avps") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
+    return pathlib.Path("fastdiam/dictionary/avps") / _source_family(message.source, message.name) / interface / (camel(message.name) + ".hpp")
 
 
 def unused_avps(grammar: Grammar) -> tuple[str, ...]:
@@ -843,29 +843,29 @@ def _avp_usage_targets(
             app_common_targets.add(local_target.parent / "common.hpp")
             for name in reached:
                 usage[name].add(local_target)
-    base_target = pathlib.Path("fastdiam/avps/common.hpp")
+    base_target = pathlib.Path("fastdiam/dictionary/avps/common.hpp")
     families = {_source_family(avp.source, avp.name) for avp in grammar.avps}
-    families.update(target.parts[2] for target in message_targets)
-    domain_targets = {pathlib.Path("fastdiam/avps") / family / "common.hpp" for family in families}
+    families.update(target.parts[3] for target in message_targets)
+    domain_targets = {pathlib.Path("fastdiam/dictionary/avps") / family / "common.hpp" for family in families}
     targets: dict[str, pathlib.Path] = {}
     for avp in grammar.avps:
         targets_used = usage[avp.name]
         if len(targets_used) == 1:
             targets[avp.name] = next(iter(targets_used))
         elif targets_used:
-            scopes = {(target.parts[2], target.parts[3]) for target in targets_used}
-            families_used = {target.parts[2] for target in targets_used}
+            scopes = {(target.parts[3], target.parts[4]) for target in targets_used}
+            families_used = {target.parts[3] for target in targets_used}
             if len(scopes) == 1:
                 family, interface = next(iter(scopes))
-                targets[avp.name] = pathlib.Path("fastdiam/avps") / family / interface / "common.hpp"
+                targets[avp.name] = pathlib.Path("fastdiam/dictionary/avps") / family / interface / "common.hpp"
             elif len(families_used) == 1:
                 family = next(iter(families_used))
-                targets[avp.name] = pathlib.Path("fastdiam/avps") / family / "common.hpp"
+                targets[avp.name] = pathlib.Path("fastdiam/dictionary/avps") / family / "common.hpp"
             else:
                 targets[avp.name] = base_target
         else:
             family = _source_family(avp.source, avp.name)
-            targets[avp.name] = pathlib.Path("fastdiam/avps") / family / "common.hpp"
+            targets[avp.name] = pathlib.Path("fastdiam/dictionary/avps") / family / "common.hpp"
     return targets, message_targets, app_common_targets, domain_targets
 
 
@@ -874,9 +874,9 @@ def _avp_header_parent(target: pathlib.Path, base_target: pathlib.Path) -> pathl
         return None
     if target.name != "common.hpp":
         return target.parent / "common.hpp"
-    if len(target.parts) == 4:
+    if len(target.parts) == 5:
         return base_target
-    return pathlib.Path(*target.parts[:3]) / "common.hpp"
+    return pathlib.Path(*target.parts[:4]) / "common.hpp"
 
 
 def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, str]:
@@ -888,7 +888,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
     avp_target, message_avp_targets, app_common_targets, domain_common_targets = _avp_usage_targets(grammar)
     unused = set(unused_avps(grammar))
     avp_target = {name: target for name, target in avp_target.items() if name not in unused}
-    base_target = pathlib.Path("fastdiam/avps/common.hpp")
+    base_target = pathlib.Path("fastdiam/dictionary/avps/common.hpp")
     avp_targets = set(avp_target.values()) | message_avp_targets | app_common_targets | domain_common_targets | {base_target}
 
     outputs: dict[pathlib.Path, list[str]] = {}
@@ -928,11 +928,11 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <cstdint>",
             "#include <limits>",
             "",
-            "#include <fastdiam/core/avp.hpp>",
-            "#include <fastdiam/core/wireTypes.hpp>",
+            "#include <fastdiam/codec/avp.hpp>",
+            "#include <fastdiam/codec/wireTypes.hpp>",
         ]
         if any(avp.name in flag_specs for avp in file_avps):
-            includes.append("#include <fastdiam/core/bitMask.hpp>")
+            includes.append("#include <fastdiam/codec/bitMask.hpp>")
         if parent is not None:
             includes.append(f"#include <{parent.as_posix()}>")
         includes.extend(
@@ -1006,7 +1006,7 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <cstddef>",
             "#include <limits>",
             "",
-            "#include <fastdiam/core/message.hpp>",
+            "#include <fastdiam/codec/message.hpp>",
         ]
         includes.extend(f"#include <{target.as_posix()}>" for target in sorted(message_avp_headers, key=lambda value: value.as_posix()))
         out = _open_generated_file(target, source_label, includes, interface)
@@ -1032,9 +1032,9 @@ def generate_files(grammar: Grammar, source_label: str) -> dict[pathlib.Path, st
             "#include <cstddef>",
             "#include <limits>",
             "",
-            "#include <fastdiam/avps/common.hpp>",
-            "#include <fastdiam/core/avp.hpp>",
-            "#include <fastdiam/core/message.hpp>",
+            "#include <fastdiam/dictionary/avps/common.hpp>",
+            "#include <fastdiam/codec/avp.hpp>",
+            "#include <fastdiam/codec/message.hpp>",
         ]
         error_lines = _open_generated_file(ERROR_ANSWER_PATH, source_label, includes, "any")
         error_lines.extend(["struct ErrorAnswerData", "{"])
